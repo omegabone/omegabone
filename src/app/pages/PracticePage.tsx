@@ -38,7 +38,7 @@ interface PracticePalette {
   embed?: boolean;
 }
 
-/** Ornithology by BirdSong Media (the Calibrate tab): dark studio slate with brass, the app's own colours. */
+/** Ornithology by BirdSong Guild (the Calibrate tab): dark studio slate with brass, the app's own colours. */
 const ORNITHOLOGY: PracticePalette = {
   bg: "#0F1115",
   panel: "#171B22",
