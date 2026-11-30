@@ -162,10 +162,30 @@ let ctx;
 const ac = () => { ctx = ctx || new AudioContext(); if (ctx.state === "suspended") ctx.resume(); return ctx; };
 
 /* ---------- songs (kept in this browser) ---------- */
-let songs = [], cur = null, buffer = null;
-async function loadSongs() { songs = (await BS.get("songs")) || []; renderSongPick(); }
+let songs = [], cur = null, buffer = null, lib = [];
+const LIB = "/ornithology/songs/";
+async function loadSongs() {
+  try { lib = await (await fetch(LIB + "library.json")).json(); } catch (e) { lib = []; }
+  const mine = (await BS.get("songs")) || [];
+  const saved = (await BS.get("libSections")) || {};
+  const built = lib.map(L => {
+    const secs = saved[L.id] || L.sections.map((x, i) => ({ id:"s" + i, name:x.label, a:x.t, b:(L.sections[i + 1] ? L.sections[i + 1].t : L.dur) }));
+    return { id:"lib:" + L.id, name:L.name, builtin:L, sections:secs };
+  });
+  songs = [...built, ...mine.filter(s => !s.builtin)]; renderSongPick();
+}
 function renderSongPick() {
   $("songPick").innerHTML = songs.length ? songs.map(s => `<option value="${s.id}" ${cur && cur.id === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("") : `<option value="">No songs yet</option>`;
+}
+async function loadLibParts(L) {
+  stStopAll(); stPlaying = false; stOffset = 0; $("stPlay").textContent = "Play all"; $("stTime").textContent = "";
+  stems = []; renderStems(); $("stems").innerHTML = `<p class="muted" style="margin:0">Loading the parts…</p>`;
+  const got = await Promise.all(L.stems.map(async p => { const b = await ac().decodeAudioData(await (await fetch(LIB + L.id + "/" + p.file)).arrayBuffer()); const g = ctx.createGain(); g.connect(ctx.destination); return { name:p.name, buf:b, gain:g, vol:100, mute:false, solo:false }; }));
+  if (cur && cur.builtin === L) { stems = got; renderStems(); }
+}
+async function loadLibSheet(L) {
+  try { const x = await (await fetch(LIB + L.id + "/sheet.musicxml")).text(); if (cur && cur.builtin === L) await showXml(x); }
+  catch (e) { $("osmd").innerHTML = `<p style="color:#900">The sheet music could not load.</p>`; }
 }
 $("songFile").onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
