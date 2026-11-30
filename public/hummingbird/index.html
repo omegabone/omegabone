@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HummingBird by BirdSong Guild</title>
+<link rel="icon" href="/hummingbird/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/birdsong/app.css">
+<style>
+  :root { --accent:#22C55E; --bright:#4ADE80; --accent-deep:#16A34A; --btn-text:#052E16; }
+  .work { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:16px; align-items:start; }
+  .player video,.player audio { width:100%; }
+  .player audio { margin-top:8px; }
+  .marks { display:flex; flex-direction:column; gap:8px; }
+  .mark { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+  .mark .times { font-family:var(--mono); font-size:12px; color:var(--bright); }
+  .mark input,.mark textarea,.mark select { margin-top:6px; }
+  .lessons { display:flex; flex-direction:column; gap:6px; }
+  .lesson { text-align:left; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:8px 12px; cursor:pointer; color:inherit; }
+  .lesson[aria-pressed="true"] { border-color:var(--accent); }
+  .lesson .mono { display:block; }
+  .now { font-family:var(--mono); font-size:13px; color:var(--bright); }
+  .lyr { font-family:var(--mono); font-size:13px; }
+  .lyr div { padding:3px 6px; border-radius:6px; }
+  .lyr div.cur { background:var(--card); color:var(--bright); }
+  .status { font-family:var(--mono); font-size:12px; color:var(--bright); min-height:1.2em; }
+  canvas.preview { width:100%; }
+  @media (max-width:900px) { .work { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="app">
+  <div class="brand"><img src="/hummingbird/icon.png" alt=""><div class="brand-words"><span class="wordmark">HummingBird</span><span class="byline">by BirdSong Guild</span></div></div>
+  <nav class="section-nav">
+    <a href="/BirdSong"><img src="/hummingbird/tab-home.png" alt="">Home</a>
+    <button data-v="long"><img src="/hummingbird/tab-longform.png" alt="">Long Form</button>
+    <button data-v="short"><img src="/hummingbird/tab-shortform.png" alt="">Short Form</button>
+    <button data-v="gen"><img src="/hummingbird/tab-videogen.png" alt="">Video Generator</button>
+    <button data-v="ai">Your AI</button>
+  </nav>
+</header>
+<main>
+
+<!-- LONG FORM -->
+<section class="view" id="v-long">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <div><h2 style="margin:0">Long Form</h2><p class="muted" style="margin:0">Your full episode, class or lesson. Mark the parts to cut, then make the finished file.</p></div>
+    <label class="btn primary">Open a video or audio file<input type="file" id="lfFile" accept="video/*,audio/*" hidden></label>
+  </div>
+  <div class="work" id="lfWork" hidden>
+    <div class="box player stack">
+      <div id="lfMedia"></div>
+      <div class="row"><span class="now" id="lfNow">0:00.0</span>
+        <button class="btn sm" id="lfIn">Cut starts here</button><button class="btn sm" id="lfOut">Cut ends here</button>
+        <button class="btn sm" id="lfChap">Chapter here</button></div>
+      <div class="row">
+        <button class="btn primary" id="lfMake">Make the finished file</button>
+        <label class="ck"><input type="checkbox" id="lfAudio">Audio only</label>
+        <button class="btn" id="lfList">Download the cut list</button>
+      </div>
+      <div class="status" id="lfStatus"></div>
+    </div>
+    <div class="box"><h3>Cuts</h3><div class="marks" id="lfCuts"></div><h3 style="margin-top:14px">Chapters</h3><div class="marks" id="lfChaps"></div></div>
+  </div>
+  <div class="box empty" id="lfEmpty"><p class="muted">Open the full recording. Nothing is uploaded: it stays on your computer.</p></div>
+</section>
+
+<!-- SHORT FORM -->
+<section class="view" id="v-short" hidden>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <div><h2 style="margin:0">Short Form</h2><p class="muted" style="margin:0">Each full-length class and lesson, with its clips: informative, funny or interesting.</p></div>
+    <label class="btn primary">Add a class or lesson<input type="file" id="sfFile" accept="video/*" multiple hidden></label>
+  </div>
+  <div class="work">
+    <div class="stack">
+      <div class="box"><h3>Classes and lessons</h3><div class="lessons" id="sfLessons"></div></div>
+      <div class="box player stack" id="sfPlayerBox" hidden>
+        <div id="sfMedia"></div>
+        <div class="row"><span class="now" id="sfNow">0:00.0</span><button class="btn sm" id="sfIn">Clip starts</button><button class="btn sm" id="sfOut">Clip ends</button></div>
+        <div class="row">
+          <label class="f" style="flex:1;margin:0">Shape<select id="sfShape"><option value="v">Vertical 1080x1920</option><option value="s">Square 1080x1080</option><option value="h">Horizontal 1920x1080</option></select></label>
+          <label class="ck" style="margin-top:18px"><input type="checkbox" id="sfTitleOn" checked>Title on the video</label>
+        </div>
+        <div class="status" id="sfStatus"></div>
+        <canvas class="preview" id="sfCanvas" hidden></canvas>
+      </div>
+    </div>
+    <div class="box"><h3>Clips</h3><div class="marks" id="sfClips"><p class="muted">Pick a class or lesson, play it, and mark where each clip starts and ends.</p></div></div>
+  </div>
+</section>
+
+<!-- VIDEO GENERATOR -->
+<section class="view" id="v-gen" hidden>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <div><h2 style="margin:0">Video Generator</h2><p class="muted" style="margin:0">A lyric video from your song, your words and your picture or video.</p></div>
+  </div>
+  <div class="work">
+    <div class="stack">
+      <div class="box stack">
+        <div class="row">
+          <label class="btn">The song<input type="file" id="vgAudio" accept="audio/*,video/*" hidden></label>
+          <label class="btn">Background picture or video<input type="file" id="vgBg" accept="image/*,video/*" hidden></label>
+          <span class="mono" id="vgFiles"></span>
+        </div>
+        <label class="f">Title on screen<input type="text" id="vgTitle" placeholder="Song title"></label>
+        <label class="f">The words, one line per line<textarea id="vgLyrics" rows="10"></textarea></label>
+        <div class="row">
+          <label class="f" style="flex:1;margin:0">Shape<select id="vgShape"><option value="v">Vertical 1080x1920</option><option value="h">Horizontal 1920x1080</option><option value="s">Square 1080x1080</option></select></label>
+          <label class="f" style="width:110px;margin:0">Text size<input type="number" id="vgSize" value="64" min="24" max="160"></label>
+          <label class="f" style="width:110px;margin:0">Text color<input type="color" id="vgColor" value="#F2F0EB" style="height:40px;padding:2px;width:100%;background:var(--track);border:1px solid var(--border);border-radius:10px"></label>
+        </div>
+      </div>
+      <div class="box stack">
+        <h3>Timing</h3>
+        <p class="muted" style="margin:0">Press Start timing, then press Next line (or the space bar) the moment each line is sung.</p>
+        <div class="row"><button class="btn" id="vgSync">Start timing</button><button class="btn primary" id="vgNext" disabled>Next line</button><button class="btn" id="vgPlay">Play</button></div>
+        <div class="lyr" id="vgLines"></div>
+      </div>
+    </div>
+    <div class="box stack">
+      <canvas class="preview" id="vgCanvas"></canvas>
+      <div class="row"><button class="btn primary" id="vgMake">Make the video</button></div>
+      <div class="status" id="vgStatus"></div>
+    </div>
+  </div>
+</section>
+
+<!-- YOUR AI -->
+<section class="view stack" id="v-ai" hidden>
+  <div class="box">
+    <h2>Your AI</h2>
+    <p class="muted">HummingBird works with any AI that can use your Chrome: Claude in Chrome, ChatGPT agent, Grok, Comet, Gemini. Copy this and give it to your AI.</p>
+    <button class="btn primary" id="copyPrompt">Copy for your AI</button> <span class="mono" id="copied"></span>
+    <pre class="prompt" id="prompt"></pre>
+  </div>
+</section>
+</main>
+
+<script src="/birdsong/app.js"></script>
+<script>
+const { $, esc, fmt } = BS;
+const SIZES = { v:[1080,1920], h:[1920,1080], s:[1080,1080] };
+const fileKey = f => f.name + ":" + f.size;
+async function load(k, d) { try { return (await BS.get(k)) ?? d; } catch (e) { return d; } }
+const store = (k, v) => BS.set(k, v).catch(() => {});
+
+/* Play a media element through a canvas + its audio into a recording, in real time. */
+const audioLinks = new WeakMap(); let actx;
+function mediaAudio(el) {
+  actx = actx || new AudioContext();
+  if (!audioLinks.has(el)) { const src = actx.createMediaElementSource(el); const dest = actx.createMediaStreamDestination(); src.connect(dest); src.connect(actx.destination); audioLinks.set(el, dest); }
+  return audioLinks.get(el).stream.getAudioTracks();
+}
+function drawCover(ctx, src, W, H, sw, sh) {
+  const s = Math.max(W / sw, H / sh), w = sw * s, h = sh * s; ctx.drawImage(src, (W - w) / 2, (H - h) / 2, w, h);
+}
+function wrap(ctx, text, maxW) {
+  const words = text.split(/\s+/), lines = []; let cur = "";
+  for (const w of words) { const t = cur ? cur + " " + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur); return lines;
+}
+function textBlock(ctx, text, W, y, size, color) {
+  ctx.font = `700 ${size}px 'Plus Jakarta Sans', system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const lines = wrap(ctx, text, W * 0.84), lh = size * 1.2; let yy = y - (lines.length - 1) * lh / 2;
+  for (const l of lines) { ctx.lineWidth = size / 7; ctx.strokeStyle = "rgba(0,0,0,.75)"; ctx.strokeText(l, W / 2, yy); ctx.fillStyle = color; ctx.fillText(l, W / 2, yy); yy += lh; }
+}
+
+/* ================= LONG FORM ================= */
+let lf = { el:null, key:"", cuts:[], chaps:[], pendingIn:null, name:"" };
+$("lfFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  lf.key = "lf:" + fileKey(f); lf.name = f.name.replace(/\.[^.]+$/, "");
+  const saved = await load(lf.key, { cuts:[], chaps:[] }); lf.cuts = saved.cuts; lf.chaps = saved.chaps; lf.pendingIn = null;
+  const isAudio = f.type.startsWith("audio");
+  $("lfMedia").innerHTML = isAudio ? `<audio controls></audio>` : `<video controls playsinline></video>`;
+  lf.el = $("lfMedia").firstChild; lf.el.src = URL.createObjectURL(f); lf.isAudio = isAudio;
+  lf.el.ontimeupdate = () => $("lfNow").textContent = fmt(lf.el.currentTime);
+  $("lfWork").hidden = false; $("lfEmpty").hidden = true; $("lfAudio").checked = isAudio; renderLf();
+};
+function saveLf() { store(lf.key, { cuts:lf.cuts, chaps:lf.chaps }); }
+$("lfIn").onclick = () => { lf.pendingIn = lf.el.currentTime; $("lfStatus").textContent = "Cut starts at " + fmt(lf.pendingIn) + ". Play to where it ends and press Cut ends here."; };
+$("lfOut").onclick = () => {
+  if (lf.pendingIn == null) { $("lfStatus").textContent = "Press Cut starts here first."; return; }
+  const a = Math.min(lf.pendingIn, lf.el.currentTime), b = Math.max(lf.pendingIn, lf.el.currentTime);
+  if (b - a < 0.2) return; lf.cuts.push({ id:BS.uid(), a, b, note:"" }); lf.cuts.sort((x,y) => x.a - y.a); lf.pendingIn = null; $("lfStatus").textContent = ""; saveLf(); renderLf();
+};
+$("lfChap").onclick = () => { lf.chaps.push({ id:BS.uid(), t:lf.el.currentTime, title:"" }); lf.chaps.sort((x,y) => x.t - y.t); saveLf(); renderLf(); };
+function renderLf() {
+  $("lfCuts").innerHTML = lf.cuts.length ? lf.cuts.map(c => `<div class="mark" data-id="${c.id}"><div class="row" style="justify-content:space-between"><span class="times">${fmt(c.a)} to ${fmt(c.b)} (${fmt(c.b - c.a)})</span><span class="row"><button class="btn sm" data-go>Play</button><button class="btn sm" data-keep>Keep it after all</button></span></div><input type="text" data-note value="${esc(c.note)}" placeholder="Why it is cut (optional)"></div>`).join("") : `<p class="muted">No cuts yet.</p>`;
+  $("lfCuts").querySelectorAll(".mark").forEach(m => { const c = lf.cuts.find(x => x.id === m.dataset.id);
+    m.querySelector("[data-go]").onclick = () => { lf.el.currentTime = Math.max(0, c.a - 2); lf.el.play(); };
+    m.querySelector("[data-keep]").onclick = () => { lf.cuts = lf.cuts.filter(x => x !== c); saveLf(); renderLf(); };
+    m.querySelector("[data-note]").oninput = e => { c.note = e.target.value; saveLf(); }; });
+  $("lfChaps").innerHTML = lf.chaps.length ? lf.chaps.map(c => `<div class="mark" data-id="${c.id}"><span class="times">${fmt(c.t)}</span><input type="text" value="${esc(c.title)}" placeholder="Chapter title"></div>`).join("") : `<p class="muted">No chapters yet.</p>`;
+  $("lfChaps").querySelectorAll(".mark").forEach(m => { const c = lf.chaps.find(x => x.id === m.dataset.id); m.querySelector("input").oninput = e => { c.title = e.target.value; saveLf(); }; });
+}
+function keeps(dur) { const k = []; let t = 0; for (const c of lf.cuts) { if (c.a > t) k.push([t, c.a]); t = Math.max(t, c.b); } if (t < dur) k.push([t, dur]); return k; }
+function hms(s) { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = (s % 60).toFixed(2); return `${h}:${String(m).padStart(2,"0")}:${x.padStart(5,"0")}`; }
+$("lfList").onclick = () => {
+  const dur = lf.el.duration, ks = keeps(dur);
+  let t = `Cut list for ${lf.name}\n\nParts to CUT:\n` + lf.cuts.map(c => `${hms(c.a)} to ${hms(c.b)}${c.note ? "  " + c.note : ""}`).join("\n");
+  t += `\n\nParts to KEEP:\n` + ks.map(([a,b]) => `${hms(a)} to ${hms(b)}`).join("\n");
+  const shift = t2 => { let s = t2; for (const c of lf.cuts) if (c.b <= t2) s -= c.b - c.a; return s; };
+  if (lf.chaps.length) t += `\n\nChapters (times in the finished file):\n` + lf.chaps.map(c => `${hms(shift(c.t)).replace(/^0:/, "").replace(/\.\d+$/, "")} ${c.title}`).join("\n");
+  const sel = ks.map(([a,b]) => `between(t,${a.toFixed(2)},${b.toFixed(2)})`).join("+");
+  t += `\n\nFor ffmpeg (if you have it):\nffmpeg -i "INPUT" -vf "select='${sel}',setpts=N/FRAME_RATE/TB" -af "aselect='${sel}',asetpts=N/SR/TB" "OUTPUT.mp4"\n`;
+  BS.download(lf.name + " cut list.txt", t, "text/plain");
+};
+$("lfMake").onclick = async () => {
+  const el = lf.el, dur = el.duration, ks = keeps(dur), audioOnly = $("lfAudio").checked || lf.isAudio;
+  if (!ks.length) return;
+  $("lfMake").disabled = true;
+  try {
+    await actxResume();
+    let stream;
+    const audioTracks = mediaAudio(el);
+    if (audioOnly) stream = new MediaStream(audioTracks);
+    else { const vs = el.captureStream ? el.captureStream() : null; stream = new MediaStream([...(vs ? vs.getVideoTracks() : []), ...audioTracks]); }
+    const types = audioOnly ? ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"] : null;
+    let R;
+    if (audioOnly) { const t = types.find(x => MediaRecorder.isTypeSupported(x)) || ""; const rec = new MediaRecorder(stream, t ? { mimeType:t } : {}); const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data); R = { rec, done:new Promise(r => rec.onstop = () => r(new Blob(parts, { type:rec.mimeType }))), ext:(rec.mimeType||"").includes("mp4") ? "m4a" : "webm" }; }
+    else R = BS.recorder(stream);
+    const total = ks.reduce((n,[a,b]) => n + b - a, 0); let doneT = 0;
+    el.muted = false;
+    for (let i = 0; i < ks.length; i++) {
+      const [a, b] = ks[i];
+      el.currentTime = a; await new Promise(r => el.onseeked = r);
+      if (i === 0) R.rec.start(1000); else R.rec.resume();
+      await el.play();
+      await new Promise(r => { const tick = () => { $("lfStatus").textContent = `Making the file in real time: ${Math.round((doneT + el.currentTime - a) / total * 100)}%`; if (el.currentTime >= b - 0.05 || el.ended) { el.pause(); r(); } else requestAnimationFrame(tick); }; tick(); });
+      R.rec.pause(); doneT += b - a;
+    }
+    R.rec.stop(); const blob = await R.done;
+    BS.download(lf.name + " edited." + R.ext, blob);
+    $("lfStatus").textContent = "Done. The file is in your Downloads.";
+  } catch (err) { $("lfStatus").textContent = "That did not work in this browser: " + err.message; }
+  $("lfMake").disabled = false;
+};
+async function actxResume() { actx = actx || new AudioContext(); if (actx.state === "suspended") await actx.resume(); }
+
+/* ================= SHORT FORM ================= */
+let sf = { lessons:[], cur:null, el:null, pendingIn:null, files:new Map() };
+$("sfFile").onchange = async e => {
+  for (const f of e.target.files) {
+    const k = fileKey(f); sf.files.set(k, f);
+    if (!sf.lessons.find(l => l.key === k)) sf.lessons.push({ key:k, name:f.name.replace(/\.[^.]+$/, ""), clips:[] });
+  }
+  store("sf:lessons", sf.lessons); renderLessons(); if (!sf.cur && sf.lessons.length) pickLesson(sf.lessons[sf.lessons.length - 1].key);
+};
+function renderLessons() {
+  $("sfLessons").innerHTML = sf.lessons.length ? sf.lessons.map(l => `<button class="lesson" data-k="${esc(l.key)}" aria-pressed="${sf.cur && sf.cur.key === l.key}"><b>${esc(l.name)}</b><span class="mono">${l.clips.length} clips${sf.files.has(l.key) ? "" : " · add the file again to play it"}</span></button>`).join("") : `<p class="muted">Add your full-length classes and lessons.</p>`;
+  $("sfLessons").querySelectorAll(".lesson").forEach(b => b.onclick = () => pickLesson(b.dataset.k));
+}
+function pickLesson(k) {
+  sf.cur = sf.lessons.find(l => l.key === k); sf.pendingIn = null; renderLessons(); renderClips();
+  const f = sf.files.get(k); $("sfPlayerBox").hidden = !f;
+  if (f) { $("sfMedia").innerHTML = `<video controls playsinline></video>`; sf.el = $("sfMedia").firstChild; sf.el.src = URL.createObjectURL(f); sf.el.ontimeupdate = () => $("sfNow").textContent = fmt(sf.el.currentTime); }
+}
+$("sfIn").onclick = () => { sf.pendingIn = sf.el.currentTime; $("sfStatus").textContent = "Clip starts at " + fmt(sf.pendingIn) + ". Press Clip ends where it ends."; };
+$("sfOut").onclick = () => {
+  if (sf.pendingIn == null) { $("sfStatus").textContent = "Press Clip starts first."; return; }
+  const a = Math.min(sf.pendingIn, sf.el.currentTime), b = Math.max(sf.pendingIn, sf.el.currentTime); if (b - a < 1) return;
+  sf.cur.clips.push({ id:BS.uid(), a, b, title:"", kind:"Informative", caption:"" }); sf.cur.clips.sort((x,y) => x.a - y.a); sf.pendingIn = null; $("sfStatus").textContent = "";
+  store("sf:lessons", sf.lessons); renderClips(); renderLessons();
+};
+function renderClips() {
+  if (!sf.cur) return;
+  $("sfClips").innerHTML = sf.cur.clips.length ? sf.cur.clips.map(c => `<div class="mark" data-id="${c.id}">
+    <div class="row" style="justify-content:space-between"><span class="times">${fmt(c.a)} to ${fmt(c.b)} (${fmt(c.b - c.a)})</span><span class="row"><button class="btn sm" data-go>Play</button><button class="btn sm primary" data-make>Make clip</button></span></div>
+    <input type="text" data-f="title" value="${esc(c.title)}" placeholder="Title">
+    <select data-f="kind">${["Informative","Funny","Interesting"].map(k => `<option ${c.kind===k?"selected":""}>${k}</option>`).join("")}</select>
+    <textarea data-f="caption" rows="2" placeholder="Caption">${esc(c.caption)}</textarea>
+    <div class="row" style="margin-top:6px"><button class="btn sm" data-drop>Not a clip after all</button></div></div>`).join("") : `<p class="muted">No clips in ${esc(sf.cur.name)} yet.</p>`;
+  $("sfClips").querySelectorAll(".mark").forEach(m => { const c = sf.cur.clips.find(x => x.id === m.dataset.id);
+    m.querySelectorAll("[data-f]").forEach(i => i.oninput = i.onchange = () => { c[i.dataset.f] = i.value; store("sf:lessons", sf.lessons); });
+    m.querySelector("[data-go]").onclick = () => { if (!sf.el) return; sf.el.currentTime = c.a; sf.el.play(); };
+    m.querySelector("[data-drop]").onclick = () => { sf.cur.clips = sf.cur.clips.filter(x => x !== c); store("sf:lessons", sf.lessons); renderClips(); renderLessons(); };
+    m.querySelector("[data-make]").onclick = () => makeClip(c); });
+}
+async function makeClip(c) {
+  const el = sf.el; if (!el) { $("sfStatus").textContent = "Add the lesson file again first."; return; }
+  const [W, H] = SIZES[$("sfShape").value], cv = $("sfCanvas"); cv.width = W; cv.height = H; cv.hidden = false; const ctx = cv.getContext("2d");
+  try {
+    await actxResume();
+    const stream = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...mediaAudio(el)]);
+    const R = BS.recorder(stream);
+    el.currentTime = c.a; await new Promise(r => el.onseeked = r);
+    R.rec.start(1000); await el.play();
+    await new Promise(r => { const draw = () => {
+      ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+      if (el.videoWidth) drawCover(ctx, el, W, H, el.videoWidth, el.videoHeight);
+      if ($("sfTitleOn").checked && c.title) textBlock(ctx, c.title, W, H * 0.13, Math.round(W / 15), "#F2F0EB");
+      $("sfStatus").textContent = `Making the clip in real time: ${Math.round((el.currentTime - c.a) / (c.b - c.a) * 100)}%`;
+      if (el.currentTime >= c.b || el.ended) { el.pause(); r(); } else requestAnimationFrame(draw); }; draw(); });
+    R.rec.stop(); const blob = await R.done;
+    BS.download(`${sf.cur.name} - ${c.title || fmt(c.a).replace(":", "m")}.${R.ext}`, blob);
+    $("sfStatus").textContent = "Done. The clip is in your Downloads.";
+  } catch (err) { $("sfStatus").textContent = "That did not work in this browser: " + err.message; }
+}
+
+/* ================= VIDEO GENERATOR ================= */
+let vg = { audio:null, bg:null, bgKind:"", lines:[], times:[], syncing:false, idx:0 };
+const vgEl = document.createElement("audio"); vgEl.preload = "auto";
+let bgVideo = null, bgImg = null;
+$("vgAudio").onchange = e => { const f = e.target.files[0]; if (!f) return; vg.audio = f; vgEl.src = URL.createObjectURL(f); vg.key = "vg:" + fileKey(f); loadVg(); showFiles(); };
+$("vgBg").onchange = e => { const f = e.target.files[0]; if (!f) return; vg.bg = f; const u = URL.createObjectURL(f);
+  if (f.type.startsWith("video")) { bgVideo = document.createElement("video"); bgVideo.src = u; bgVideo.muted = true; bgVideo.loop = true; bgVideo.playsInline = true; bgImg = null; }
+  else { bgImg = new Image(); bgImg.src = u; bgVideo = null; bgImg.onload = drawVg; }
+  showFiles(); };
+function showFiles() { $("vgFiles").textContent = [vg.audio && "Song: " + vg.audio.name, vg.bg && "Background: " + vg.bg.name].filter(Boolean).join(" · "); }
+async function loadVg() { const s = await load(vg.key, null); if (s) { $("vgTitle").value = s.title || ""; $("vgLyrics").value = s.lyrics || ""; vg.times = s.times || []; } readLines(); }
+function saveVg() { if (vg.key) store(vg.key, { title:$("vgTitle").value, lyrics:$("vgLyrics").value, times:vg.times }); }
+function readLines() { vg.lines = $("vgLyrics").value.split("\n").map(s => s.trim()).filter(Boolean); renderLines(); drawVg(); }
+$("vgLyrics").oninput = () => { readLines(); saveVg(); };
+$("vgTitle").oninput = () => { saveVg(); drawVg(); };
+["vgShape","vgSize","vgColor"].forEach(id => $(id).oninput = drawVg);
+function lineAt(t) { let k = -1; for (let i = 0; i < vg.lines.length; i++) if (vg.times[i] != null && vg.times[i] <= t) k = i; return k; }
+function renderLines() { const k = lineAt(vgEl.currentTime || 0); $("vgLines").innerHTML = vg.lines.map((l, i) => `<div class="${i===k?"cur":""}">${vg.times[i] != null ? fmt(vg.times[i]) : "--:--"}  ${esc(l)}</div>`).join(""); }
+$("vgSync").onclick = async () => { if (!vg.audio || !vg.lines.length) { $("vgStatus").textContent = "Add the song and the words first."; return; } vg.times = []; vg.idx = 0; vg.syncing = true; $("vgNext").disabled = false; vgEl.currentTime = 0; await vgEl.play(); $("vgStatus").textContent = "Press Next line as each line is sung."; renderLines(); };
+function nextLine() { if (!vg.syncing) return; vg.times[vg.idx] = vgEl.currentTime; vg.idx++; renderLines(); if (vg.idx >= vg.lines.length) { vg.syncing = false; $("vgNext").disabled = true; $("vgStatus").textContent = "Timing saved. Press Play to watch it, or Make the video."; saveVg(); } }
+$("vgNext").onclick = nextLine;
+document.addEventListener("keydown", e => { if (e.code === "Space" && vg.syncing && !["TEXTAREA","INPUT"].includes(document.activeElement.tagName)) { e.preventDefault(); nextLine(); } });
+$("vgPlay").onclick = () => { if (vgEl.paused) { vgEl.play(); if (bgVideo) bgVideo.play(); } else { vgEl.pause(); if (bgVideo) bgVideo.pause(); } };
+vgEl.onplay = () => { const loop = () => { drawVg(); renderLines(); if (!vgEl.paused) requestAnimationFrame(loop); }; loop(); };
+function drawVg(canvas) {
+  const cv = canvas || $("vgCanvas"), [W, H] = SIZES[$("vgShape").value]; if (cv.width !== W) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext("2d"); ctx.fillStyle = "#0F1115"; ctx.fillRect(0, 0, W, H);
+  if (bgVideo && bgVideo.videoWidth) drawCover(ctx, bgVideo, W, H, bgVideo.videoWidth, bgVideo.videoHeight);
+  else if (bgImg && bgImg.complete && bgImg.naturalWidth) drawCover(ctx, bgImg, W, H, bgImg.naturalWidth, bgImg.naturalHeight);
+  const t = vgEl.currentTime || 0, k = lineAt(t), size = +$("vgSize").value * (W / 1080), color = $("vgColor").value;
+  const title = $("vgTitle").value;
+  if (k < 0 && title) textBlock(ctx, title, W, H / 2, size * 1.3, color);
+  else if (k >= 0) textBlock(ctx, vg.lines[k], W, H / 2, size, color);
+}
+$("vgMake").onclick = async () => {
+  if (!vg.audio) { $("vgStatus").textContent = "Add the song first."; return; }
+  $("vgMake").disabled = true;
+  try {
+    await actxResume();
+    const cv = $("vgCanvas"); drawVg();
+    const R = BS.recorder(new MediaStream([...cv.captureStream(30).getVideoTracks(), ...mediaAudio(vgEl)]));
+    vgEl.currentTime = 0; if (bgVideo) { bgVideo.currentTime = 0; bgVideo.play(); }
+    R.rec.start(1000); await vgEl.play();
+    await new Promise(r => { const tick = () => { $("vgStatus").textContent = `Making the video in real time: ${Math.round(vgEl.currentTime / vgEl.duration * 100)}%`; if (vgEl.ended || vgEl.paused) r(); else requestAnimationFrame(tick); }; tick(); });
+    R.rec.stop(); if (bgVideo) bgVideo.pause(); const blob = await R.done;
+    BS.download(($("vgTitle").value || "lyric video") + "." + R.ext, blob);
+    $("vgStatus").textContent = "Done. The video is in your Downloads.";
+  } catch (err) { $("vgStatus").textContent = "That did not work in this browser: " + err.message; }
+  $("vgMake").disabled = false;
+};
+
+/* ================= YOUR AI ================= */
+function prompt() {
+  return `You are helping me edit videos in HummingBird. Use my Chrome. HummingBird is at ${location.origin}/hummingbird and keeps everything on my own computer.
+
+Long Form (my full episodes, classes and lessons):
+- I open the recording. Help me find the parts to cut (for example songs over someone else's backing track, long pauses, private moments). Play the spot, press "Cut starts here" and "Cut ends here", and write why in the note. Add a chapter with "Chapter here" at each new topic and give it a title.
+- Then press "Make the finished file" (it plays through in real time), or "Download the cut list" if I have my own editing program.
+
+Short Form (clips from each class or lesson):
+- I add the class or lesson. Watch it with me and find clips that are informative, funny or interesting. Mark each with "Clip starts" and "Clip ends", give it a title, a kind and a caption, and press "Make clip".
+
+Video Generator (lyric videos):
+- I add the song, a background picture or video, and paste the words, one line per line. Press "Start timing" and press "Next line" exactly when each line is sung. Then "Make the video".
+
+Rules:
+- Show me every cut and clip before making files, and wait for my OK.
+- Never delete anything on my computer. Making a file only adds a new file to my Downloads.
+- Files are made in real time, so a 10 minute video takes about 10 minutes. Keep the tab open and in front.
+- Two tries at most on a stuck step, then hand it to me.`;
+}
+$("copyPrompt").onclick = () => BS.copy(prompt(), $("copied"));
+
+(async () => {
+  try { await BS.open("hummingbird"); sf.lessons = await load("sf:lessons", []); } catch (e) {}
+  renderLessons(); drawVg();
+  BS.tabs(["long","short","gen","ai"], v => { if (v === "ai") $("prompt").textContent = prompt(); });
+})();
+</script>
+</body>
+</html>
