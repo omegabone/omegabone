@@ -517,8 +517,9 @@ $("importAll").onchange = async e => {
     }
   } catch (e) { $("grid").innerHTML = `<div class="box">This browser is not letting Sparrow save. Open it in a normal (not private) Chrome window.</div>`; }
   renderSettings(); render();
-  const h = location.hash.slice(1); let t = null; try { t = localStorage.getItem("sparrow-tab"); } catch (e) {}
-  show(["queue","ready","platforms","ai","ledger","settings"].includes(h) ? h : (t || "queue"));
+  const OLD = { queue:"do", ready:"don", ledger:"done" }, TABS = ["do","don","done","platforms","analytics","ai","settings"];
+  let h = location.hash.slice(1); h = OLD[h] || h; let t = null; try { t = localStorage.getItem("sparrow-tab"); } catch (e) {} t = OLD[t] || t;
+  show(TABS.includes(h) ? h : (TABS.includes(t) ? t : "do"));
 })();
 </script>
 </body>
