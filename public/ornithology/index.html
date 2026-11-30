@@ -191,7 +191,7 @@ $("songFile").onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   const s = { id:BS.uid(), name:f.name.replace(/\.[^.]+$/, ""), sections:[] };
   $("songMsg").textContent = "Adding…";
-  try { await BS.putFile("song:" + s.id, f); songs.push(s); await BS.set("songs", songs); await pick(s.id); $("songMsg").textContent = ""; }
+  try { await BS.putFile("song:" + s.id, f); songs.push(s); await saveSongs(); await pick(s.id); $("songMsg").textContent = ""; }
   catch (err) { $("songMsg").textContent = "That song could not be kept in this browser."; }
 };
 $("songPick").onchange = () => pick($("songPick").value);
