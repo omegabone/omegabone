@@ -3,13 +3,23 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "music.omegabone.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "music.omegabone.com"
+        }
+      ],
       "destination": "https://omegabone.bandcamp.com/",
       "permanent": false
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "music.omegabone.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "music.omegabone.com"
+        }
+      ],
       "destination": "https://omegabone.bandcamp.com/:path*",
       "permanent": false
     },
@@ -30,6 +40,18 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/BirdSong",
+      "destination": "/birdsong.html"
+    },
+    {
+      "source": "/birdsong",
+      "destination": "/birdsong.html"
+    },
+    {
+      "source": "/BridSong",
+      "destination": "/birdsong.html"
+    },
     {
       "source": "/clipper",
       "destination": "/clipper.html"
