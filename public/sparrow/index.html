@@ -407,11 +407,43 @@ function renderReady() {
 /* ---- ledger ---- */
 function posted() { return videos.filter(v => v.status === "posted").sort((a,b) => (b.postedAt||"").localeCompare(a.postedAt||"")); }
 function renderLedger() {
-  const ps = posted();
-  $("ledgerTable").innerHTML = ps.length ? `<tr><th>Scheduled for</th><th>Platforms</th><th>Title</th><th>File</th><th>Link</th><th>Marked posted</th></tr>` +
-    ps.map(v => `<tr><td class="mono">${esc(v.date)} ${esc(v.slot)}</td><td>${v.platforms.map(k => esc(pname(k))).join(", ")}</td><td>${esc(v.title)}</td><td class="mono">${esc(v.file)}</td><td>${v.link ? `<a href="${esc(v.link)}" target="_blank" rel="noopener" style="color:var(--bright)">Open</a>` : ""}</td><td class="mono">${esc(v.postedAt ? new Date(v.postedAt).toLocaleString() : "")}</td></tr>`).join("")
-    : `<tr><td class="muted">Nothing posted yet.</td></tr>`;
+  const ps = posted().map(v => v.date ? v : { ...v, date:(v.postedAt || "").slice(0, 10) });
+  monthCal("done", ps, v => `<div class="dayrow">${thumbImg(v)}<div><b>${esc(v.slot)}</b> ${esc(v.title)}<div class="muted" style="font-size:.88rem">Went to: ${platLine(v)}</div>${v.link ? `<a href="${esc(v.link)}" target="_blank" rel="noopener" style="color:var(--bright)">Open the post</a>` : ""}<div class="mono" style="font-size:11.5px;color:var(--faint)">${esc(v.file)}${v.postedAt ? " · marked posted " + esc(new Date(v.postedAt).toLocaleString()) : ""}</div></div></div>`);
 }
+
+/* ---- analytics ---- */
+let anPeriod = "week";
+function anRange() {
+  const n = new Date(), t = todayIso();
+  if (anPeriod === "week") return weekOf(n);
+  if (anPeriod === "month") return [iso(new Date(n.getFullYear(), n.getMonth(), 1)), iso(new Date(n.getFullYear(), n.getMonth() + 1, 0))];
+  if (anPeriod === "year") return [n.getFullYear() + "-01-01", n.getFullYear() + "-12-31"];
+  if (anPeriod === "custom") return [$("anFrom").value || "0000-01-01", $("anTo").value || t];
+  return ["0000-01-01", "9999-12-31"];
+}
+function renderAnalytics() {
+  $("anChips").innerHTML = [["week","This week"],["month","This month"],["year","This year"],["all","All time"],["custom","Custom"]].map(([k,l]) => `<button class="chip" data-p="${k}" aria-pressed="${anPeriod===k}">${l}</button>`).join("");
+  $("anChips").querySelectorAll(".chip").forEach(c => c.onclick = () => { anPeriod = c.dataset.p; renderAnalytics(); });
+  $("anCustom").hidden = anPeriod !== "custom";
+  const [a, b] = anRange(), inR = d => d && d >= a && d <= b;
+  const dayOf = v => v.date || (v.postedAt || "").slice(0, 10);
+  const done = videos.filter(v => v.status === "posted" && inR(dayOf(v)));
+  const going = videos.filter(v => v.status === "ready" && inR(v.date));
+  const posts = done.reduce((n, v) => n + v.platforms.length, 0);
+  const waiting = visible().filter(v => v.status !== "posted" && v.status !== "ready").length;
+  $("anTiles").innerHTML = [[done.length, "videos DoNE"], [posts, "posts (video × platform)"], [going.length, "videos on DoN in this time"], [waiting, "videos waiting in Do"]].map(([v,k]) => `<div class="tile"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+  const per = PLATFORMS.map(p => [p.n, done.filter(v => v.platforms.includes(p.k)).length]), mx = Math.max(1, ...per.map(x => x[1]));
+  $("anPlat").innerHTML = per.map(([n, c]) => `<div class="hb"><span>${esc(n)}</span><div class="t"><i style="width:${c / mx * 100}%"></i></div><span class="n">${c}</span></div>`).join("");
+  const days = done.map(dayOf).sort(), lo = a === "0000-01-01" ? (days[0] || todayIso()) : a, hi = b === "9999-12-31" ? todayIso() : b;
+  const span = (new Date(hi) - new Date(lo)) / 864e5, byMonth = span > 92, buckets = {};
+  done.forEach(v => { const d = dayOf(v), k = byMonth ? d.slice(0, 7) : d; buckets[k] = (buckets[k] || 0) + 1; });
+  const keys = []; const c = new Date(lo + "T12:00"), end = new Date(hi + "T12:00");
+  if (span <= 400 || byMonth) { while (c <= end && keys.length < 400) { const k = byMonth ? iso(c).slice(0, 7) : iso(c); if (!keys.includes(k)) keys.push(k); byMonth ? c.setMonth(c.getMonth() + 1, 1) : c.setDate(c.getDate() + 1); } }
+  const bm = Math.max(1, ...keys.map(k => buckets[k] || 0));
+  $("anTimeTitle").textContent = byMonth ? "Videos DoNE each month" : "Videos DoNE each day";
+  $("anTime").innerHTML = keys.length ? keys.map(k => `<div class="hb"><span class="mono">${byMonth ? new Date(k + "-15").toLocaleString(undefined, { month:"short", year:"numeric" }) : new Date(k + "T12:00").toLocaleDateString(undefined, { weekday:"short", month:"short", day:"numeric" })}</span><div class="t"><i style="width:${(buckets[k] || 0) / bm * 100}%"></i></div><span class="n">${buckets[k] || 0}</span></div>`).join("") : `<p class="muted" style="margin:0">Nothing DoNE yet.</p>`;
+}
+$("anFrom").onchange = renderAnalytics; $("anTo").onchange = renderAnalytics;
 function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
 $("exportCsv").onclick = () => {
   const q = s => '"' + String(s ?? "").replace(/"/g, '""') + '"';
