@@ -41,6 +41,14 @@
   ],
   "rewrites": [
     {
+      "source": "/sparrow",
+      "destination": "/sparrow/index.html"
+    },
+    {
+      "source": "/Sparrow",
+      "destination": "/sparrow/index.html"
+    },
+    {
       "source": "/BirdSong",
       "destination": "/birdsong.html"
     },

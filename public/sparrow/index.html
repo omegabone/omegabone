@@ -202,7 +202,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 /* ---- storage: IndexedDB, all in this browser ---- */
 let idb;
 function openDb() { return new Promise((res, rej) => { const r = indexedDB.open("sparrow", 1); r.onupgradeneeded = () => { r.result.createObjectStore("kv"); r.result.createObjectStore("videos"); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
-function tx(store, mode, fn) { return new Promise((res, rej) => { const t = idb.transaction(store, mode); const s = t.objectStore(store); const out = fn(s); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); }); }
+function tx(store, mode, fn) { return new Promise((res, rej) => { const t = idb.transaction(store, mode); const s = t.objectStore(store); const out = fn(s); t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out); t.onerror = () => rej(t.error); }); }
 const kvGet = k => tx("kv", "readonly", s => s.get(k));
 const kvSet = (k, v) => tx("kv", "readwrite", s => s.put(v, k));
 const vidPut = v => tx("videos", "readwrite", s => s.put(v, v.key));
@@ -381,7 +381,7 @@ function posted() { return videos.filter(v => v.status === "posted").sort((a,b) 
 function renderLedger() {
   const ps = posted();
   $("ledgerTable").innerHTML = ps.length ? `<tr><th>Scheduled for</th><th>Platforms</th><th>Title</th><th>File</th><th>Link</th><th>Marked posted</th></tr>` +
-    ps.map(v => `<tr><td class="mono">${esc(v.date)} ${esc(v.slot)}</td><td>${v.platforms.map(k => esc(pname(k))).join(", ")}</td><td>${esc(v.title)}</td><td class="mono">${esc(v.file)}</td><td>${v.link ? `<a href="${esc(v.link)}" target="_blank" rel="noopener" style="color:var(--bright)">Open</a>` : ""}</td><td class="mono">${esc((v.postedAt||"").slice(0,16).replace("T"," "))}</td></tr>`).join("")
+    ps.map(v => `<tr><td class="mono">${esc(v.date)} ${esc(v.slot)}</td><td>${v.platforms.map(k => esc(pname(k))).join(", ")}</td><td>${esc(v.title)}</td><td class="mono">${esc(v.file)}</td><td>${v.link ? `<a href="${esc(v.link)}" target="_blank" rel="noopener" style="color:var(--bright)">Open</a>` : ""}</td><td class="mono">${esc(v.postedAt ? new Date(v.postedAt).toLocaleString() : "")}</td></tr>`).join("")
     : `<tr><td class="muted">Nothing posted yet.</td></tr>`;
 }
 function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
