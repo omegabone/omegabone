@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BirdSong Guild</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F1115; --panel: #171B22; --card: #1E232D; --border: #262C38; --track: #12151B; --line-soft: #1E242E;
+    --white: #F2F0EB; --dim: #A7AEBB; --faint: #94A3B8; --slate-dim: #64748B;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--white); }
+  body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  header { position: sticky; top: 0; z-index: 5; height: 76px; display: flex; align-items: center; padding: 0 28px; background: var(--bg); border-bottom: 1px solid var(--line-soft); }
+  .brand-words { display: flex; flex-direction: column; line-height: 1.15; }
+  .wordmark { font-weight: 600; font-size: 26.6px; letter-spacing: -.01em; }
+  .byline { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--faint); }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 28px 64px; }
+  h1 { font-size: 2rem; font-weight: 700; margin: 0 0 6px; letter-spacing: -.01em; }
+  .lede { color: var(--dim); margin: 0 0 32px; }
+  .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .app { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .app-top { display: flex; align-items: center; gap: 16px; }
+  .tile { width: 84px; height: 84px; flex: none; background: #000; border-radius: 18px; display: grid; place-items: center; overflow: hidden; }
+  .tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .app h2 { margin: 0; font-size: 1.45rem; font-weight: 600; line-height: 1.2; color: var(--bright); }
+  .app .what { margin: 2px 0 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--faint); }
+  .app p.desc { margin: 0; color: var(--dim); }
+  .app .go { align-self: flex-start; margin-top: auto; display: inline-block; text-decoration: none; font-weight: 600; font-size: .95rem; padding: .6rem 1.15rem; border-radius: 10px; background: var(--accent); color: var(--btn-text); }
+  .app .go:hover { background: var(--bright); }
+  .app .note { margin: 0; font-size: .85rem; color: var(--slate-dim); }
+  .o { --accent: #E5A93C; --bright: #F2C66D; --btn-text: #191204; }
+  .h { --accent: #22C55E; --bright: #4ADE80; --btn-text: #052E16; }
+  .d { --accent: #A78BFA; --bright: #C4B5FD; --btn-text: #1E1033; }
+  .s { --accent: #C42A40; --bright: #E8566A; --btn-text: #FFFFFF; }
+  @media (max-width: 760px) {
+    header { padding: 0 16px; }
+    main { padding: 28px 16px 48px; }
+    .apps { grid-template-columns: 1fr; }
+    .tile { width: 68px; height: 68px; border-radius: 15px; }
+    h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-words"><span class="wordmark">BirdSong Guild</span><span class="byline">omegabone.com</span></div>
+</header>
+<main>
+  <h1>The Apps</h1>
+  <p class="lede">Every BirdSong Guild app in one place.</p>
+  <div class="apps">
+
+    <section class="app o">
+      <div class="app-top">
+        <div class="tile"><img src="/birdsong/icon-o.png" alt="Ornithology icon"></div>
+        <div><h2>Ornithology</h2><p class="what">music</p></div>
+      </div>
+      <p class="desc">Listen to a song, slow it down, change the key, and see it written out as sheet music.</p>
+      <a class="go" href="/orinthology">Open Ornithology</a>
+    </section>
+
+    <section class="app h">
+      <div class="app-top">
+        <div class="tile"><img src="/birdsong/icon-h.png" alt="HummingBird icon"></div>
+        <div><h2>HummingBird</h2><p class="what">Long Form, Short Form, Video Generator</p></div>
+      </div>
+      <p class="desc">Born from the pulse of Cuba, where the Come With Me journey begins, Hummingbird moves with effortless agility, precision, and untamed grace. Like the hummingbird suspended in pure frequency, this space empowers you to alchemize raw light, time, and motion into a living visual transmission. By uniting vocal coaching, the narrative current of the Come With Me suite, and intuitive editing, you strip away the static so your soul’s true rhythm is seen and felt.</p>
+      <a class="go" href="http://localhost:8800/">Open HummingBird</a>
+      <p class="note">Runs on this computer.</p>
+    </section>
+
+    <section class="app d">
+      <div class="app-top">
+        <div class="tile"><img src="/birdsong/icon-d.png" alt="Doves icon"></div>
+        <div><h2>Doves</h2><p class="what">story editing</p></div>
+      </div>
+    </section>
+
+    <section class="app s">
+      <div class="app-top">
+        <div class="tile"><img src="/birdsong/icon-s.png" alt="Sparrow icon"></div>
+        <div><h2>Sparrow</h2><p class="what">publishing</p></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+</body>
+</html>
