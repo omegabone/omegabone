@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sparrow by BirdSong Guild</title>
+<link rel="icon" href="/sparrow/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0F1115; --panel:#171B22; --card:#1E232D; --border:#262C38; --track:#12151B; --line-soft:#1E242E;
+    --white:#F2F0EB; --dim:#A7AEBB; --faint:#94A3B8; --slate-dim:#64748B;
+    --accent:#C42A40; --bright:#E8566A; --accent-deep:#A71D31; --btn-text:#FFFFFF;
+    --sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html,body { margin:0; background:var(--bg); color:var(--white); }
+  body { font-family:var(--sans); font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  button,input,select,textarea { font:inherit; color:inherit; }
+  header { position:sticky; top:0; z-index:10; min-height:76px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; padding:8px 28px; background:var(--bg); border-bottom:1px solid var(--line-soft); }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand img { width:44px; height:44px; border-radius:10px; background:#000; display:block; }
+  .brand-words { display:flex; flex-direction:column; line-height:1.15; }
+  .wordmark { font-weight:600; font-size:26.6px; letter-spacing:-.01em; }
+  .byline { font-family:var(--mono); font-size:12px; color:var(--bright); }
+  .section-nav { display:flex; align-items:center; gap:.15rem; background:var(--track); border:1px solid var(--line-soft); border-radius:10px; padding:.22rem; flex-wrap:wrap; margin-inline:auto; }
+  .section-nav button,.section-nav a { border:0; background:transparent; color:var(--dim); font-size:1rem; font-weight:600; padding:.6rem 1rem; border-radius:999px; min-height:2.9rem; display:inline-flex; align-items:center; gap:.4rem; text-decoration:none; cursor:pointer; }
+  .section-nav img { width:20px; height:20px; display:block; }
+  .section-nav button:hover,.section-nav a:hover { color:var(--white); }
+  .section-nav button[aria-selected="true"] { background:var(--card); color:var(--bright); box-shadow:inset 0 0 0 1px var(--border); }
+  main { max-width:1180px; margin:0 auto; padding:24px 28px 64px; }
+  h2 { font-size:1.3rem; font-weight:600; margin:0 0 8px; }
+  h3 { font-size:1.1rem; font-weight:600; margin:0 0 4px; }
+  .muted { color:var(--dim); }
+  .box { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px 20px; }
+  .stack { display:flex; flex-direction:column; gap:16px; }
+  .btn { border:1px solid var(--border); background:var(--card); border-radius:10px; padding:.5rem .95rem; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; color:var(--white); }
+  .btn:hover { border-color:var(--accent); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--btn-text); }
+  .btn.primary:hover { background:var(--bright); border-color:var(--bright); }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .btn.sm { font-size:.8rem; padding:.35rem .55rem; text-align:center; }
+  .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+  .counts { display:flex; gap:20px; flex-wrap:wrap; color:var(--dim); }
+  .counts b { font-family:var(--mono); font-weight:500; color:var(--white); }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 16px; }
+  .chip { border:1px solid var(--border); background:var(--card); color:var(--dim); border-radius:999px; padding:4px 12px; font-size:.85rem; cursor:pointer; }
+  .chip[aria-pressed="true"] { color:var(--bright); border-color:var(--accent); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; }
+  .vid { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; display:grid; grid-template-columns:96px 1fr; gap:12px; }
+  .th { display:flex; flex-direction:column; gap:8px; }
+  .th img,.th .ph { width:96px; height:170px; object-fit:cover; border-radius:10px; background:#000; display:block; }
+  .lbl { font-family:var(--mono); font-size:11px; color:var(--faint); margin:2px 0 3px; }
+  .meta { font-family:var(--mono); font-size:11.5px; color:var(--faint); margin:2px 0 6px; word-break:break-word; }
+  textarea,input[type=text],input[type=url],input[type=date],select { width:100%; min-width:0; background:var(--track); border:1px solid var(--border); border-radius:10px; padding:7px 9px; font-size:.9rem; color-scheme:dark; }
+  textarea { min-height:64px; resize:vertical; }
+  textarea.ttl { min-height:0; font-weight:600; resize:none; }
+  .row2 { display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+  .plats { display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:6px; }
+  label.ck { display:inline-flex; align-items:center; gap:6px; font-size:.85rem; color:var(--dim); cursor:pointer; }
+  label.ck input { accent-color:var(--accent); width:15px; height:15px; }
+  .acts { grid-column:1/-1; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .tag { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em; border:1px solid var(--border); border-radius:999px; padding:2px 9px; color:var(--dim); }
+  .tag.ready { color:var(--bright); border-color:var(--accent); }
+  .tag.posted { background:var(--accent); color:var(--btn-text); border-color:var(--accent); }
+  .warn { font-size:.8rem; color:var(--bright); margin-top:4px; }
+  .more { display:flex; justify-content:center; margin-top:18px; }
+  .plat { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
+  .plat .box p { margin:6px 0; color:var(--dim); font-size:.92rem; }
+  .mono { font-family:var(--mono); font-size:12px; color:var(--faint); }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line-soft); vertical-align:top; }
+  th { font-family:var(--mono); font-size:11px; color:var(--faint); font-weight:500; text-transform:uppercase; letter-spacing:.05em; }
+  .scroll { overflow-x:auto; }
+  pre.prompt { white-space:pre-wrap; font-family:var(--mono); font-size:12.5px; color:var(--dim); background:var(--track); border:1px solid var(--border); border-radius:10px; padding:14px; margin:10px 0 0; max-height:520px; overflow:auto; }
+  .set { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+  .set label.f { display:flex; flex-direction:column; gap:4px; font-size:.85rem; color:var(--dim); margin-bottom:10px; }
+  .empty { text-align:center; padding:40px 20px; }
+  @media (max-width:860px) {
+    header { padding:8px 16px; gap:10px; }
+    .section-nav { margin-inline:0; }
+    .section-nav button,.section-nav a { padding:.45rem .65rem; font-size:.85rem; min-height:2.4rem; }
+    .wordmark { font-size:22px; }
+    main { padding:18px 16px 48px; }
+    .grid,.plat,.set { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/sparrow/icon.png" alt=""><div class="brand-words"><span class="wordmark">Sparrow</span><span class="byline">by BirdSong Guild</span></div></div>
+  <nav class="section-nav" role="tablist">
+    <a href="/BirdSong"><img src="/sparrow/home.png" alt="">Home</a>
+    <button data-v="queue" aria-selected="true">Queue</button>
+    <button data-v="ready" aria-selected="false">Ready</button>
+    <button data-v="platforms" aria-selected="false">Platforms</button>
+    <button data-v="ai" aria-selected="false">Your AI</button>
+    <button data-v="ledger" aria-selected="false">Ledger</button>
+    <button data-v="settings" aria-selected="false">Settings</button>
+  </nav>
+</header>
+<main>
+
+<section class="view" id="v-queue">
+  <div class="bar">
+    <div class="counts" id="counts"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn primary" id="pickFolder">Choose your video folder</button>
+      <button class="btn" id="reload" hidden>Reload folder</button>
+    </div>
+  </div>
+  <p class="muted" id="folderLine" hidden></p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button class="btn" id="more" hidden>Show more</button></div>
+  <input type="file" id="fallbackPick" webkitdirectory multiple hidden>
+</section>
+
+<section class="view stack" id="v-ready" hidden>
+  <div class="box">
+    <h2>Ready to post</h2>
+    <p class="muted" style="margin:0">Your AI reads this list. After it posts a video and checks it on the platform, it presses Posted and pastes the link.</p>
+  </div>
+  <div class="box scroll"><table id="readyTable"></table></div>
+</section>
+
+<section class="view stack" id="v-platforms" hidden>
+  <div class="plat" id="plat"></div>
+</section>
+
+<section class="view stack" id="v-ai" hidden>
+  <div class="box">
+    <h2>Your AI</h2>
+    <p class="muted">Sparrow works with any AI that can use your Chrome: Claude in Chrome, ChatGPT agent, Grok, Comet, Gemini. Copy this and give it to your AI.</p>
+    <button class="btn primary" id="copyPrompt">Copy for your AI</button> <span class="mono" id="copied"></span>
+    <pre class="prompt" id="prompt"></pre>
+  </div>
+</section>
+
+<section class="view stack" id="v-ledger" hidden>
+  <div class="box">
+    <div class="bar" style="margin:0 0 10px"><h2 style="margin:0">Ledger</h2><button class="btn" id="exportCsv">Download as a spreadsheet</button></div>
+    <div class="scroll"><table id="ledgerTable"></table></div>
+  </div>
+</section>
+
+<section class="view stack" id="v-settings" hidden>
+  <div class="set">
+    <div class="box">
+      <h3>Your accounts</h3>
+      <p class="muted" style="font-size:.88rem">Your own pages and handles, so your AI posts to the right place.</p>
+      <div id="accounts"></div>
+    </div>
+    <div class="box">
+      <h3>Posting times</h3>
+      <label class="f">One per line: time, then a name. Your own time zone.
+        <textarea id="slotsBox" rows="6" placeholder="09:00 Morning"></textarea></label>
+      <label class="f">Your time zone<input type="text" id="tzBox"></label>
+      <h3 style="margin-top:14px">Warnings</h3>
+      <label class="ck"><input type="checkbox" id="ckDash">Warn on em dashes</label><br>
+      <label class="ck"><input type="checkbox" id="ckTags">Warn on hashtags</label><br>
+      <label class="ck"><input type="checkbox" id="ckEmoji">Warn on emoji</label>
+      <label class="f" style="margin-top:10px">Words to warn about, separated by commas<input type="text" id="wordsBox"></label>
+      <label class="ck"><input type="checkbox" id="ckHoriz">Hide horizontal videos</label>
+    </div>
+    <div class="box">
+      <h3>Keep a copy</h3>
+      <p class="muted" style="font-size:.88rem">Everything you enter stays in this browser on this computer. Download a copy to keep it safe or move it to another computer.</p>
+      <button class="btn" id="exportAll">Download a copy</button>
+      <label class="btn" style="margin-left:6px">Load a copy<input type="file" id="importAll" accept="application/json" hidden></label>
+      <p class="mono" id="importMsg"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+const PLATFORMS = [
+  {k:"youtube", n:"YouTube", where:"studio.youtube.com", url:"https://studio.youtube.com", file:"Full-size video",
+   steps:"Create, Upload videos, pick the file. Title, description, thumbnail. Visibility: Schedule, then the date and time. Check it in the Studio content list."},
+  {k:"facebook", n:"Facebook Page", where:"business.facebook.com (Meta Business Suite)", url:"https://business.facebook.com", file:"Full-size video",
+   steps:"One post for the Facebook Page and Instagram together. Add photo/video, wait until the file name shows, paste the description. If it turns into a 3-step reel flow, its Share button posts NOW: never double-click Next; on the last step choose Scheduling options, Schedule, set date and time, then press the button named Schedule. Check both in the Planner."},
+  {k:"instagram", n:"Instagram", where:"business.facebook.com (Meta Business Suite)", url:"https://business.facebook.com", file:"Full-size video",
+   steps:"Posted in the same Meta Business Suite post as the Facebook Page (tick both). Set the cover from the thumbnail if asked. Check it in the Planner."},
+  {k:"tiktok", n:"TikTok", where:"tiktok.com/tiktokstudio/upload", url:"https://www.tiktok.com/tiktokstudio/upload", file:"A copy under 10 MB if the upload refuses the full size",
+   steps:"Upload the file. Click into the description box, select all, delete, paste. Choose Schedule, pick date and time (15 minutes to 10 days ahead). Scheduled TikToks cannot be edited, so check everything first. Check it in TikTok Studio, Content."},
+  {k:"rednote", n:"RedNote", where:"creator.rednote.com", url:"https://creator.rednote.com/publish/publish?from=menu&target=video", file:"Full-size 1080 video",
+   steps:"Upload the file. Title (标题) 40 characters at most. Paste the description. The schedule (定时发布) is Beijing time, GMT+8: convert first; a time already past in Beijing posts at once. Press the red 定时发布 button (发布 alone posts now); the page must show 发布成功. Check in the note manager."},
+  {k:"linkedin", n:"LinkedIn", where:"linkedin.com", url:"https://www.linkedin.com/", file:"Full-size video",
+   steps:"Start a post, add the video, paste the description, use the clock icon to schedule. Check it under scheduled posts."},
+  {k:"x", n:"X", where:"x.com", url:"https://x.com/compose/post", file:"At most 1280 on the long side",
+   steps:"New post, add the video, paste the description, use the calendar icon to schedule. Check it under Unsent posts, Scheduled."},
+];
+const PAGE = 24;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---- storage: IndexedDB, all in this browser ---- */
+let idb;
+function openDb() { return new Promise((res, rej) => { const r = indexedDB.open("sparrow", 1); r.onupgradeneeded = () => { r.result.createObjectStore("kv"); r.result.createObjectStore("videos"); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+function tx(store, mode, fn) { return new Promise((res, rej) => { const t = idb.transaction(store, mode); const s = t.objectStore(store); const out = fn(s); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); }); }
+const kvGet = k => tx("kv", "readonly", s => s.get(k));
+const kvSet = (k, v) => tx("kv", "readwrite", s => s.put(v, k));
+const vidPut = v => tx("videos", "readwrite", s => s.put(v, v.key));
+const vidAll = () => tx("videos", "readonly", s => s.getAll());
+
+let settings = { accounts:{}, slots:[["09:00","Morning"],["13:00","Afternoon"],["19:00","Evening"]], tz: Intl.DateTimeFormat().resolvedOptions().timeZone, checks:{dash:false,tags:false,emoji:false,words:[]}, hideHoriz:true, defaults:["youtube","facebook","instagram","tiktok"] };
+let videos = [], files = new Map(), filter = "all", shown = PAGE, folderName = "";
+
+/* ---- tabs ---- */
+function show(v) {
+  document.querySelectorAll(".section-nav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === v)));
+  document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-" + v);
+  try { localStorage.setItem("sparrow-tab", v); } catch (e) {}
+  if (v === "ready") renderReady();
+  if (v === "ledger") renderLedger();
+  if (v === "ai") renderPrompt();
+}
+document.querySelectorAll(".section-nav button").forEach(b => b.onclick = () => { history.replaceState(null, "", "#" + b.dataset.v); show(b.dataset.v); });
+
+/* ---- folder ---- */
+async function readDir(handle) {
+  const out = [];
+  for await (const e of handle.values()) {
+    if (e.kind === "file" && /\.(mp4|mov|m4v)$/i.test(e.name) && !e.name.startsWith(".")) out.push(await e.getFile());
+  }
+  return out;
+}
+async function useFiles(list, name) {
+  folderName = name; files.clear();
+  for (const f of list) files.set(name + "/" + f.name, f);
+  const known = new Map(videos.map(v => [v.key, v]));
+  for (const [key, f] of files) {
+    if (!known.has(key)) {
+      const v = { key, file:f.name, folder:name, mb:+(f.size/1e6).toFixed(1), title:f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " "), description:"", platforms:[...settings.defaults], slot:"", date:"", approved:false, status:"new", thumb:"", orient:"", links:{}, added:new Date().toISOString() };
+      videos.push(v); await vidPut(v);
+    }
+  }
+  $("folderLine").hidden = false; $("folderLine").textContent = "Folder: " + name + " (" + files.size + " videos)";
+  $("reload").hidden = !dirHandle;
+  render(); makeThumbs();
+}
+let dirHandle = null;
+$("pickFolder").onclick = async () => {
+  if (window.showDirectoryPicker) {
+    try { dirHandle = await showDirectoryPicker({ id:"sparrow-videos", mode:"read" }); await kvSet("dir", dirHandle); await useFiles(await readDir(dirHandle), dirHandle.name); } catch (e) {}
+  } else $("fallbackPick").click();
+};
+$("fallbackPick").onchange = e => { const l = [...e.target.files].filter(f => /\.(mp4|mov|m4v)$/i.test(f.name)); const name = (e.target.files[0]?.webkitRelativePath || "folder/").split("/")[0]; useFiles(l, name); };
+$("reload").onclick = async () => { if (!dirHandle) return; try { if (await dirHandle.requestPermission({ mode:"read" }) === "granted") await useFiles(await readDir(dirHandle), dirHandle.name); } catch (e) {} };
+
+/* ---- thumbnails, made in the browser ---- */
+let thumbBusy = false;
+async function makeThumbs() {
+  if (thumbBusy) return; thumbBusy = true;
+  for (const v of videos) {
+    const f = files.get(v.key);
+    if (!f || (v.thumb && v.orient)) continue;
+    try {
+      const r = await frame(f);
+      if (!v.thumb) v.thumb = r.img;
+      v.orient = r.w > r.h ? "horizontal" : "vertical";
+      await vidPut(v);
+      const img = document.querySelector(`.vid[data-k="${CSS.escape(v.key)}"] .th img, .vid[data-k="${CSS.escape(v.key)}"] .th .ph`);
+      if (img) render();
+    } catch (e) {}
+  }
+  thumbBusy = false; render();
+}
+function frame(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), el = document.createElement("video");
+    el.muted = true; el.preload = "metadata"; el.src = url;
+    const done = () => URL.revokeObjectURL(url);
+    el.onloadedmetadata = () => { el.currentTime = Math.min(1, (el.duration || 2) / 2); };
+    el.onseeked = () => {
+      const w = el.videoWidth, h = el.videoHeight, H = 320, W = Math.round(H * w / h);
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      c.getContext("2d").drawImage(el, 0, 0, W, H);
+      done(); res({ img:c.toDataURL("image/jpeg", .7), w, h });
+    };
+    el.onerror = () => { done(); rej(new Error("no frame")); };
+    setTimeout(() => { done(); rej(new Error("timeout")); }, 15000);
+  });
+}
+
+/* ---- checks ---- */
+function checks(t) {
+  const c = settings.checks, w = [];
+  if (c.dash && /—/.test(t)) w.push("em dash");
+  for (const word of c.words || []) if (word && new RegExp("\\b" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(t)) w.push("the word " + word);
+  if (c.tags && /#\w/.test(t)) w.push("a hashtag");
+  if (c.emoji && /\p{Extended_Pictographic}/u.test(t)) w.push("an emoji");
+  return w.length ? "Take out: " + w.join(", ") + "." : "";
+}
+
+/* ---- queue ---- */
+const FILTERS = [["all","All"],["approved","Approved"],["ready","Ready to post"],["posted","Posted"]];
+const visible = () => videos.filter(v => !(settings.hideHoriz && v.orient === "horizontal"));
+function list() {
+  const vs = visible();
+  return filter === "all" ? vs : filter === "approved" ? vs.filter(v => v.approved && v.status !== "posted") : vs.filter(v => v.status === filter);
+}
+const canReady = v => v.approved && v.slot && v.date && v.title.trim() && v.description.trim() && v.platforms.length;
+function render() {
+  const vs = visible();
+  $("counts").innerHTML = `<span><b>${vs.length}</b> videos</span><span><b>${vs.filter(v=>v.approved).length}</b> approved</span><span><b>${vs.filter(v=>v.status==="ready").length}</b> ready to post</span><span><b>${vs.filter(v=>v.status==="posted").length}</b> posted</span>`;
+  $("chips").innerHTML = FILTERS.map(([k,l]) => `<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join("");
+  $("chips").querySelectorAll(".chip").forEach(c => c.onclick = () => { filter = c.dataset.f; shown = PAGE; render(); });
+  const items = list();
+  if (!videos.length) { $("grid").innerHTML = `<div class="box empty" style="grid-column:1/-1"><h3>Start with your videos</h3><p class="muted">Choose the folder that holds your finished videos. Nothing is uploaded: Sparrow reads them in your browser.</p></div>`; $("more").hidden = true; return; }
+  $("grid").innerHTML = items.slice(0, shown).map(card).join("") || `<div class="box muted">Nothing here.</div>`;
+  $("more").hidden = items.length <= shown;
+  $("grid").querySelectorAll(".vid").forEach(wire);
+}
+function card(v) {
+  const off = v.status === "posted" ? "disabled" : "";
+  const here = files.has(v.key);
+  return `<div class="vid" data-k="${esc(v.key)}">
+    <div class="th">${v.thumb ? `<img src="${v.thumb}" alt="Thumbnail">` : `<div class="ph"></div>`}
+      ${off ? "" : `<label class="btn sm">Thumbnail<input type="file" accept="image/png,image/jpeg" data-thumb hidden></label>`}</div>
+    <div style="min-width:0">
+      <div class="lbl">Title</div>
+      <textarea class="ttl" rows="2" ${off}>${esc(v.title)}</textarea>
+      <div class="meta">${esc(v.folder)}/${esc(v.file)} · ${v.mb} MB${here ? "" : " · choose the folder again to see it"}</div>
+      <div class="lbl">Description</div>
+      <textarea class="desc" ${off}>${esc(v.description)}</textarea>
+      <div class="warn">${esc(checks(v.title + " " + v.description))}</div>
+      <div class="row2">
+        <select data-f="slot" ${off}><option value="">Time</option>${settings.slots.map(([t,l]) => `<option value="${esc(t)}" ${v.slot===t?"selected":""}>${esc(t + " " + l)}</option>`).join("")}</select>
+        <input type="date" data-f="date" value="${esc(v.date)}" ${off}>
+      </div>
+      <div class="plats">${PLATFORMS.map(p => `<label class="ck"><input type="checkbox" data-p="${p.k}" ${v.platforms.includes(p.k)?"checked":""} ${off}>${p.n}</label>`).join("")}</div>
+    </div>
+    <div class="acts">
+      <label class="ck"><input type="checkbox" data-f="approved" ${v.approved?"checked":""} ${off}>Approved</label>
+      ${v.status==="posted" ? `<span class="tag posted">Posted</span>` : v.status==="ready"
+        ? `<span class="tag ready">Ready to post</span><button class="btn sm" data-a="new">Not ready</button>`
+        : `<button class="btn primary" data-a="ready" ${canReady(v)?"":"disabled"} title="Needs approval, title, description, time, date and at least one platform">Ready to post</button>`}
+    </div>
+  </div>`;
+}
+const find = k => videos.find(v => v.key === k);
+async function save(v, patch) { Object.assign(v, patch); await vidPut(v); }
+function wire(el) {
+  const v = find(el.dataset.k);
+  const refresh = () => { el.querySelector(".warn").textContent = checks(v.title + " " + v.description); const b = el.querySelector('[data-a="ready"]'); if (b) b.disabled = !canReady(v); };
+  el.querySelector(".ttl").oninput = e => { save(v, { title:e.target.value }); refresh(); };
+  el.querySelector(".desc").oninput = e => { save(v, { description:e.target.value }); refresh(); };
+  el.querySelectorAll("[data-f]").forEach(i => i.onchange = async () => { await save(v, { [i.dataset.f]: i.type === "checkbox" ? i.checked : i.value }); if (i.dataset.f === "approved" && !i.checked && v.status === "ready") await save(v, { status:"new" }); render(); });
+  el.querySelectorAll("[data-p]").forEach(i => i.onchange = async () => { const p = new Set(v.platforms); i.checked ? p.add(i.dataset.p) : p.delete(i.dataset.p); await save(v, { platforms:[...p] }); refresh(); });
+  el.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => { await save(v, { status:b.dataset.a }); render(); });
+  const fi = el.querySelector("[data-thumb]");
+  if (fi) fi.onchange = () => { const f = fi.files[0]; if (!f) return; const r = new FileReader(); r.onload = async () => { await save(v, { thumb:r.result, ownThumb:true }); render(); }; r.readAsDataURL(f); };
+}
+$("more").onclick = () => { shown += PAGE; render(); };
+
+/* ---- ready list (what the AI reads) ---- */
+const pname = k => (PLATFORMS.find(p => p.k === k) || {}).n || k;
+function renderReady() {
+  const rs = videos.filter(v => v.status === "ready").sort((a,b) => (a.date + a.slot).localeCompare(b.date + b.slot));
+  if (!rs.length) { $("readyTable").innerHTML = `<tr><td class="muted">Nothing is ready to post yet. In the Queue, fill in a video and press Ready to post.</td></tr>`; return; }
+  $("readyTable").innerHTML = `<tr><th>Date</th><th>Time</th><th>Platforms</th><th>File</th><th>Title</th><th>Description</th><th>Thumbnail</th><th></th></tr>` +
+    rs.map(v => `<tr data-k="${esc(v.key)}"><td class="mono">${esc(v.date)}</td><td class="mono">${esc(v.slot)} ${esc(settings.tz)}</td><td>${v.platforms.map(k => esc(pname(k) + (settings.accounts[k] ? " (" + settings.accounts[k] + ")" : ""))).join("<br>")}</td>
+      <td class="mono">${esc(v.folder)}/${esc(v.file)}</td><td>${esc(v.title)}</td><td style="white-space:pre-wrap">${esc(v.description)}</td>
+      <td>${v.thumb ? `<img src="${v.thumb}" alt="Thumbnail" style="width:48px;border-radius:6px">${v.ownThumb ? "" : '<div class="mono">a frame</div>'}` : ""}</td>
+      <td><input type="url" placeholder="Link to the post" data-link style="min-width:160px"><button class="btn sm" data-posted style="margin-top:6px">Posted</button></td></tr>`).join("");
+  $("readyTable").querySelectorAll("[data-posted]").forEach(b => b.onclick = async () => {
+    const tr = b.closest("tr"), v = find(tr.dataset.k), link = tr.querySelector("[data-link]").value.trim();
+    await save(v, { status:"posted", postedAt:new Date().toISOString(), link }); renderReady(); render();
+  });
+}
+
+/* ---- ledger ---- */
+function posted() { return videos.filter(v => v.status === "posted").sort((a,b) => (b.postedAt||"").localeCompare(a.postedAt||"")); }
+function renderLedger() {
+  const ps = posted();
+  $("ledgerTable").innerHTML = ps.length ? `<tr><th>Scheduled for</th><th>Platforms</th><th>Title</th><th>File</th><th>Link</th><th>Marked posted</th></tr>` +
+    ps.map(v => `<tr><td class="mono">${esc(v.date)} ${esc(v.slot)}</td><td>${v.platforms.map(k => esc(pname(k))).join(", ")}</td><td>${esc(v.title)}</td><td class="mono">${esc(v.file)}</td><td>${v.link ? `<a href="${esc(v.link)}" target="_blank" rel="noopener" style="color:var(--bright)">Open</a>` : ""}</td><td class="mono">${esc((v.postedAt||"").slice(0,16).replace("T"," "))}</td></tr>`).join("")
+    : `<tr><td class="muted">Nothing posted yet.</td></tr>`;
+}
+function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+$("exportCsv").onclick = () => {
+  const q = s => '"' + String(s ?? "").replace(/"/g, '""') + '"';
+  const rows = [["Date","Time","Platforms","Title","Description","File","Link","Marked posted"], ...posted().map(v => [v.date, v.slot, v.platforms.map(pname).join(" + "), v.title, v.description, v.file, v.link || "", v.postedAt || ""])];
+  download("sparrow-ledger.csv", rows.map(r => r.map(q).join(",")).join("\n"), "text/csv");
+};
+
+/* ---- platforms ---- */
+$("plat").innerHTML = PLATFORMS.map(p => `<div class="box"><h3>${p.n}</h3><div class="mono">${esc(p.where)}</div><p><b style="color:var(--white)">File:</b> ${esc(p.file)}</p><p>${esc(p.steps)}</p><a class="btn" href="${p.url}" target="_blank" rel="noopener">Open ${p.n}</a></div>`).join("");
+
+/* ---- prompt for any AI ---- */
+function renderPrompt() {
+  const acc = PLATFORMS.filter(p => settings.accounts[p.k]).map(p => `- ${p.n}: ${settings.accounts[p.k]}`).join("\n") || "- (none set yet: ask me which account to use)";
+  $("prompt").textContent =
+`You are posting my videos with Sparrow. Use my Chrome, where I am logged in.
+
+1. Open ${location.origin}/sparrow#ready in my Chrome. That table is the list. Post ONLY the videos on it. Nothing else.
+2. Before posting anything, show me the full plan: each video, platform, date and time (${settings.tz}). Wait for my go.
+3. On each platform, first read its own scheduled list so nothing gets posted twice.
+4. For each video and each platform on its row: upload the file named in the File column (it is on my computer in that folder; if you cannot pick files yourself, ask me to pick it in the upload window). Use my title and description exactly. Use the thumbnail shown wherever the platform takes one. Schedule it for the date and time on the row.
+5. Check that it shows on the platform's own scheduled or content list. Scheduled is not done until you have seen it there.
+6. Then, back in Sparrow's Ready tab, paste the post link and press Posted on that row. If a post failed, leave it, and tell me first, in plain words.
+
+My accounts:
+${acc}
+
+How each platform works:
+${PLATFORMS.map(p => `- ${p.n} (${p.where}). File: ${p.file}. ${p.steps}`).join("\n")}
+
+Rules:
+- Never press a button that posts now when I asked for a schedule. Press buttons by their name, not by where they are on screen.
+- Never delete, clear or move anything: posts, drafts, queues or my videos. If something wrong is queued, tell me what and where, then stop.
+- Never open a browser pop-up or confirm box.
+- Two tries at most on a stuck step, then hand the click to me.`;
+}
+$("copyPrompt").onclick = async () => { renderPrompt(); try { await navigator.clipboard.writeText($("prompt").textContent); $("copied").textContent = "Copied."; } catch (e) { $("copied").textContent = "Select the text below and copy it."; } };
+
+/* ---- settings ---- */
+function renderSettings() {
+  $("accounts").innerHTML = PLATFORMS.map(p => `<label class="f">${p.n}<input type="text" data-acc="${p.k}" value="${esc(settings.accounts[p.k] || "")}" placeholder="Your ${p.n} page or @handle"></label>`).join("") +
+    `<div class="lbl">Tick by default on new videos</div><div class="plats">${PLATFORMS.map(p => `<label class="ck"><input type="checkbox" data-def="${p.k}" ${settings.defaults.includes(p.k)?"checked":""}>${p.n}</label>`).join("")}</div>`;
+  $("slotsBox").value = settings.slots.map(s => s.join(" ")).join("\n");
+  $("tzBox").value = settings.tz; $("ckDash").checked = settings.checks.dash; $("ckTags").checked = settings.checks.tags; $("ckEmoji").checked = settings.checks.emoji;
+  $("wordsBox").value = (settings.checks.words || []).join(", "); $("ckHoriz").checked = settings.hideHoriz;
+  $("accounts").querySelectorAll("[data-acc]").forEach(i => i.oninput = () => { settings.accounts[i.dataset.acc] = i.value.trim(); saveSettings(); });
+  $("accounts").querySelectorAll("[data-def]").forEach(i => i.onchange = () => { const s = new Set(settings.defaults); i.checked ? s.add(i.dataset.def) : s.delete(i.dataset.def); settings.defaults = [...s]; saveSettings(); });
+}
+function saveSettings() { kvSet("settings", settings); }
+$("slotsBox").oninput = () => { settings.slots = $("slotsBox").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(\d{1,2}:\d{2})\s*(.*)$/); return m ? [m[1].padStart(5, "0"), m[2]] : null; }).filter(Boolean); saveSettings(); render(); };
+$("tzBox").oninput = () => { settings.tz = $("tzBox").value.trim(); saveSettings(); };
+[["ckDash","dash"],["ckTags","tags"],["ckEmoji","emoji"]].forEach(([id,k]) => $(id).onchange = () => { settings.checks[k] = $(id).checked; saveSettings(); render(); });
+$("wordsBox").oninput = () => { settings.checks.words = $("wordsBox").value.split(",").map(s => s.trim()).filter(Boolean); saveSettings(); render(); };
+$("ckHoriz").onchange = () => { settings.hideHoriz = $("ckHoriz").checked; saveSettings(); render(); };
+$("exportAll").onclick = async () => download("sparrow-copy.json", JSON.stringify({ settings, videos:await vidAll() }), "application/json");
+$("importAll").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (d.settings) settings = { ...settings, ...d.settings }; for (const v of d.videos || []) await vidPut(v); videos = await vidAll(); saveSettings(); renderSettings(); render(); $("importMsg").textContent = "Loaded " + (d.videos || []).length + " videos."; }
+  catch (err) { $("importMsg").textContent = "That file could not be read."; }
+};
+
+/* ---- start ---- */
+(async () => {
+  try {
+    idb = await openDb();
+    const s = await kvGet("settings"); if (s) settings = { ...settings, ...s, checks:{ ...settings.checks, ...(s.checks || {}) } };
+    videos = await vidAll();
+    dirHandle = await kvGet("dir") || null;
+    if (dirHandle) {
+      $("reload").hidden = false; $("folderLine").hidden = false; $("folderLine").textContent = "Folder: " + dirHandle.name + ". Press Reload folder to see the thumbnails and new videos.";
+      try { if (await dirHandle.queryPermission({ mode:"read" }) === "granted") await useFiles(await readDir(dirHandle), dirHandle.name); } catch (e) {}
+    }
+  } catch (e) { $("grid").innerHTML = `<div class="box">This browser is not letting Sparrow save. Open it in a normal (not private) Chrome window.</div>`; }
+  renderSettings(); render();
+  const h = location.hash.slice(1); let t = null; try { t = localStorage.getItem("sparrow-tab"); } catch (e) {}
+  show(["queue","ready","platforms","ai","ledger","settings"].includes(h) ? h : (t || "queue"));
+})();
+</script>
+</body>
+</html>
