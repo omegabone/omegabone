@@ -69,12 +69,17 @@
   <input type="file" id="fallbackPick" webkitdirectory multiple hidden>
 </section>
 
-<section class="view stack" id="v-ready" hidden>
+<section class="view stack" id="v-don" hidden>
   <div class="box">
-    <h2>Ready to post</h2>
-    <p class="muted" style="margin:0">Your AI reads this list. After it posts a video and checks it on the platform, it presses Posted and pastes the link.</p>
+    <div class="bar" style="margin:0 0 10px"><div><h2 style="margin:0">DoN</h2><p class="muted" style="margin:0">Where and when each video goes.</p></div><div class="calnav" id="donNav"></div></div>
+    <div id="donCal"></div>
+    <div id="donDay"></div>
   </div>
-  <div class="box scroll"><table id="readyTable"></table></div>
+  <div class="box">
+    <h3>The list your AI reads</h3>
+    <p class="muted" style="margin:0 0 10px">After your AI posts a video and checks it on the platform, it pastes the link and presses Posted.</p>
+    <div class="scroll"><table id="readyTable"></table></div>
+  </div>
 </section>
 
 <section class="view stack" id="v-platforms" hidden>
