@@ -265,11 +265,12 @@ async function makeThumbs() {
       if (!v.thumb) v.thumb = r.img;
       v.orient = r.w > r.h ? "horizontal" : "vertical";
       await vidPut(v);
-      const img = document.querySelector(`.vid[data-k="${CSS.escape(v.key)}"] .th img, .vid[data-k="${CSS.escape(v.key)}"] .th .ph`);
-      if (img) render();
+      const ph = document.querySelector(`.vid[data-k="${CSS.escape(v.key)}"] .th .ph`);
+      if (ph) { const img = document.createElement("img"); img.src = v.thumb; img.alt = "Thumbnail"; ph.replaceWith(img); }
     } catch (e) {}
   }
-  thumbBusy = false; render();
+  thumbBusy = false;
+  if (!document.activeElement || !document.activeElement.closest(".vid")) render();
 }
 function frame(file) {
   return new Promise((res, rej) => {
