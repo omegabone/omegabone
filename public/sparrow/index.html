@@ -391,6 +391,7 @@ $("more").onclick = () => { shown += PAGE; render(); };
 const pname = k => (PLATFORMS.find(p => p.k === k) || {}).n || k;
 function renderReady() {
   const rs = videos.filter(v => v.status === "ready").sort((a,b) => (a.date + a.slot).localeCompare(b.date + b.slot));
+  monthCal("don", rs, v => `<div class="dayrow">${thumbImg(v)}<div><b>${esc(v.slot)} ${esc(settings.tz)}</b> ${esc(v.title)}<div class="muted" style="font-size:.88rem">Goes to: ${platLine(v)}</div><div class="mono" style="font-size:11.5px;color:var(--faint)">${esc(v.folder)}/${esc(v.file)}</div></div></div>`);
   if (!rs.length) { $("readyTable").innerHTML = `<tr><td class="muted">Nothing is ready to post yet. In the Queue, fill in a video and press Ready to post.</td></tr>`; return; }
   $("readyTable").innerHTML = `<tr><th>Date</th><th>Time</th><th>Platforms</th><th>File</th><th>Title</th><th>Description</th><th>Thumbnail</th><th></th></tr>` +
     rs.map(v => `<tr data-k="${esc(v.key)}"><td class="mono">${esc(v.date)}</td><td class="mono">${esc(v.slot)} ${esc(settings.tz)}</td><td>${v.platforms.map(k => esc(pname(k) + (settings.accounts[k] ? " (" + settings.accounts[k] + ")" : ""))).join("<br>")}</td>
