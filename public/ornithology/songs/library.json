@@ -1,0 +1,193 @@
+[
+ {
+  "id": "9-come-with-me-55eb29",
+  "name": "9 Come With Me",
+  "dur": 306.177521,
+  "stems": [
+   {
+    "name": "Lead",
+    "file": "lead.mp3"
+   },
+   {
+    "name": "Harmonies",
+    "file": "harmonies.mp3"
+   },
+   {
+    "name": "Vibraphone",
+    "file": "other.mp3"
+   },
+   {
+    "name": "Bass",
+    "file": "bass.mp3"
+   },
+   {
+    "name": "Drums",
+    "file": "drums.mp3"
+   }
+  ],
+  "sections": [
+   {
+    "t": 0.0,
+    "label": "Intro"
+   },
+   {
+    "t": 23.929,
+    "label": "A1"
+   },
+   {
+    "t": 48.452,
+    "label": "A2"
+   },
+   {
+    "t": 71.736,
+    "label": "B"
+   },
+   {
+    "t": 96.337,
+    "label": "A3"
+   },
+   {
+    "t": 120.283,
+    "label": "R1"
+   },
+   {
+    "t": 144.008,
+    "label": "R2"
+   },
+   {
+    "t": 168.122,
+    "label": "A4"
+   },
+   {
+    "t": 191.803,
+    "label": "C1"
+   },
+   {
+    "t": 219.342,
+    "label": "C2"
+   },
+   {
+    "t": 240.24,
+    "label": "C3"
+   },
+   {
+    "t": 263.985,
+    "label": "C4"
+   }
+  ]
+ },
+ {
+  "id": "warmup-4-set",
+  "name": "Warmup 4: each exercise once",
+  "dur": 369.181973,
+  "stems": [
+   {
+    "name": "Vocals",
+    "file": "vocals.mp3"
+   },
+   {
+    "name": "Guitar",
+    "file": "guitar.mp3"
+   },
+   {
+    "name": "Keys",
+    "file": "keys.mp3"
+   },
+   {
+    "name": "Other instruments",
+    "file": "other_rest.mp3"
+   },
+   {
+    "name": "Bass",
+    "file": "bass.mp3"
+   },
+   {
+    "name": "Drums",
+    "file": "drums.mp3"
+   }
+  ],
+  "sections": [
+   {
+    "t": 0.0,
+    "label": "1 EE / AH"
+   },
+   {
+    "t": 92.82,
+    "label": "2 KEE / KEH"
+   },
+   {
+    "t": 171.123,
+    "label": "3 OohWah / EE / AH"
+   },
+   {
+    "t": 280.998,
+    "label": "4 K with the OOH Shape"
+   }
+  ]
+ },
+ {
+  "id": "warmup-8-set",
+  "name": "Warmup 8: each exercise as a Buzz, then with the syllables",
+  "dur": 738.363946,
+  "stems": [
+   {
+    "name": "Vocals",
+    "file": "vocals.mp3"
+   },
+   {
+    "name": "Guitar",
+    "file": "guitar.mp3"
+   },
+   {
+    "name": "Keys",
+    "file": "keys.mp3"
+   },
+   {
+    "name": "Other instruments",
+    "file": "other_rest.mp3"
+   },
+   {
+    "name": "Bass",
+    "file": "bass.mp3"
+   },
+   {
+    "name": "Drums",
+    "file": "drums.mp3"
+   }
+  ],
+  "sections": [
+   {
+    "t": 0.0,
+    "label": "1 Buzz"
+   },
+   {
+    "t": 92.82,
+    "label": "1 EE / AH"
+   },
+   {
+    "t": 185.64,
+    "label": "2 Buzz"
+   },
+   {
+    "t": 263.943,
+    "label": "2 KEE / KEH"
+   },
+   {
+    "t": 342.246,
+    "label": "3 Buzz"
+   },
+   {
+    "t": 452.121,
+    "label": "3 OohWah / EE / AH"
+   },
+   {
+    "t": 561.996,
+    "label": "4 Buzz"
+   },
+   {
+    "t": 650.18,
+    "label": "4 K with the OOH Shape"
+   }
+  ]
+ }
+]
