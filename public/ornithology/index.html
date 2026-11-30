@@ -425,7 +425,7 @@ $("copyPrompt").onclick = () => BS.copy(prompt(), $("copied"));
 
 (async () => {
   try { await BS.open("ornithology"); await loadSongs(); await loadRange(); const last = localStorage.getItem("orn:song"); if (last && songs.find(s => s.id === last)) pick(last); else if (songs.length) pick(songs[0].id);
-    const x = await BS.get("lastXml"); if (x) showXml(x).catch(() => {}); }
+    const x = await BS.get("lastXml"); if (x && !(cur && cur.builtin)) showXml(x).catch(() => {}); }
   catch (e) { $("songMsg").textContent = "This browser is not letting Ornithology save. Open it in a normal (not private) Chrome window."; }
   BS.tabs(["calibrate","navigate","isolate","notate","evaluate","demonstrate","ai"], v => { if (v === "ai") $("prompt").textContent = prompt(); if (v === "evaluate") drawTrace(); });
 })();
