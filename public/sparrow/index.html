@@ -211,10 +211,42 @@ function show(v) {
   document.querySelectorAll(".section-nav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === v)));
   document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-" + v);
   try { localStorage.setItem("sparrow-tab", v); } catch (e) {}
-  if (v === "ready") renderReady();
-  if (v === "ledger") renderLedger();
+  if (v === "don") renderReady();
+  if (v === "done") renderLedger();
+  if (v === "analytics") renderAnalytics();
   if (v === "ai") renderPrompt();
 }
+
+/* ---- month calendars (DoN and DoNE) ---- */
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const todayIso = () => iso(new Date());
+function weekOf(d) { const s = new Date(d); s.setDate(s.getDate() - s.getDay()); s.setHours(0,0,0,0); const e = new Date(s); e.setDate(e.getDate() + 6); return [iso(s), iso(e)]; }
+const calState = { don:{ month:null, sel:null }, done:{ month:null, sel:null } };
+function monthCal(which, items, dayHtml) {
+  const st = calState[which]; if (!st.month) { const n = new Date(); st.month = new Date(n.getFullYear(), n.getMonth(), 1); }
+  const m = st.month, first = new Date(m.getFullYear(), m.getMonth(), 1), start = new Date(first); start.setDate(1 - first.getDay());
+  const [wk0, wk1] = weekOf(new Date()), today = todayIso();
+  const byDay = {}; items.forEach(v => (byDay[v.date] = byDay[v.date] || []).push(v));
+  Object.values(byDay).forEach(l => l.sort((a,b) => (a.slot||"").localeCompare(b.slot||"")));
+  $(which + "Nav").innerHTML = `<button class="btn sm" data-m="-1">Previous</button><b>${m.toLocaleString(undefined, { month:"long", year:"numeric" })}</b><button class="btn sm" data-m="1">Next</button><button class="btn sm" data-m="0">Today</button>`;
+  $(which + "Nav").querySelectorAll("[data-m]").forEach(b => b.onclick = () => { const k = +b.dataset.m; st.month = k ? new Date(m.getFullYear(), m.getMonth() + k, 1) : null; if (!k) st.sel = today; monthCal(which, items, dayHtml); });
+  let h = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<div class="dow">${d}</div>`).join("");
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i); const k = iso(d), list = byDay[k] || [];
+    if (i === 35 && d.getMonth() !== m.getMonth()) break;
+    const cls = ["day", d.getMonth() !== m.getMonth() ? "out" : "", k >= wk0 && k <= wk1 ? "week" : "", k === today ? "today" : "", st.sel === k ? "sel" : ""].join(" ");
+    h += `<div class="${cls}" data-d="${k}"><div class="num"><span>${d.getDate()}</span>${k === today ? "<span>Today</span>" : ""}</div>` +
+      list.slice(0, 3).map(v => `<div class="it" title="${esc(v.title)}"><span class="mono">${esc(v.slot)}</span>${esc(v.title)}</div>`).join("") +
+      (list.length > 3 ? `<div class="more2">+${list.length - 3} more</div>` : "") + (list.length ? `<div class="dot">${list.length} video${list.length > 1 ? "s" : ""}</div>` : "") + `</div>`;
+  }
+  $(which + "Cal").innerHTML = `<div class="cal">${h}</div>`;
+  $(which + "Cal").querySelectorAll(".day").forEach(el => el.onclick = () => { st.sel = el.dataset.d; monthCal(which, items, dayHtml); });
+  const sel = st.sel || today, sl = byDay[sel] || [];
+  $(which + "Day").innerHTML = `<div class="daylist"><h3 style="margin:0">${new Date(sel + "T12:00").toLocaleDateString(undefined, { weekday:"long", month:"long", day:"numeric" })}</h3>` +
+    (sl.length ? sl.map(dayHtml).join("") : `<p class="muted" style="margin:0">Nothing on this day.</p>`) + `</div>`;
+}
+const platLine = v => v.platforms.map(k => esc(pname(k) + (settings.accounts[k] ? " (" + settings.accounts[k] + ")" : ""))).join(", ");
+const thumbImg = v => v.thumb ? `<img src="${v.thumb}" alt="Thumbnail">` : `<div></div>`;
 document.querySelectorAll(".section-nav button").forEach(b => b.onclick = () => { history.replaceState(null, "", "#" + b.dataset.v); show(b.dataset.v); });
 
 /* ---- folder ---- */
