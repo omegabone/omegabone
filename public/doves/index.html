@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Doves by BirdSong Guild</title>
+<link rel="icon" href="/doves/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/birdsong/app.css">
+<style>
+  :root { --accent:#A78BFA; --bright:#C4B5FD; --accent-deep:#7C5CBF; --btn-text:#1E1033; }
+  .chapter { margin-top:18px; }
+  .ch-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+  .ch-title { font-weight:700; font-size:1.2rem; }
+  .story { display:flex; justify-content:space-between; gap:10px; align-items:baseline; width:100%; text-align:left; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:10px 14px; cursor:pointer; color:inherit; margin-bottom:8px; }
+  .story:hover { border-color:var(--accent); }
+  .story .t { font-weight:600; }
+  .story .m { font-family:var(--mono); font-size:.78rem; color:var(--faint); white-space:nowrap; }
+  .spine { border-left:1px solid var(--border); padding-left:14px; }
+  .year { font-family:var(--mono); color:var(--bright); margin:16px 0 6px; }
+  .gap { border:1px dashed var(--border); border-radius:12px; padding:8px 12px; color:var(--slate-dim); font-size:.88rem; margin-bottom:8px; }
+  .editor { position:fixed; inset:0; background:rgba(15,17,21,.7); display:flex; justify-content:flex-end; z-index:20; }
+  .panel { background:var(--panel); width:min(680px,100%); height:100%; overflow:auto; border-left:1px solid var(--border); padding:18px; display:flex; flex-direction:column; gap:12px; }
+  .panel .row > label { flex:1 1 140px; }
+  #edText { font-size:1.1rem; line-height:1.7; min-height:50vh; }
+  .part .lbl { font-family:var(--mono); font-size:11px; color:var(--faint); text-transform:uppercase; letter-spacing:.06em; margin-top:6px; }
+</style>
+</head>
+<body>
+<header class="app">
+  <div class="brand"><img src="/doves/icon.png" alt=""><div class="brand-words"><span class="wordmark">Doves</span><span class="byline">by BirdSong Guild</span></div></div>
+  <nav class="section-nav">
+    <a href="/BirdSong"><img src="/doves/home.png" alt="">Home</a>
+    <button data-v="stories">Stories</button>
+    <button data-v="timeline">Timeline</button>
+    <button data-v="parts">Parts</button>
+    <button data-v="ai">Your AI</button>
+    <button data-v="settings">Settings</button>
+  </nav>
+</header>
+<main>
+  <section class="view" id="v-stories">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px">
+      <div><h1 id="projTitle">My Story</h1><div class="counts muted" id="stats"></div></div>
+      <div class="row"><button class="btn" id="addChapter">Add a chapter</button><button class="btn primary" id="addStory">Add a story</button></div>
+    </div>
+    <div id="chapters"></div>
+  </section>
+
+  <section class="view" id="v-timeline" hidden>
+    <h2>Timeline</h2>
+    <p class="muted">Every story on its year. The empty years show which stories are still missing.</p>
+    <div id="timeline" class="spine"></div>
+  </section>
+
+  <section class="view stack" id="v-parts" hidden>
+    <div class="box">
+      <h2>Parts</h2>
+      <p class="muted">Your told stories, in chapter order, cut into parts you can read aloud for a video series.</p>
+      <div class="row" style="max-width:520px">
+        <label class="f" style="flex:1">Words per part<input type="number" id="partWords" min="200" step="100"></label>
+        <label class="f" style="flex:1">Words per minute aloud<input type="number" id="wpm" min="80" step="5"></label>
+      </div>
+    </div>
+    <div id="parts" class="stack"></div>
+  </section>
+
+  <section class="view stack" id="v-ai" hidden>
+    <div class="box">
+      <h2>Your AI</h2>
+      <p class="muted">Doves works with any AI that can use your Chrome: Claude in Chrome, ChatGPT agent, Grok, Comet, Gemini. Copy this and give it to your AI.</p>
+      <button class="btn primary" id="copyPrompt">Copy for your AI</button> <span class="mono" id="copied"></span>
+      <pre class="prompt" id="prompt"></pre>
+    </div>
+  </section>
+
+  <section class="view stack" id="v-settings" hidden>
+    <div class="grid2">
+      <div class="box">
+        <h3>Your project</h3>
+        <label class="f">Title<input type="text" id="setTitle"></label>
+        <label class="f">Statuses, one per line<textarea id="setStatus" rows="4"></textarea></label>
+      </div>
+      <div class="box">
+        <h3>Keep a copy</h3>
+        <p class="muted" style="font-size:.88rem">Everything you write stays in this browser on this computer. Download a copy to keep it safe or to move it to another computer.</p>
+        <div class="row"><button class="btn" id="exportAll">Download a copy</button><label class="btn">Load a copy<input type="file" id="importAll" accept="application/json" hidden></label><button class="btn" id="exportTxt">Download the stories as text</button></div>
+        <p class="mono" id="importMsg"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="editor" id="editor" hidden>
+  <div class="panel" role="dialog" aria-label="Story">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="edHead">Story</h2><div class="row"><span class="mono" id="edSaved"></span><button class="btn" id="edClose">Done</button></div></div>
+    <label class="f">Story title<input type="text" id="edTitle" placeholder="What happened, in a few words"></label>
+    <div class="row">
+      <label class="f">Chapter<select id="edChapter"></select></label>
+      <label class="f">Year<input type="text" id="edYear" inputmode="numeric" placeholder="e.g. 2006"></label>
+      <label class="f">Place<input type="text" id="edPlace" placeholder="City, country"></label>
+      <label class="f">Status<select id="edStatus"></select></label>
+    </div>
+    <label class="f">The story, in your words
+      <textarea id="edText" placeholder="Start where it happened. Who was there, what was said, what you saw."></textarea></label>
+    <div class="row" style="justify-content:space-between"><span class="mono" id="edCount"></span><div class="row"><button class="btn sm" id="edUp">Move up</button><button class="btn sm" id="edDown">Move down</button></div></div>
+  </div>
+</div>
+
+<script src="/birdsong/app.js"></script>
+<script>
+const { $, esc } = BS;
+let data = { title:"My Story", statuses:["Not told yet","Telling it","Told"], chapters:[], stories:[], partWords:1500, wpm:155 };
+let openId = null, timer = null;
+
+function save() { clearTimeout(timer); $("edSaved").textContent = "Saving…"; timer = setTimeout(async () => { await BS.set("doves", data); $("edSaved").textContent = "Saved"; }, 400); }
+const ch = id => data.chapters.find(c => c.id === id);
+const inCh = id => data.stories.filter(s => s.chapter === id).sort((a,b) => (a.order||0) - (b.order||0));
+const told = s => s.status === data.statuses[data.statuses.length - 1];
+
+function render() {
+  $("projTitle").textContent = data.title || "My Story";
+  const w = data.stories.reduce((n,s) => n + BS.words(s.text), 0);
+  $("stats").innerHTML = `${data.stories.length} stories · ${data.stories.filter(told).length} told · ${w.toLocaleString()} words`;
+  if (!data.chapters.length && !data.stories.length) { $("chapters").innerHTML = `<div class="box empty"><h3>Start your story</h3><p class="muted">Add a chapter (a song, a year, a place, any way you like), then add the stories that belong in it.</p></div>`; return; }
+  const loose = data.stories.filter(s => !ch(s.chapter));
+  $("chapters").innerHTML = data.chapters.map((c, i) => `<div class="chapter"><div class="ch-head"><div><div class="ch-title">${esc(c.title || "Chapter " + (i+1))}</div>${c.note ? `<div class="mono">${esc(c.note)}</div>` : ""}</div>
+      <div class="row"><button class="btn sm" data-ren="${c.id}">Rename</button><button class="btn sm" data-cup="${c.id}">Up</button><button class="btn sm" data-add="${c.id}">Add a story here</button></div></div>
+      <div class="spine">${inCh(c.id).map(storyBtn).join("") || `<div class="gap">No stories in this chapter yet.</div>`}</div></div>`).join("")
+    + (loose.length ? `<div class="chapter"><div class="ch-head"><div class="ch-title">Not in a chapter yet</div></div><div class="spine">${loose.map(storyBtn).join("")}</div></div>` : "");
+  wire($("chapters"));
+  $("chapters").querySelectorAll("[data-add]").forEach(b => b.onclick = () => addStory(b.dataset.add));
+  $("chapters").querySelectorAll("[data-ren]").forEach(b => b.onclick = () => { const c = ch(b.dataset.ren); const t = window.prompt ? null : null; renameChapter(c); });
+  $("chapters").querySelectorAll("[data-cup]").forEach(b => b.onclick = () => { const i = data.chapters.findIndex(c => c.id === b.dataset.cup); if (i > 0) { [data.chapters[i-1], data.chapters[i]] = [data.chapters[i], data.chapters[i-1]]; save(); render(); } });
+}
+function renameChapter(c) {
+  const box = document.createElement("div"); box.className = "box"; box.style.margin = "8px 0";
+  box.innerHTML = `<label class="f">Chapter name<input type="text" value="${esc(c.title)}"></label><label class="f">Note under it (optional)<input type="text" value="${esc(c.note||"")}"></label><button class="btn primary sm">Save</button>`;
+  const at = document.querySelector(`[data-ren="${c.id}"]`).closest(".chapter"); at.prepend(box);
+  const [t, n] = box.querySelectorAll("input"); t.focus();
+  box.querySelector("button").onclick = () => { c.title = t.value.trim(); c.note = n.value.trim(); save(); render(); };
+}
+function storyBtn(s) {
+  return `<button class="story" data-id="${s.id}"><span class="t">${esc(s.title || "Tell this story")}</span><span class="row" style="gap:8px"><span class="m">${esc([s.year, s.place, BS.words(s.text) ? BS.words(s.text) + " words" : ""].filter(Boolean).join(" · "))}</span><span class="tag ${told(s) ? "on" : ""}">${esc(s.status)}</span></span></button>`;
+}
+function wire(root) { root.querySelectorAll(".story").forEach(b => b.onclick = () => openEditor(b.dataset.id)); }
+
+$("addChapter").onclick = () => { const c = { id:BS.uid(), title:"Chapter " + (data.chapters.length + 1), note:"" }; data.chapters.push(c); save(); render(); renameChapter(c); };
+$("addStory").onclick = () => addStory(data.chapters[0]?.id || "");
+function addStory(chId) {
+  const s = { id:BS.uid(), title:"", chapter:chId, year:"", place:"", status:data.statuses[0], text:"", order:inCh(chId).length };
+  data.stories.push(s); save(); render(); openEditor(s.id);
+}
+
+/* editor */
+function openEditor(id) {
+  const s = data.stories.find(x => x.id === id); if (!s) return; openId = id;
+  $("edChapter").innerHTML = data.chapters.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join("") + `<option value="">Not in a chapter yet</option>`;
+  $("edStatus").innerHTML = data.statuses.map(t => `<option>${esc(t)}</option>`).join("");
+  $("edTitle").value = s.title; $("edChapter").value = s.chapter || ""; $("edYear").value = s.year; $("edPlace").value = s.place; $("edStatus").value = s.status; $("edText").value = s.text;
+  $("edSaved").textContent = ""; count(); $("editor").hidden = false; $("edText").focus();
+}
+function count() { const w = BS.words($("edText").value); $("edCount").textContent = w.toLocaleString() + " words" + (w ? ` · about ${Math.max(1, Math.round(w / (data.wpm || 155)))} min aloud` : ""); }
+[["edTitle","title"],["edChapter","chapter"],["edYear","year"],["edPlace","place"],["edStatus","status"],["edText","text"]].forEach(([id, k]) => {
+  const el = $(id); const h = () => { const s = data.stories.find(x => x.id === openId); if (!s) return; s[k] = el.value; if (k === "text") count(); save(); };
+  el.addEventListener("input", h); el.addEventListener("change", h);
+});
+function closeEditor() { openId = null; $("editor").hidden = true; render(); }
+$("edClose").onclick = closeEditor;
+$("editor").addEventListener("click", e => { if (e.target.id === "editor") closeEditor(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("editor").hidden) closeEditor(); });
+function move(d) {
+  const s = data.stories.find(x => x.id === openId); if (!s) return;
+  const list = inCh(s.chapter); const i = list.indexOf(s), j = i + d; if (j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]]; list.forEach((x, k) => x.order = k); save();
+}
+$("edUp").onclick = () => move(-1); $("edDown").onclick = () => move(1);
+
+/* timeline */
+function renderTimeline() {
+  const dated = data.stories.filter(s => /^\d{4}/.test(s.year)).sort((a,b) => a.year.localeCompare(b.year));
+  const undated = data.stories.filter(s => !/^\d{4}/.test(s.year));
+  if (!dated.length) { $("timeline").innerHTML = `<p class="muted">Give your stories a year and they appear here.</p>` + (undated.length ? `<div class="year">No year yet</div>` + undated.map(storyBtn).join("") : ""); wire($("timeline")); return; }
+  const first = +dated[0].year.slice(0,4), last = +dated[dated.length-1].year.slice(0,4);
+  let html = "";
+  for (let y = first; y <= last; y++) {
+    const here = dated.filter(s => +s.year.slice(0,4) === y);
+    html += `<div class="year">${y}</div>` + (here.length ? here.map(storyBtn).join("") : `<div class="gap">No story for ${y} yet.</div>`);
+  }
+  if (undated.length) html += `<div class="year">No year yet</div>` + undated.map(storyBtn).join("");
+  $("timeline").innerHTML = html; wire($("timeline"));
+}
+
+/* parts */
+function renderParts() {
+  $("partWords").value = data.partWords; $("wpm").value = data.wpm;
+  const order = []; data.chapters.forEach(c => inCh(c.id).forEach(s => order.push(s))); data.stories.filter(s => !ch(s.chapter)).forEach(s => order.push(s));
+  const all = order.filter(s => told(s) && BS.words(s.text)).map(s => s.text.trim()).join("\n\n");
+  const parts = []; if (all) { const bits = all.match(/[^.!?\n]+[.!?]*["”']?\s*|\n+/g) || [all]; let cur = ""; for (const b of bits) { cur += b; if (BS.words(cur) >= data.partWords) { parts.push(cur.trim()); cur = ""; } } if (cur.trim()) parts.push(cur.trim()); }
+  $("parts").innerHTML = parts.length ? parts.map((p, i) => { const w = p.split(/\s+/); return `<div class="box part"><h3>Part ${i+1}</h3><div class="lbl">Starts</div><div>${esc(w.slice(0,24).join(" "))}…</div><div class="lbl">Cuts off at</div><div>…${esc(w.slice(-30).join(" "))}</div><div class="mono" style="margin-top:6px">${w.length.toLocaleString()} words · about ${Math.round(w.length / data.wpm)} min</div></div>`; }).join("")
+    : `<div class="box muted">Your parts show up here once stories are marked "${esc(data.statuses[data.statuses.length-1])}".</div>`;
+}
+$("partWords").oninput = () => { data.partWords = Math.max(200, +$("partWords").value || 1500); save(); renderParts(); };
+$("wpm").oninput = () => { data.wpm = Math.max(80, +$("wpm").value || 155); save(); renderParts(); };
+
+/* your AI */
+function prompt() {
+  return `You are helping me tell my stories in Doves, my story editor. Use my Chrome.
+
+1. Open ${location.origin}/doves#stories in my Chrome. My chapters and stories are there. Click a story to open it.
+2. Help me TELL each story, in my own words. Ask me questions one at a time (where was I, who was there, what was said, what did I see and feel), then write down what I say in the story box.
+3. Never summarize my stories, never make them shorter, never change my voice. If I ask you to tidy something, show me the change first and wait for my OK.
+4. Use the Timeline tab to see which years have no story yet, and ask me about those.
+5. When a story is fully told, set its Status to "${data.statuses[data.statuses.length-1]}". The Parts tab then cuts my told stories into parts I can read aloud on video.
+6. Never delete a story or a chapter. Everything saves by itself in my browser; remind me to press Settings, Download a copy now and then.`;
+}
+function renderPrompt() { $("prompt").textContent = prompt(); }
+$("copyPrompt").onclick = () => BS.copy(prompt(), $("copied"));
+
+/* settings */
+function renderSettings() { $("setTitle").value = data.title; $("setStatus").value = data.statuses.join("\n"); }
+$("setTitle").oninput = () => { data.title = $("setTitle").value; save(); render(); };
+$("setStatus").oninput = () => { const l = $("setStatus").value.split("\n").map(s => s.trim()).filter(Boolean); if (l.length) { data.statuses = l; save(); } };
+$("exportAll").onclick = () => BS.download("doves-copy.json", JSON.stringify(data, null, 1), "application/json");
+$("exportTxt").onclick = () => {
+  let t = (data.title || "My Story") + "\n\n";
+  data.chapters.forEach(c => { t += "## " + c.title + "\n\n"; inCh(c.id).forEach(s => t += "### " + (s.title || "Untitled") + (s.year ? " (" + s.year + ")" : "") + "\n\n" + (s.text || "") + "\n\n"); });
+  BS.download((data.title || "stories") + ".txt", t, "text/plain");
+};
+$("importAll").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.stories)) throw 0; data = { ...data, ...d }; await BS.set("doves", data); render(); renderSettings(); $("importMsg").textContent = "Loaded " + d.stories.length + " stories."; } catch (err) { $("importMsg").textContent = "That file could not be read."; } };
+
+(async () => {
+  try { await BS.open("doves"); const d = await BS.get("doves"); if (d) data = { ...data, ...d }; }
+  catch (e) { $("chapters").innerHTML = `<div class="box">This browser is not letting Doves save. Open it in a normal (not private) Chrome window.</div>`; }
+  render(); renderSettings();
+  BS.tabs(["stories","timeline","parts","ai","settings"], v => { if (v === "timeline") renderTimeline(); if (v === "parts") renderParts(); if (v === "ai") renderPrompt(); if (v === "stories") render(); });
+})();
+</script>
+</body>
+</html>
