@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ornithology by BirdSong Guild</title>
+<link rel="icon" href="/ornithology/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/birdsong/app.css">
+<style>
+  :root { --accent:#E5A93C; --bright:#F2C66D; --accent-deep:#C98A1F; --btn-text:#191204; }
+  .songbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:16px; }
+  .songbar select { width:auto; min-width:220px; }
+  .big { font-family:var(--mono); font-size:3.2rem; color:var(--bright); line-height:1; }
+  .hz { font-family:var(--mono); color:var(--faint); }
+  .meter { height:10px; background:var(--track); border-radius:99px; overflow:hidden; border:1px solid var(--border); }
+  .meter i { display:block; height:100%; width:50%; background:var(--accent); transition:width .08s; }
+  .ctrls { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+  .ctrl label { display:flex; justify-content:space-between; font-size:.85rem; color:var(--dim); }
+  .ctrl b { font-family:var(--mono); color:var(--bright); font-weight:500; }
+  .seek { width:100%; }
+  .times { font-family:var(--mono); font-size:13px; color:var(--faint); }
+  .sec { display:flex; gap:8px; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:8px 10px; }
+  .sec input { flex:1; }
+  .sec .mono { white-space:nowrap; }
+  .track { display:grid; grid-template-columns:minmax(0,1fr) 130px auto auto; gap:10px; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:8px 12px; }
+  #osmd { background:#fff; border-radius:12px; padding:10px; min-height:120px; overflow:auto; }
+  canvas.trace { width:100%; height:260px; background:var(--track); border:1px solid var(--border); border-radius:12px; display:block; }
+  video.cam { width:100%; max-height:420px; }
+  @media print { header.app,.no-print { display:none !important; } body { background:#fff; } #osmd { border-radius:0; } }
+</style>
+</head>
+<body>
+<header class="app">
+  <div class="brand"><img src="/ornithology/icon.png" alt=""><div class="brand-words"><span class="wordmark">Ornithology</span><span class="byline">by BirdSong Guild</span></div></div>
+  <nav class="section-nav">
+    <a href="/BirdSong"><img src="/ornithology/icon-home.png" alt="">Home</a>
+    <button data-v="calibrate"><img src="/ornithology/icon-calibrate.png" alt="">Calibrate</button>
+    <button data-v="navigate"><img src="/ornithology/icon-navigate.png" alt="">Navigate</button>
+    <button data-v="isolate"><img src="/ornithology/icon-isolate.png" alt="">Isolate</button>
+    <button data-v="notate"><img src="/ornithology/icon-notate.png" alt="">Notate</button>
+    <button data-v="evaluate"><img src="/ornithology/icon-evaluate.png" alt="">Evaluate</button>
+    <button data-v="demonstrate"><img src="/ornithology/icon-demonstrate.png" alt="">Demonstrate</button>
+    <button data-v="ai">Your AI</button>
+  </nav>
+</header>
+<main>
+  <div class="songbar no-print">
+    <select id="songPick"></select>
+    <label class="btn primary">Add a song<input type="file" id="songFile" accept="audio/*,video/*" hidden></label>
+    <span class="mono" id="songMsg"></span>
+  </div>
+
+  <!-- CALIBRATE -->
+  <section class="view stack" id="v-calibrate">
+    <div class="grid2">
+      <div class="box stack">
+        <h2>Calibrate</h2>
+        <p class="muted" style="margin:0">Sing or hum one note at a time. Ornithology hears your pitch and keeps your lowest and highest notes.</p>
+        <div class="row"><button class="btn primary" id="calStart">Start listening</button><button class="btn" id="calReset">Start my range over</button></div>
+        <div class="big" id="calNote">--</div>
+        <div class="hz" id="calHz">&nbsp;</div>
+        <div class="meter"><i id="calTune"></i></div>
+        <div class="mono">Flat on the left, sharp on the right, in tune in the middle.</div>
+      </div>
+      <div class="box stack">
+        <h3>My range</h3>
+        <div class="row"><div><div class="mono">Lowest</div><div class="big" style="font-size:2.2rem" id="rLow">--</div></div><div style="width:30px"></div><div><div class="mono">Highest</div><div class="big" style="font-size:2.2rem" id="rHigh">--</div></div></div>
+        <div class="mono" id="rSpan"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVIGATE -->
+  <section class="view stack" id="v-navigate" hidden>
+    <div class="box stack">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="navTitle">Navigate</h2><span class="times" id="navTime">0:00.0 / 0:00.0</span></div>
+      <input type="range" class="seek" id="navSeek" min="0" max="1000" value="0">
+      <div class="row"><button class="btn primary" id="navPlay">Play</button><button class="btn" id="navBack">Back 5 s</button><button class="btn" id="navLoop">Loop: off</button></div>
+      <div class="ctrls">
+        <div class="ctrl"><label>Speed <b id="spdV">100%</b></label><input type="range" id="spd" min="50" max="150" step="5" value="100"></div>
+        <div class="ctrl"><label>Key <b id="keyV">0</b></label><input type="range" id="key" min="-7" max="7" step="1" value="0"></div>
+        <div class="ctrl"><label>Volume <b id="volV">100%</b></label><input type="range" id="vol" min="0" max="150" step="5" value="100"></div>
+      </div>
+    </div>
+    <div class="box stack">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">Sections</h3><button class="btn sm" id="secAdd">New section here</button></div>
+      <p class="muted" style="margin:0;font-size:.88rem">Mark the verse, chorus or any line you want to practise. Pick a section and loop it.</p>
+      <div class="stack" id="secs" style="gap:8px"></div>
+    </div>
+  </section>
+
+  <!-- ISOLATE -->
+  <section class="view stack" id="v-isolate" hidden>
+    <div class="box stack">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Isolate</h2><label class="btn primary">Add parts (stems)<input type="file" id="stemFiles" accept="audio/*" multiple hidden></label></div>
+      <p class="muted" style="margin:0">Add the separate parts of the song (lead vocal, harmonies, bass, piano, drums) and hear them together. Turn any part up, down, off, or solo it.</p>
+      <div class="row"><button class="btn primary" id="stPlay">Play all</button><button class="btn" id="stStop">Back to the start</button><span class="times" id="stTime"></span></div>
+      <div class="stack" id="stems" style="gap:8px"></div>
+    </div>
+  </section>
+
+  <!-- NOTATE -->
+  <section class="view stack" id="v-notate" hidden>
+    <div class="box stack no-print">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Notate</h2>
+        <div class="row"><label class="btn primary">Open sheet music (MusicXML)<input type="file" id="xmlFile" accept=".xml,.musicxml,.mxl" hidden></label><button class="btn" id="zoomOut">Smaller</button><button class="btn" id="zoomIn">Bigger</button><button class="btn" id="printIt">Print or save as PDF</button></div></div>
+      <p class="muted" style="margin:0">Open the notes and words as MusicXML (from Noteflight, MuseScore, Sibelius, Finale or any notation program) and see them as sheet music.</p>
+    </div>
+    <div id="osmd"><p style="color:#555;margin:0">No sheet music open yet.</p></div>
+  </section>
+
+  <!-- EVALUATE -->
+  <section class="view stack" id="v-evaluate" hidden>
+    <div class="box stack">
+      <h2 style="margin:0">Evaluate</h2>
+      <p class="muted" style="margin:0">Sing along with the song. The line shows your pitch as you sing; the lines across are the notes. Then listen back.</p>
+      <div class="row"><button class="btn primary" id="evStart">Sing with the song</button><button class="btn" id="evStop" disabled>Stop</button><label class="ck"><input type="checkbox" id="evSong" checked>Play the song while I sing</label></div>
+      <canvas class="trace" id="evCanvas" width="1600" height="520"></canvas>
+      <div class="row" id="evTake" hidden><audio controls id="evAudio"></audio><button class="btn" id="evSave">Download my take</button></div>
+      <div class="mono" id="evMsg"></div>
+    </div>
+  </section>
+
+  <!-- DEMONSTRATE -->
+  <section class="view stack" id="v-demonstrate" hidden>
+    <div class="box stack">
+      <h2 style="margin:0">Demonstrate</h2>
+      <p class="muted" style="margin:0">Record yourself singing with the song, on camera or voice only. The song and your voice go into one file.</p>
+      <div class="row"><label class="ck"><input type="checkbox" id="dmCam" checked>Camera</label><label class="ck"><input type="checkbox" id="dmSong" checked>Song in the recording</label>
+        <label class="f" style="width:160px;margin:0">Song level<input type="range" id="dmMix" min="0" max="100" value="60"></label></div>
+      <div class="row"><button class="btn primary" id="dmStart">Record</button><button class="btn" id="dmStop" disabled>Stop</button><span class="mono" id="dmMsg"></span></div>
+      <video class="cam" id="dmView" playsinline muted hidden></video>
+      <div class="row" id="dmTake" hidden><video controls id="dmPlay" class="cam"></video></div>
+      <div class="row" id="dmTake2" hidden><button class="btn" id="dmSave">Download the recording</button></div>
+    </div>
+  </section>
+
+  <!-- YOUR AI -->
+  <section class="view stack" id="v-ai" hidden>
+    <div class="box">
+      <h2>Your AI</h2>
+      <p class="muted">Ornithology works with any AI that can use your Chrome: Claude in Chrome, ChatGPT agent, Grok, Comet, Gemini. Copy this and give it to your AI.</p>
+      <button class="btn primary" id="copyPrompt">Copy for your AI</button> <span class="mono" id="copied"></span>
+      <pre class="prompt" id="prompt"></pre>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.8.9/build/opensheetmusicdisplay.min.js"></script>
+<script src="/birdsong/app.js"></script>
+<script type="module">
+import { PitchShifter } from "https://cdn.jsdelivr.net/npm/soundtouchjs@0.1.30/dist/soundtouch.js";
+const { $, esc, fmt } = BS;
+const NAMES = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+const noteName = m => NAMES[((Math.round(m) % 12) + 12) % 12] + (Math.floor(Math.round(m) / 12) - 1);
+const hzToMidi = f => 69 + 12 * Math.log2(f / 440);
+let ctx;
+const ac = () => { ctx = ctx || new AudioContext(); if (ctx.state === "suspended") ctx.resume(); return ctx; };
+
+/* ---------- songs (kept in this browser) ---------- */
+let songs = [], cur = null, buffer = null;
+async function loadSongs() { songs = (await BS.get("songs")) || []; renderSongPick(); }
+function renderSongPick() {
+  $("songPick").innerHTML = songs.length ? songs.map(s => `<option value="${s.id}" ${cur && cur.id === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("") : `<option value="">No songs yet</option>`;
+}
+$("songFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const s = { id:BS.uid(), name:f.name.replace(/\.[^.]+$/, ""), sections:[] };
+  $("songMsg").textContent = "Adding…";
+  try { await BS.putFile("song:" + s.id, f); songs.push(s); await BS.set("songs", songs); await pick(s.id); $("songMsg").textContent = ""; }
+  catch (err) { $("songMsg").textContent = "That song could not be kept in this browser."; }
+};
+$("songPick").onchange = () => pick($("songPick").value);
+async function pick(id) {
+  stopNav(); cur = songs.find(s => s.id === id) || null; renderSongPick(); if (!cur) return;
+  try { localStorage.setItem("orn:song", id); } catch (e) {}
+  $("songMsg").textContent = "Loading…";
+  const blob = await BS.getFile("song:" + id);
+  buffer = await ac().decodeAudioData(await blob.arrayBuffer());
+  $("songMsg").textContent = ""; $("navTitle").textContent = cur.name; navPos = 0; updateTime(); renderSecs();
+}
+const saveSongs = () => BS.set("songs", songs);
+
+/* ---------- NAVIGATE: speed and key with SoundTouch ---------- */
+let shifter = null, gain = null, playing = false, navPos = 0, loop = null;
+function makeShifter() {
+  if (shifter) { try { shifter.disconnect(); } catch (e) {} shifter.off && shifter.off(); }
+  shifter = new PitchShifter(ac(), buffer, 4096);
+  shifter.tempo = +$("spd").value / 100; shifter.pitchSemitones = +$("key").value;
+  gain = gain || ctx.createGain(); gain.gain.value = +$("vol").value / 100; gain.connect(ctx.destination);
+  shifter.percentagePlayed = navPos / buffer.duration;
+  shifter.on("play", d => {
+    navPos = d.timePlayed; updateTime();
+    const L = loop || (activeLoop());
+    if (L && navPos >= L.b) seekTo(L.a);
+    if (navPos >= buffer.duration - 0.05) { if (L) seekTo(L.a); else stopNav(); }
+  });
+}
+function activeLoop() { return null; }
+function playNav() { if (!buffer) { $("songMsg").textContent = "Add a song first."; return; } ac(); makeShifter(); shifter.connect(gain); playing = true; $("navPlay").textContent = "Pause"; }
+function stopNav() { if (shifter) try { shifter.disconnect(); } catch (e) {} playing = false; $("navPlay").textContent = "Play"; }
+function seekTo(t) { navPos = Math.max(0, Math.min(t, buffer ? buffer.duration : 0)); if (shifter) shifter.percentagePlayed = navPos / buffer.duration; updateTime(); }
+function updateTime() { const d = buffer ? buffer.duration : 0; $("navTime").textContent = fmt(navPos) + " / " + fmt(d); if (d && document.activeElement !== $("navSeek")) $("navSeek").value = Math.round(navPos / d * 1000); }
+$("navPlay").onclick = () => playing ? stopNav() : playNav();
+$("navBack").onclick = () => seekTo(navPos - 5);
+$("navSeek").oninput = () => { if (buffer) seekTo($("navSeek").value / 1000 * buffer.duration); };
+$("spd").oninput = () => { $("spdV").textContent = $("spd").value + "%"; if (shifter) shifter.tempo = +$("spd").value / 100; };
+$("key").oninput = () => { const k = +$("key").value; $("keyV").textContent = (k > 0 ? "+" : "") + k; if (shifter) shifter.pitchSemitones = k; };
+$("vol").oninput = () => { $("volV").textContent = $("vol").value + "%"; if (gain) gain.gain.value = +$("vol").value / 100; };
+$("navLoop").onclick = () => { loop = null; $("navLoop").textContent = "Loop: off"; renderSecs(); };
+
+/* sections */
+function renderSecs() {
+  const ss = cur ? cur.sections : [];
+  $("secs").innerHTML = ss.length ? ss.map(s => `<div class="sec" data-id="${s.id}"><span class="mono">${fmt(s.a)} to ${fmt(s.b)}</span><input type="text" value="${esc(s.name)}" placeholder="Verse, chorus, bridge…">
+    <button class="btn sm" data-a="from">Start here</button><button class="btn sm" data-a="to">End here</button><button class="btn sm ${loop && loop.id === s.id ? "on" : ""}" data-a="loop">Loop</button><button class="btn sm" data-a="go">Play</button></div>`).join("") : `<p class="muted" style="margin:0">No sections yet.</p>`;
+  $("secs").querySelectorAll(".sec").forEach(el => { const s = cur.sections.find(x => x.id === el.dataset.id);
+    el.querySelector("input").oninput = e => { s.name = e.target.value; saveSongs(); };
+    el.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+      const a = b.dataset.a;
+      if (a === "from") { s.a = navPos; if (s.b <= s.a) s.b = Math.min(buffer.duration, s.a + 10); }
+      if (a === "to") { s.b = Math.max(navPos, s.a + 0.5); }
+      if (a === "loop") { loop = loop && loop.id === s.id ? null : s; $("navLoop").textContent = loop ? "Loop: " + (s.name || "section") : "Loop: off"; if (loop) { seekTo(s.a); if (!playing) playNav(); } }
+      if (a === "go") { seekTo(s.a); if (!playing) playNav(); }
+      saveSongs(); renderSecs(); }); });
+}
+$("secAdd").onclick = () => { if (!cur || !buffer) return; cur.sections.push({ id:BS.uid(), name:"", a:navPos, b:Math.min(buffer.duration, navPos + 15) }); cur.sections.sort((x,y) => x.a - y.a); saveSongs(); renderSecs(); };
+
+/* ---------- pitch detection ---------- */
+function detect(buf, rate) {
+  let rms = 0; for (const x of buf) rms += x * x; rms = Math.sqrt(rms / buf.length); if (rms < 0.012) return null;
+  const n = buf.length, c = new Float32Array(n);
+  for (let lag = 0; lag < n; lag++) { let s = 0; for (let i = 0; i < n - lag; i++) s += buf[i] * buf[i + lag]; c[lag] = s; }
+  let d = 0; while (d < n - 1 && c[d] > c[d + 1]) d++;
+  let best = -1, bv = -1; const minLag = Math.floor(rate / 1100), maxLag = Math.floor(rate / 60);
+  for (let i = Math.max(d, minLag); i < Math.min(n, maxLag); i++) if (c[i] > bv) { bv = c[i]; best = i; }
+  if (best <= 0 || bv < c[0] * 0.3) return null;
+  const x1 = c[best - 1] || 0, x2 = c[best], x3 = c[best + 1] || 0, a = (x1 + x3 - 2 * x2) / 2, b = (x3 - x1) / 2;
+  const T = a ? best - b / (2 * a) : best; return rate / T;
+}
+let mic = null, analyser = null;
+async function micOn() {
+  if (mic) return true;
+  try { mic = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:false, noiseSuppression:false, autoGainControl:false } }); }
+  catch (e) { return false; }
+  const src = ac().createMediaStreamSource(mic); analyser = ctx.createAnalyser(); analyser.fftSize = 2048; src.connect(analyser); return true;
+}
+function readPitch() { const b = new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(b); const f = detect(b, ctx.sampleRate); return f && f > 60 && f < 1100 ? f : null; }
+
+/* ---------- CALIBRATE ---------- */
+let range = { low:null, high:null }, calOn = false, stable = [];
+async function loadRange() { range = (await BS.get("range")) || range; showRange(); }
+function showRange() { $("rLow").textContent = range.low != null ? noteName(range.low) : "--"; $("rHigh").textContent = range.high != null ? noteName(range.high) : "--";
+  $("rSpan").textContent = range.low != null && range.high != null ? `${Math.round(range.high - range.low)} half steps (${((range.high - range.low) / 12).toFixed(1)} octaves)` : ""; }
+$("calStart").onclick = async () => {
+  if (calOn) { calOn = false; $("calStart").textContent = "Start listening"; return; }
+  if (!await micOn()) { $("calHz").textContent = "Allow the microphone in Chrome to use Calibrate."; return; }
+  calOn = true; $("calStart").textContent = "Stop listening";
+  const tick = () => { if (!calOn) return; const f = readPitch();
+    if (f) { const m = hzToMidi(f); $("calNote").textContent = noteName(m); $("calHz").textContent = f.toFixed(1) + " Hz"; $("calTune").style.width = (50 + (m - Math.round(m)) * 100) + "%";
+      stable.push(Math.round(m)); if (stable.length > 12) stable.shift();
+      if (stable.length === 12 && stable.every(x => x === stable[0])) { const r = stable[0]; let ch = false; if (range.low == null || r < range.low) { range.low = r; ch = true; } if (range.high == null || r > range.high) { range.high = r; ch = true; } if (ch) { BS.set("range", range); showRange(); } } }
+    else stable = [];
+    setTimeout(tick, 40); }; tick();
+};
+$("calReset").onclick = () => { range = { low:null, high:null }; BS.set("range", range); showRange(); };
+
+/* ---------- ISOLATE ---------- */
+let stems = [], stSources = [], stStart = 0, stOffset = 0, stPlaying = false;
+$("stemFiles").onchange = async e => {
+  for (const f of e.target.files) {
+    const b = await ac().decodeAudioData(await f.arrayBuffer());
+    const g = ctx.createGain(); g.connect(ctx.destination);
+    stems.push({ name:f.name.replace(/\.[^.]+$/, ""), buf:b, gain:g, vol:100, mute:false, solo:false });
+  }
+  renderStems();
+};
+function applyStems() { const anySolo = stems.some(s => s.solo); stems.forEach(s => s.gain.gain.value = (s.mute || (anySolo && !s.solo)) ? 0 : s.vol / 100); }
+function renderStems() {
+  $("stems").innerHTML = stems.length ? stems.map((s, i) => `<div class="track" data-i="${i}"><b>${esc(s.name)}</b><input type="range" min="0" max="150" value="${s.vol}"><button class="btn sm ${s.mute ? "on" : ""}" data-a="mute">Off</button><button class="btn sm ${s.solo ? "on" : ""}" data-a="solo">Solo</button></div>`).join("") : `<p class="muted" style="margin:0">No parts yet.</p>`;
+  $("stems").querySelectorAll(".track").forEach(el => { const s = stems[+el.dataset.i];
+    el.querySelector("input").oninput = e => { s.vol = +e.target.value; applyStems(); };
+    el.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { s[b.dataset.a] = !s[b.dataset.a]; applyStems(); renderStems(); }); });
+  applyStems();
+}
+function stStopAll() { stSources.forEach(x => { try { x.stop(); } catch (e) {} }); stSources = []; }
+$("stPlay").onclick = () => {
+  if (!stems.length) return;
+  if (stPlaying) { stOffset += ctx.currentTime - stStart; stStopAll(); stPlaying = false; $("stPlay").textContent = "Play all"; return; }
+  const t0 = ac().currentTime + 0.1; stems.forEach(s => { const src = ctx.createBufferSource(); src.buffer = s.buf; src.connect(s.gain); src.start(t0, stOffset); stSources.push(src); });
+  stStart = t0; stPlaying = true; $("stPlay").textContent = "Pause";
+  const tick = () => { if (!stPlaying) return; $("stTime").textContent = fmt(stOffset + ctx.currentTime - stStart); setTimeout(tick, 200); }; tick();
+};
+$("stStop").onclick = () => { stStopAll(); stPlaying = false; stOffset = 0; $("stPlay").textContent = "Play all"; $("stTime").textContent = ""; };
+
+/* ---------- NOTATE ---------- */
+let osmd = null, zoom = 1;
+$("xmlFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const data = f.name.toLowerCase().endsWith(".mxl") ? new Uint8Array(await f.arrayBuffer()) : await f.text();
+    if (typeof data === "string") await BS.set("lastXml", data);
+    await showXml(data);
+  } catch (err) { $("osmd").innerHTML = `<p style="color:#900">That file could not be read as MusicXML.</p>`; }
+};
+async function showXml(data) {
+  $("osmd").innerHTML = "";
+  osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay($("osmd"), { autoResize:true, drawTitle:true, backend:"svg" });
+  await osmd.load(data); osmd.zoom = zoom; osmd.render();
+}
+$("zoomIn").onclick = () => { if (!osmd) return; zoom = Math.min(2, zoom + 0.15); osmd.zoom = zoom; osmd.render(); };
+$("zoomOut").onclick = () => { if (!osmd) return; zoom = Math.max(0.4, zoom - 0.15); osmd.zoom = zoom; osmd.render(); };
+$("printIt").onclick = () => window.print();
+
+/* ---------- song playback for singing along (plain, same speed and key as Navigate) ---------- */
+function startBacking(dest) {
+  makeShifter(); seekTo(0); shifter.percentagePlayed = 0; navPos = 0;
+  if (dest) shifter.connect(dest); else shifter.connect(gain);
+  playing = true; $("navPlay").textContent = "Pause";
+}
+
+/* ---------- EVALUATE ---------- */
+let evOn = false, evRec = null, evBlob = null, evPts = [];
+function drawTrace() {
+  const cv = $("evCanvas"), g = cv.getContext("2d"), W = cv.width, H = cv.height;
+  const lo = (range.low ?? 48) - 3, hi = (range.high ?? 72) + 3, y = m => H - (m - lo) / (hi - lo) * H;
+  g.fillStyle = "#12151B"; g.fillRect(0, 0, W, H);
+  g.font = "20px 'JetBrains Mono', monospace"; g.textBaseline = "middle";
+  for (let m = Math.ceil(lo); m <= hi; m++) { g.strokeStyle = NAMES[m % 12].length === 1 ? "#262C38" : "#1A1F28"; g.beginPath(); g.moveTo(60, y(m)); g.lineTo(W, y(m)); g.stroke(); if (m % 12 === 0 || m % 12 === 7) { g.fillStyle = "#94A3B8"; g.fillText(noteName(m), 6, y(m)); } }
+  const span = 12, now = evPts.length ? evPts[evPts.length - 1].t : 0, x = t => 60 + (t - (now - span)) / span * (W - 60);
+  g.strokeStyle = "#F2C66D"; g.lineWidth = 4; g.beginPath(); let pen = false;
+  for (const p of evPts) { if (p.t < now - span) continue; if (p.m == null) { pen = false; continue; } const X = x(p.t), Y = y(p.m); if (!pen) { g.moveTo(X, Y); pen = true; } else g.lineTo(X, Y); }
+  g.stroke();
+}
+$("evStart").onclick = async () => {
+  if (!await micOn()) { $("evMsg").textContent = "Allow the microphone in Chrome to use Evaluate."; return; }
+  if ($("evSong").checked) { if (!buffer) { $("evMsg").textContent = "Add a song first, or untick Play the song."; return; } startBacking(); }
+  evPts = []; evOn = true; $("evStart").disabled = true; $("evStop").disabled = false; $("evTake").hidden = true; $("evMsg").textContent = "Singing…";
+  const R = BS.recorder(new MediaStream(mic.getAudioTracks()));
+  try { const t = ["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(x => MediaRecorder.isTypeSupported(x)); evRec = new MediaRecorder(mic, t ? { mimeType:t } : {}); } catch (e) { evRec = R.rec; }
+  const parts = []; evRec.ondataavailable = e => e.data.size && parts.push(e.data); evRec.onstop = () => { evBlob = new Blob(parts, { type:evRec.mimeType }); $("evAudio").src = URL.createObjectURL(evBlob); $("evTake").hidden = false; };
+  evRec.start(500); const t0 = performance.now();
+  const tick = () => { if (!evOn) return; const f = readPitch(); evPts.push({ t:(performance.now() - t0) / 1000, m:f ? hzToMidi(f) : null }); drawTrace(); setTimeout(tick, 40); }; tick();
+};
+$("evStop").onclick = () => { evOn = false; stopNav(); if (evRec && evRec.state !== "inactive") evRec.stop(); $("evStart").disabled = false; $("evStop").disabled = true; $("evMsg").textContent = ""; };
+$("evSave").onclick = () => evBlob && BS.download(((cur && cur.name) || "take") + " - my take." + (evBlob.type.includes("mp4") ? "m4a" : "webm"), evBlob);
+
+/* ---------- DEMONSTRATE ---------- */
+let dm = null, dmBlob = null;
+$("dmStart").onclick = async () => {
+  const cam = $("dmCam").checked, withSong = $("dmSong").checked;
+  if (withSong && !buffer) { $("dmMsg").textContent = "Add a song first, or untick Song in the recording."; return; }
+  let media;
+  try { media = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true }, video:cam ? { width:1280, height:720 } : false }); }
+  catch (e) { $("dmMsg").textContent = "Allow the microphone" + (cam ? " and camera" : "") + " in Chrome."; return; }
+  const mixDest = ac().createMediaStreamDestination();
+  ctx.createMediaStreamSource(media).connect(mixDest);
+  if (withSong) { const sg = ctx.createGain(); sg.gain.value = +$("dmMix").value / 100; sg.connect(mixDest); startBacking(); shifter.connect(sg); }
+  const tracks = [...(cam ? media.getVideoTracks() : []), ...mixDest.stream.getAudioTracks()];
+  let R;
+  if (cam) R = BS.recorder(new MediaStream(tracks));
+  else { const t = ["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(x => MediaRecorder.isTypeSupported(x)); const rec = new MediaRecorder(new MediaStream(tracks), t ? { mimeType:t } : {}); const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data); R = { rec, done:new Promise(r => rec.onstop = () => r(new Blob(parts, { type:rec.mimeType }))), ext:(rec.mimeType || "").includes("mp4") ? "m4a" : "webm" }; }
+  dm = { R, media, cam };
+  if (cam) { $("dmView").srcObject = media; $("dmView").hidden = false; $("dmView").play(); }
+  R.rec.start(1000); $("dmStart").disabled = true; $("dmStop").disabled = false; $("dmMsg").textContent = "Recording…"; $("dmTake").hidden = true; $("dmTake2").hidden = true;
+};
+$("dmStop").onclick = async () => {
+  if (!dm) return; stopNav(); dm.R.rec.stop(); dmBlob = await dm.R.done; dm.media.getTracks().forEach(t => t.stop());
+  $("dmView").hidden = true; $("dmPlay").src = URL.createObjectURL(dmBlob); $("dmTake").hidden = false; $("dmTake2").hidden = false;
+  $("dmStart").disabled = false; $("dmStop").disabled = true; $("dmMsg").textContent = ""; dm.ext = dm.R.ext;
+};
+$("dmSave").onclick = () => dmBlob && BS.download(((cur && cur.name) || "demo") + " - demonstration." + (dm ? dm.ext : "webm"), dmBlob);
+
+/* ---------- YOUR AI ---------- */
+function prompt() {
+  return `You are helping me practise singing with Ornithology. Use my Chrome. Ornithology is at ${location.origin}/ornithology and keeps my songs on my own computer.
+
+- Add a song: the "Add a song" button at the top (I pick the file).
+- Calibrate: press Start listening and coach me to sing from my lowest comfortable note to my highest, one note at a time. It keeps my range. Tell me my range in plain words.
+- Navigate: slow the song down (Speed) or move it into my key (Key), and mark sections (verse, chorus, a hard line) with "New section here", "Start here" and "End here". Loop the section I need to practise.
+- Isolate: if I have the separate parts of the song, add them and help me hear my part alone (Solo) or sing it with my part turned off.
+- Notate: open my sheet music (MusicXML) to read the notes and words, and print it.
+- Evaluate: press "Sing with the song". The line shows my pitch against the notes. Afterwards, tell me where I went flat or sharp, gently and exactly, then let me listen back.
+- Demonstrate: record me singing with the song, on camera or voice only, and download it.
+
+Rules: ask before you start the microphone or camera. Never delete a song or a take. Two tries at most on a stuck step, then hand it to me.`;
+}
+$("copyPrompt").onclick = () => BS.copy(prompt(), $("copied"));
+
+(async () => {
+  try { await BS.open("ornithology"); await loadSongs(); await loadRange(); const last = localStorage.getItem("orn:song"); if (last && songs.find(s => s.id === last)) pick(last); else if (songs.length) pick(songs[0].id);
+    const x = await BS.get("lastXml"); if (x) showXml(x).catch(() => {}); }
+  catch (e) { $("songMsg").textContent = "This browser is not letting Ornithology save. Open it in a normal (not private) Chrome window."; }
+  BS.tabs(["calibrate","navigate","isolate","notate","evaluate","demonstrate","ai"], v => { if (v === "ai") $("prompt").textContent = prompt(); if (v === "evaluate") drawTrace(); });
+})();
+</script>
+</body>
+</html>
