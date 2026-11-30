@@ -199,11 +199,23 @@ async function pick(id) {
   stopNav(); cur = songs.find(s => s.id === id) || null; renderSongPick(); if (!cur) return;
   try { localStorage.setItem("orn:song", id); } catch (e) {}
   $("songMsg").textContent = "Loading…";
-  const blob = await BS.getFile("song:" + id);
-  buffer = await ac().decodeAudioData(await blob.arrayBuffer());
+  const L = cur.builtin;
+  if (L) {
+    const me = cur;
+    loadLibParts(L); loadLibSheet(L);
+    const b = await ac().decodeAudioData(await (await fetch(LIB + L.id + "/song.mp3")).arrayBuffer());
+    if (cur !== me) return;
+    buffer = b;
+  } else {
+    const blob = await BS.getFile("song:" + id);
+    buffer = await ac().decodeAudioData(await blob.arrayBuffer());
+  }
   $("songMsg").textContent = ""; $("navTitle").textContent = cur.name; navPos = 0; updateTime(); renderSecs();
 }
-const saveSongs = () => BS.set("songs", songs);
+const saveSongs = async () => {
+  await BS.set("songs", songs.filter(s => !s.builtin));
+  const m = {}; songs.filter(s => s.builtin).forEach(s => m[s.builtin.id] = s.sections); await BS.set("libSections", m);
+};
 
 /* ---------- NAVIGATE: speed and key with SoundTouch ---------- */
 let shifter = null, gain = null, playing = false, navPos = 0, loop = null;
