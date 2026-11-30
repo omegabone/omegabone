@@ -24,11 +24,6 @@
       "permanent": false
     },
     {
-      "source": "/ornithology",
-      "destination": "/orinthology",
-      "permanent": false
-    },
-    {
       "source": "/todos",
       "destination": "https://claude.ai/code/artifact/cb27b87a-df22-442d-83b3-606d52e5008d",
       "permanent": false
@@ -40,6 +35,34 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/ornithology",
+      "destination": "/ornithology/index.html"
+    },
+    {
+      "source": "/Ornithology",
+      "destination": "/ornithology/index.html"
+    },
+    {
+      "source": "/doves",
+      "destination": "/doves/index.html"
+    },
+    {
+      "source": "/Doves",
+      "destination": "/doves/index.html"
+    },
+    {
+      "source": "/hummingbird",
+      "destination": "/hummingbird/index.html"
+    },
+    {
+      "source": "/HummingBird",
+      "destination": "/hummingbird/index.html"
+    },
+    {
+      "source": "/Hummingbird",
+      "destination": "/hummingbird/index.html"
+    },
     {
       "source": "/sparrow",
       "destination": "/sparrow/index.html"

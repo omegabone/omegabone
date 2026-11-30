@@ -133,7 +133,7 @@ function render() {
     + (loose.length ? `<div class="chapter"><div class="ch-head"><div class="ch-title">Not in a chapter yet</div></div><div class="spine">${loose.map(storyBtn).join("")}</div></div>` : "");
   wire($("chapters"));
   $("chapters").querySelectorAll("[data-add]").forEach(b => b.onclick = () => addStory(b.dataset.add));
-  $("chapters").querySelectorAll("[data-ren]").forEach(b => b.onclick = () => { const c = ch(b.dataset.ren); const t = window.prompt ? null : null; renameChapter(c); });
+  $("chapters").querySelectorAll("[data-ren]").forEach(b => b.onclick = () => { const c = ch(b.dataset.ren); renameChapter(c); });
   $("chapters").querySelectorAll("[data-cup]").forEach(b => b.onclick = () => { const i = data.chapters.findIndex(c => c.id === b.dataset.cup); if (i > 0) { [data.chapters[i-1], data.chapters[i]] = [data.chapters[i], data.chapters[i-1]]; save(); render(); } });
 }
 function renameChapter(c) {

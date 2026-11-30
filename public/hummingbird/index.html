@@ -231,7 +231,7 @@ $("lfMake").onclick = async () => {
       el.currentTime = a; await new Promise(r => el.onseeked = r);
       if (i === 0) R.rec.start(1000); else R.rec.resume();
       await el.play();
-      await new Promise(r => { const tick = () => { $("lfStatus").textContent = `Making the file in real time: ${Math.round((doneT + el.currentTime - a) / total * 100)}%`; if (el.currentTime >= b - 0.05 || el.ended) { el.pause(); r(); } else requestAnimationFrame(tick); }; tick(); });
+      await new Promise(r => { const tick = () => { $("lfStatus").textContent = `Making the file in real time: ${Math.round((doneT + el.currentTime - a) / total * 100)}%`; if (el.currentTime >= b - 0.05 || el.ended) { el.pause(); r(); } else setTimeout(tick, 30); }; tick(); });
       R.rec.pause(); doneT += b - a;
     }
     R.rec.stop(); const blob = await R.done;
@@ -240,7 +240,7 @@ $("lfMake").onclick = async () => {
   } catch (err) { $("lfStatus").textContent = "That did not work in this browser: " + err.message; }
   $("lfMake").disabled = false;
 };
-async function actxResume() { actx = actx || new AudioContext(); if (actx.state === "suspended") await actx.resume(); }
+async function actxResume() { actx = actx || new AudioContext(); if (actx.state === "suspended") await Promise.race([actx.resume(), new Promise(r => setTimeout(r, 800))]); }
 
 /* ================= SHORT FORM ================= */
 let sf = { lessons:[], cur:null, el:null, pendingIn:null, files:new Map() };
@@ -295,7 +295,7 @@ async function makeClip(c) {
       if (el.videoWidth) drawCover(ctx, el, W, H, el.videoWidth, el.videoHeight);
       if ($("sfTitleOn").checked && c.title) textBlock(ctx, c.title, W, H * 0.13, Math.round(W / 15), "#F2F0EB");
       $("sfStatus").textContent = `Making the clip in real time: ${Math.round((el.currentTime - c.a) / (c.b - c.a) * 100)}%`;
-      if (el.currentTime >= c.b || el.ended) { el.pause(); r(); } else requestAnimationFrame(draw); }; draw(); });
+      if (el.currentTime >= c.b || el.ended) { el.pause(); r(); } else setTimeout(draw, 30); }; draw(); });
     R.rec.stop(); const blob = await R.done;
     BS.download(`${sf.cur.name} - ${c.title || fmt(c.a).replace(":", "m")}.${R.ext}`, blob);
     $("sfStatus").textContent = "Done. The clip is in your Downloads.";
@@ -345,7 +345,7 @@ $("vgMake").onclick = async () => {
     const R = BS.recorder(new MediaStream([...cv.captureStream(30).getVideoTracks(), ...mediaAudio(vgEl)]));
     vgEl.currentTime = 0; if (bgVideo) { bgVideo.currentTime = 0; bgVideo.play(); }
     R.rec.start(1000); await vgEl.play();
-    await new Promise(r => { const tick = () => { $("vgStatus").textContent = `Making the video in real time: ${Math.round(vgEl.currentTime / vgEl.duration * 100)}%`; if (vgEl.ended || vgEl.paused) r(); else requestAnimationFrame(tick); }; tick(); });
+    await new Promise(r => { const tick = () => { $("vgStatus").textContent = `Making the video in real time: ${Math.round(vgEl.currentTime / vgEl.duration * 100)}%`; if (vgEl.ended || vgEl.paused) r(); else setTimeout(tick, 30); }; tick(); });
     R.rec.stop(); if (bgVideo) bgVideo.pause(); const blob = await R.done;
     BS.download(($("vgTitle").value || "lyric video") + "." + R.ext, blob);
     $("vgStatus").textContent = "Done. The video is in your Downloads.";
