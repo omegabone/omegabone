@@ -95,10 +95,24 @@
   </div>
 </section>
 
-<section class="view stack" id="v-ledger" hidden>
+<section class="view stack" id="v-done" hidden>
   <div class="box">
-    <div class="bar" style="margin:0 0 10px"><h2 style="margin:0">Ledger</h2><button class="btn" id="exportCsv">Download as a spreadsheet</button></div>
-    <div class="scroll"><table id="ledgerTable"></table></div>
+    <div class="bar" style="margin:0 0 10px"><div><h2 style="margin:0">DoNE</h2><p class="muted" style="margin:0">Where each video went.</p></div><div class="calnav"><span id="doneNav" class="calnav"></span><button class="btn" id="exportCsv">Download as a spreadsheet</button></div></div>
+    <div id="doneCal"></div>
+    <div id="doneDay"></div>
+  </div>
+</section>
+
+<section class="view stack" id="v-analytics" hidden>
+  <div class="box">
+    <div class="bar" style="margin:0 0 10px"><div><h2 style="margin:0">Analytics</h2><p class="muted" style="margin:0">Your progress.</p></div></div>
+    <div class="chips" id="anChips" style="margin-bottom:10px"></div>
+    <div class="row" id="anCustom" hidden style="gap:10px;margin-bottom:12px"><label class="f" style="margin:0">From<input type="date" id="anFrom"></label><label class="f" style="margin:0">To<input type="date" id="anTo"></label></div>
+    <div class="tiles" id="anTiles"></div>
+  </div>
+  <div class="grid2an">
+    <div class="box"><h3>By platform</h3><div id="anPlat"></div></div>
+    <div class="box"><h3 id="anTimeTitle">Over time</h3><div id="anTime"></div></div>
   </div>
 </section>
 
