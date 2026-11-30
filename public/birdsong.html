@@ -19,6 +19,7 @@
   html, body { margin: 0; background: var(--bg); color: var(--white); }
   body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   header { position: sticky; top: 0; z-index: 5; height: 76px; display: flex; align-items: center; padding: 0 28px; background: var(--bg); border-bottom: 1px solid var(--line-soft); }
+  .brand-mark { width: 40px; height: 40px; margin-right: 12px; display: block; flex: none; }
   .brand-words { display: flex; flex-direction: column; line-height: 1.15; }
   .wordmark { font-weight: 600; font-size: 26.6px; letter-spacing: -.01em; }
   .byline { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--faint); }
@@ -53,7 +54,7 @@
 </head>
 <body>
 <header>
-  <div class="brand-words"><span class="wordmark">BirdSong Guild</span></div>
+  <img class="brand-mark" src="/birdsong/icon-birdsong.png" alt=""><div class="brand-words"><span class="wordmark">BirdSong Guild</span></div>
 </header>
 <main>
   <div class="apps">
