@@ -22,18 +22,18 @@
   .brand-words { display: flex; flex-direction: column; line-height: 1.15; }
   .wordmark { font-weight: 600; font-size: 26.6px; letter-spacing: -.01em; }
   .byline { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--faint); }
-  main { max-width: 1120px; margin: 0 auto; padding: 40px 28px 64px; }
+  main { max-width: 1240px; margin: 0 auto; padding: 24px 28px 32px; }
   h1 { font-size: 2rem; font-weight: 700; margin: 0 0 6px; letter-spacing: -.01em; }
   .lede { color: var(--dim); margin: 0 0 32px; }
-  .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .app { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .app { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
   .app-top { display: flex; align-items: center; gap: 16px; }
-  .tile { width: 84px; height: 84px; flex: none; background: #000; border-radius: 18px; display: grid; place-items: center; overflow: hidden; }
+  .tile { width: 72px; height: 72px; flex: none; background: #000; border-radius: 18px; display: grid; place-items: center; overflow: hidden; }
   .tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .app h2 { margin: 0; font-size: 1.45rem; font-weight: 600; line-height: 1.2; color: var(--bright); }
   .app .what { margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--faint); }
-  .app p.desc { margin: 0; color: var(--dim); }
-  .app .go { align-self: flex-start; margin-top: auto; display: inline-block; text-decoration: none; font-weight: 600; font-size: .95rem; padding: .6rem 1.15rem; border-radius: 10px; background: var(--accent); color: var(--btn-text); }
+  .app p.desc { margin: 0; color: var(--dim); font-size: .94rem; line-height: 1.55; }
+  .app .go { margin-left: auto; align-self: center; white-space: nowrap; display: inline-block; text-decoration: none; font-weight: 600; font-size: .95rem; padding: .6rem 1.15rem; border-radius: 10px; background: var(--accent); color: var(--btn-text); }
   .app .go:hover { background: var(--bright); }
   .app .note { margin: 0; font-size: .85rem; color: var(--slate-dim); }
   .o { --accent: #E5A93C; --bright: #F2C66D; --btn-text: #191204; }
@@ -44,6 +44,8 @@
     header { padding: 0 16px; }
     main { padding: 28px 16px 48px; }
     .apps { grid-template-columns: 1fr; }
+    .app-top { flex-wrap: wrap; }
+    .app .go { margin-left: 0; }
     .tile { width: 68px; height: 68px; border-radius: 15px; }
     h1 { font-size: 1.6rem; }
   }
@@ -60,19 +62,18 @@
       <div class="app-top">
         <div class="tile"><img src="/birdsong/icon-o.png" alt="Ornithology icon"></div>
         <div><h2>Ornithology</h2><p class="what">Vocal Analyzer</p><p class="what">Charlie Parker</p></div>
+        <a class="go" href="/orinthology">Open Ornithology</a>
       </div>
       <p class="desc">Your voice is the instrument of your awakening. Ornithology reveals the sacred geometry of your sound, aligning your vibration with your highest creative potential. Through real-time vocal analysis, you uncover hidden registers, clear energetic resistance, and embody your true resonance, opening the doorway to deeper mastery through personalized vocal coaching and the vibrational blueprint of the Come With Me album suite.</p>
-      <a class="go" href="/orinthology">Open Ornithology</a>
     </section>
 
     <section class="app h">
       <div class="app-top">
         <div class="tile"><img src="/birdsong/icon-h.png" alt="HummingBird icon"></div>
         <div><h2>HummingBird</h2><p class="what">Video Editor</p><p class="what">Leontyne Price</p></div>
+        <a class="go" href="http://localhost:8800/" title="Runs on this computer">Open HummingBird</a>
       </div>
       <p class="desc">Born from the pulse of Cuba, where the Come With Me journey begins, Hummingbird moves with effortless agility, precision, and untamed grace. Like the hummingbird suspended in pure frequency, this space empowers you to alchemize raw light, time, and motion into a living visual transmission. By uniting vocal coaching, the narrative current of the Come With Me suite, and intuitive editing, you strip away the static so your soul’s true rhythm is seen and felt.</p>
-      <a class="go" href="http://localhost:8800/">Open HummingBird</a>
-      <p class="note">Runs on this computer.</p>
     </section>
 
     <section class="app s">
