@@ -2,433 +2,653 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ornithology by BirdSong Guild</title>
-<link rel="icon" href="/ornithology/favicon.png">
+<base href="/ornithology/">
+<link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/birdsong/app.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-  :root { --accent:#E5A93C; --bright:#F2C66D; --accent-deep:#C98A1F; --btn-text:#191204; }
-  .songbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:16px; }
-  .songbar select { width:auto; min-width:220px; }
-  .big { font-family:var(--mono); font-size:3.2rem; color:var(--bright); line-height:1; }
-  .hz { font-family:var(--mono); color:var(--faint); }
-  .meter { height:10px; background:var(--track); border-radius:99px; overflow:hidden; border:1px solid var(--border); }
-  .meter i { display:block; height:100%; width:50%; background:var(--accent); transition:width .08s; }
-  .ctrls { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
-  .ctrl label { display:flex; justify-content:space-between; font-size:.85rem; color:var(--dim); }
-  .ctrl b { font-family:var(--mono); color:var(--bright); font-weight:500; }
-  .seek { width:100%; }
-  .times { font-family:var(--mono); font-size:13px; color:var(--faint); }
-  .sec { display:flex; gap:8px; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:8px 10px; }
-  .sec input { flex:1; }
-  .sec .mono { white-space:nowrap; }
-  .track { display:grid; grid-template-columns:minmax(0,1fr) 130px auto auto; gap:10px; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:8px 12px; }
-  #osmd { background:#fff; border-radius:12px; padding:10px; min-height:120px; overflow:auto; }
-  canvas.trace { width:100%; height:260px; background:var(--track); border:1px solid var(--border); border-radius:12px; display:block; }
-  video.cam { width:100%; max-height:420px; }
-  @media print { header.app,.no-print { display:none !important; } body { background:#fff; } #osmd { border-radius:0; } }
+  @font-face { font-family: 'MuseJazz Text'; src: url('fonts/MuseJazzText.otf') format('opentype'); font-display: swap; }
+  :root {
+    /* Ornithology by BirdSong Guild: a dark studio (slate #0F1115) with brass (#E5A93C), around a warm paper lead sheet (#FAF8F5, ink #211D18) */
+    --bg: #0F1115; --panel: #171B22; --card: #1E232D; --border: #262C38; --track: #12151B; --line-soft: #1E242E;
+    --accent: #E5A93C; --bright: #F2C66D; --brass-deep: #C98A1F; --btn-text: #191204; --ink: #211D18; --paper: #FAF8F5;
+    --white: #F2F0EB; --dim: #A7AEBB; --faint: #94A3B8; --slate-dim: #64748B;
+    --loop: rgba(229,169,60,0.22); --loop-off: rgba(242,240,235,0.10);
+    --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --music: 'MuseJazz Text', 'Plus Jakarta Sans', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--white); font-family: var(--sans); color-scheme: dark; }
+  /* numbers that are read at a glance: tempo, key, times */
+  #bpm, #keyName, #time, #sheetTime, #tapTime, #isoTime, #evTime, .slider .num, #nsTempo { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  /* the lead sheet: paper and ink. Words and section notes stay in the plain face, 16px or more, with room between lines */
+  #pages { background: var(--paper); color: var(--ink); border-radius: 12px; padding: 4px 14px 18px; margin-top: 14px; }
+  #pages:empty { display: none; }
+  #words, #nsLyrics { background: var(--paper); color: var(--ink); border-color: #D9D3C7; font-family: var(--sans); font-size: 16px; line-height: 1.75; padding: 14px 16px; }
+  #words::placeholder, #nsLyrics::placeholder { color: rgba(26,26,26,0.5); }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px 16px 60px; }
+  /* the header: logo, name, the four sections, tempo and key, Import and Export */
+  .livebar { position: sticky; top: 0; z-index: 40; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .app-header { background: var(--bg); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; padding: .7rem 1rem; min-height: 76px; flex-wrap: wrap; row-gap: .5rem; }
+  /* HER LAYOUT 11/16: the section tabs line up with the body's left edge and the song menu with its right edge
+     (the middle column is the body's width, 1068px); the logo and Import / Export sit outside it, at the two ends.
+     When the window is too narrow for that, the middle column gives way. */
+  @media (min-width: 901px) {
+    .app-header { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1068px) minmax(max-content, 1fr); column-gap: 0; }
+    .app-header > .brand { justify-self: start; padding-right: 1rem; }
+    .app-header > .header-actions { justify-self: end; padding-left: 1rem; }
+  }
+  .hdr-mid { display: flex; align-items: center; justify-content: center; gap: 1rem; min-width: 0; }
+  .hdr-mid .section-nav { margin-inline: 0; }
+  .brand { display: flex; align-items: center; gap: .75rem; min-width: 0; flex: none; }
+  /* HER ASK 11/27: the icon is a hair taller than the Ornithology wordmark (set in app.js, fitBrand); Ornithology 26.6px, byline smaller */
+  .brand-mark { height: auto; width: auto; aspect-ratio: 1 / 1; flex: none; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+  .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand-words { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1.15; min-width: 0; }
+  .wordmark { font-weight: 600; font-size: 26.6px; line-height: 1.05; letter-spacing: .01em; color: var(--white); white-space: nowrap; }
+  .byline { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .02em; white-space: nowrap; }
+  .section-nav { display: flex; align-items: center; gap: .15rem; margin-inline: auto; background: var(--track); border: 1px solid var(--line-soft); border-radius: 10px; padding: .22rem; flex: none; }      /* square like the song menu; the tabs inside stay oval */
+  .section-nav button { border: 0; background: transparent; color: var(--dim); font-size: 1rem; font-weight: 600; letter-spacing: .01em; padding: .6rem 1.1rem; border-radius: 999px; min-height: 2.9rem; transition: background .15s, color .15s; display: inline-flex; align-items: center; gap: .4rem; justify-content: center; }
+  .section-nav button img { width: 20px; height: 20px; object-fit: contain; display: block; flex: none; }
+  .section-nav a.home-link { color: var(--dim); text-decoration: none; font-size: 1rem; font-weight: 600; letter-spacing: .01em; padding: .6rem 1.1rem; border-radius: 999px; min-height: 2.9rem; display: inline-flex; align-items: center; gap: .4rem; justify-content: center; transition: color .15s; }
+  .section-nav a.home-link img { width: 20px; height: 20px; object-fit: contain; display: block; flex: none; }
+  .section-nav a.home-link:hover { color: var(--white); }
+  .section-nav button:hover { color: var(--white); }
+  .section-nav button[aria-selected="true"] { background: var(--card); color: var(--bright); box-shadow: inset 0 0 0 1px var(--border); }
+  /* HER ASK 11/16: the songs menu is on the right: Title, BPM, Key, arrow. The real list is the songs select laid over it. */
+  #songMenu { position: relative; cursor: pointer; }
+  #songMenu:hover { border-color: var(--accent); }
+  #hdrTitle { font-family: var(--sans); font-weight: 700; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+  #songMenu .caret { width: 18px; height: 18px; flex: none; color: var(--accent); }
+  #hdrSongSlot select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  .header-actions { display: flex; align-items: center; gap: .55rem; flex: none; }
+  .tempo-pill { display: flex; align-items: center; gap: .55rem; border: 1px solid var(--border); border-radius: 10px; padding: .6rem .95rem; background: var(--track); font-family: var(--mono); font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--white); white-space: nowrap; min-height: 2.9rem; }
+  .tempo-pill .lbl { color: var(--slate-dim); font-size: .8rem; letter-spacing: .08em; }
+  .tempo-pill .sep { width: 1px; height: 14px; background: var(--border); }
+  .hbtn { display: inline-flex; align-items: center; gap: .45rem; border-radius: 10px; font-size: 1rem; font-weight: 600; padding: .6rem 1.1rem; border: 1px solid var(--border); background: var(--card); color: var(--white); white-space: nowrap; min-height: 2.9rem; }
+  .hbtn svg { width: 19px; height: 19px; flex: none; }
+  .hbtn.gold { background: var(--accent); border-color: var(--accent); color: var(--btn-text); }
+  .hbtn.gold:hover { background: var(--bright); border-color: var(--bright); }
+  @media (max-width: 1520px) and (min-width: 861px) { .section-nav button, .section-nav a.home-link { padding: .6rem .62rem; gap: .32rem; } }
+  @media (max-width: 860px) {
+    .tempo-pill .key-part, .tempo-pill .key-sep { display: none; }
+    .hbtn .btn-label { display: none; }
+    .section-nav button, .section-nav a.home-link { padding: .38rem .6rem; font-size: .76rem; }
+  }
+  /* Evaluate: what you sang, note by note */
+  #evList { margin-top: 12px; }
+  #sheetCard.evalmode > :not(#pages) { display: none !important; }       /* on Evaluate the card shows only the chart */
+  #sheetCard.evalmode #pages { margin-top: 0; }
+  #exportBox, #importBox { position: relative; }
+  #importMenu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; width: 320px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 2px; }
+  #importMenu > button { text-align: left; border: 0; background: transparent; padding: 9px 12px; border-radius: 8px; font-size: .9rem; }
+  #importMenu > button:hover { background: var(--card); }
+  #importMenu small { display: block; color: var(--faint); font-size: 11.5px; font-weight: 400; margin-top: 2px; }
+  #linkBox { padding: 6px 10px 8px; }
+  #linkUrl { width: 100%; }
+  #linkOpen { color: var(--accent); font-weight: 600; }
+  #exportMenu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; min-width: 190px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 2px; }
+  #exportMenu button { text-align: left; border: 0; background: transparent; padding: 9px 12px; border-radius: 8px; font-size: .9rem; }
+  #exportMenu button:hover { background: var(--card); }
+  #exportMenu small { display: block; color: var(--faint); font-size: 11.5px; font-weight: 400; margin-top: 2px; }
+  .fix-row { display: grid; grid-template-columns: 14px 150px 1fr auto; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line-soft); font-size: 15px; }
+  .take-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--line-soft); }
+  .take-row .where { font-family: var(--mono); font-size: 13px; color: var(--dim); min-width: 260px; }
+  .take-row audio { height: 34px; flex: 1; min-width: 220px; }
+  .fix-row .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .fix-row.ok .dot { background: #7ED492; } .fix-row.bad .dot { background: #FF9A94; } .fix-row.none .dot { background: #7a7a7a; }
+  .fix-row .where { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .fix-row .do { font-weight: 700; white-space: nowrap; }
+  .fix-row.ok .do { color: #7ED492; } .fix-row.bad .do { color: #FF9A94; } .fix-row.none .do { color: var(--faint); }
+
+  h1 { font-size: 22px; margin: 0 0 14px; letter-spacing: 0.02em; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); margin: 0 0 10px; font-weight: 600; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button, select, input[type=text], .filebtn {
+    font: inherit; color: var(--white); background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 14px; cursor: pointer;
+  }
+  input[type=text] { cursor: text; min-width: 200px; }
+  button:hover, .filebtn:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: var(--btn-text); border-color: var(--accent); font-weight: 700; }
+  button.on { background: var(--accent); color: var(--btn-text); border-color: var(--accent); }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button.small { padding: 6px 10px; font-size: 13px; }
+  #status { color: var(--dim); font-size: 14px; min-height: 20px; margin-top: 10px; }
+  #status.err { color: #FF7B72; }
+  .now { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 12px; }
+  .now .big { font-size: 64px; font-weight: 800; line-height: 1; color: var(--bright); min-width: 150px; }
+  .now .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint); }
+  .now .val { font-size: 22px; font-weight: 600; }
+  canvas { display: block; width: 100%; border-radius: 10px; background: var(--track); border: 1px solid var(--border); }
+  #ribbon { height: 86px; margin-bottom: 10px; }
+  #wave { height: 110px; cursor: crosshair; touch-action: none; }
+  .hint { color: var(--faint); font-size: 12.5px; margin-top: 6px; }
+  #time { font-variant-numeric: tabular-nums; font-size: 18px; min-width: 120px; }
+  .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .slider .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .slider .name { font-weight: 600; }
+  .slider .num { color: var(--bright); font-variant-numeric: tabular-nums; font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .stem { display: grid; grid-template-columns: 150px 1fr auto auto auto auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); }
+  .stem:first-of-type { border-top: 0; }
+  .stem .name { font-weight: 600; font-size: inherit; font-family: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 4px 6px; min-width: 0; width: 100%; }
+  .stem .name:hover { border-color: var(--border); }
+  .stem .name:focus { border-color: var(--accent); background: var(--track); outline: none; }
+  .stem canvas.stemwave { grid-column: 1 / -1; height: 56px; cursor: crosshair; touch-action: none; }
+  .stem a { color: var(--accent); font-size: 13px; text-decoration: none; border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; }
+  .stem a:hover { border-color: var(--accent); }
+  a.dl { color: var(--btn-text); background: var(--accent); font-weight: 700; text-decoration: none; border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+  a.dl:hover { filter: brightness(0.93); }
+  #partPicks label, #setup label { cursor: pointer; }
+  #partPicks input, #setup input { accent-color: var(--accent); }
+  #setup select { padding: 5px 8px; }
+  #sheetBar { position: sticky; top: var(--hdr, 61px); z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; padding: 8px 10px; background: var(--track); border: 1px solid var(--border); border-radius: 10px; }
+  #lineMix { display: flex; flex-wrap: wrap; gap: 6px 14px; flex-basis: 100%; }
+  .linemix { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+  .linemix button { min-width: 30px; padding: 3px 8px; }
+  #sheetTime { font-variant-numeric: tabular-nums; font-weight: 600; }
+  #sheetBar input { accent-color: var(--accent); }
+  .pagewrap { position: relative; max-width: 900px; margin: 14px auto 0; cursor: pointer; }
+  .pagewrap img { margin: 0 !important; max-width: none !important; }
+  .sel { position: absolute; border: 2px solid #e8590c; background: rgba(232,89,12,0.18); border-radius: 6px; pointer-events: none; display: none; }
+  #editBar { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  #editBar button { padding: 5px 10px; }
+  #editBar input[type=text] { min-width: 90px; width: 110px; padding: 5px 8px; }
+  .sel.ghost::after { content: ''; position: absolute; left: 50%; top: 50%; height: 60%; aspect-ratio: 1.32; border-radius: 50%; background: var(--ghost, #0B2545); transform: translate(-50%, -50%) rotate(-20deg); }
+  .chk { position: absolute; aspect-ratio: 1.38; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%) rotate(-22deg); }      /* one note head */
+  .chk.ok { background: #2B9348; }
+  .chk.bad { background: #D62828; }
+  .pw { position: absolute; transform: translateX(-30%); font-size: 16px; line-height: 1.5; color: #0B62C4; background: rgba(250,248,245,0.92); border-radius: 4px; padding: 0 3px; pointer-events: none; white-space: nowrap; }
+  #edWord { color: var(--ink); position: absolute; z-index: 6; min-width: 0; width: 110px; padding: 3px 6px; font-size: 16px; line-height: 1.5; border: 2px solid var(--accent); border-radius: 6px; background: #fff; text-align: center; }
+  #edChord { color: var(--ink); font-family: var(--music); position: absolute; z-index: 6; min-width: 0; width: 110px; padding: 3px 6px; font-size: 18px; font-weight: 400; border: 2px solid var(--accent); border-radius: 6px; background: #fff; text-align: center; }
+  .pw.ch { font-family: var(--music); font-size: 18px; color: var(--ink); }
+  dialog { border: 1px solid var(--border); border-radius: 14px; padding: 22px; max-width: 420px; background: var(--panel); color: var(--white); }
+  dialog::backdrop { background: rgba(0,0,0,0.6); }
+  dialog h3 { margin: 0 0 8px; font-size: 20px; }
+  dialog p { margin: 0 0 16px; line-height: 1.45; }
+  #arr { position: relative; height: 36px; margin-top: 6px; border-radius: 8px; background: var(--track); border: 1px solid var(--border); overflow: hidden; }
+  #arr .sec { position: absolute; top: 0; height: 100%; padding: 0 6px; border: 0; border-left: 2px solid var(--ink); border-radius: 0; font-size: 16px; font-weight: 700; color: var(--ink); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #arr .sec.on { box-shadow: inset 0 0 0 2px var(--accent); }
+  #edMark { color: var(--ink); position: absolute; z-index: 6; min-width: 0; width: 140px; padding: 3px 6px; font-size: 16px; font-weight: 700; border: 2px solid var(--ink); border-radius: 4px; background: #fff; text-align: center; }
+  .pw.tx { font-style: italic; }
+  .pw.mk { font-family: var(--sans); font-size: 16px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 3px; }
+  #arrLabel { font-size: 16px; }
+  /* HER ASK 11/27: colours by name, not codes: red, orange, yellow, green, blue, purple, grey, each with its light version */
+  .swLbl { display: inline-flex; align-items: center; gap: 6px; }
+  .swatches { display: inline-grid; grid-template-columns: repeat(7, 18px); grid-auto-rows: 18px; gap: 3px; vertical-align: middle; }
+  .swatches button { width: 18px; height: 18px; min-height: 0; padding: 0; border-radius: 4px; border: 1px solid rgba(255,255,255,.25); }
+  .swatches button.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .swatches.off { opacity: .35; pointer-events: none; }
+  #pageBox label { display: inline-flex; gap: 6px; align-items: center; }
+  #pageBox input[type=text] { width: 150px; min-width: 0; }      /* four names fit on one line */
+  /* Notate in Scroll view: the wave of what the chart shows, above the strip, in sight while it plays */
+  /* HER RULE 11/16: no note editing in the app (the notes come from Noteflight); only the view options stay in the bar */
+  #editBar > :not(.keep) { display: none !important; }
+  #pcLines label { cursor: pointer; }
+  #songCard.cal-off, #player.cal-off { display: none !important; }      /* Calibrate shows only the warmup */
+  #pcKey { display: inline-flex; gap: 6px; font-size: 1.15rem; font-weight: 800; letter-spacing: .02em; }      /* the letters in their own colours */
+  #pcLines input { accent-color: var(--accent); }
+  #ntWave { position: sticky; top: var(--hdr, 61px); z-index: 6; height: 64px; margin: 10px 0; cursor: crosshair; touch-action: none; background: var(--panel); }
+  #evWave { height: 64px; margin-top: 12px; cursor: crosshair; touch-action: none; }
+  /* Evaluate keeps Play, SoundCheck and the wave in sight while the music plays */
+  #evTop { position: sticky; top: var(--hdr, 61px); z-index: 6; background: var(--panel); padding: 6px 0 8px; }
+  /* Evaluate: the line scrolls sideways, one long strip, no logo. Notate keeps the page view. */
+  #pages.scroll { display: flex; overflow-x: auto; overflow-y: hidden; padding: 6px 0 10px; scroll-behavior: auto; }
+  #pages.scroll .pagewrap { flex: none; margin: 0; max-width: none; }
+  #pages.scroll .pagewrap > img { height: 300px; width: auto; max-width: none; margin: 0; border-radius: 0; }
+  #pages.scroll .pagewrap > img.pagelogo { display: none; }
+  /* the black logo, small, at the bottom center of every page, in the same spot as on the PDF */
+  #pages .pagewrap img.pagelogo { position: absolute; left: 50%; transform: translateX(-50%); bottom: 1.5%; height: 2%; width: auto; max-width: none; margin: 0; background: none; border-radius: 0; mix-blend-mode: normal; pointer-events: none; }
+  #newSong label { display: inline-flex; gap: 6px; align-items: center; }
+  #newSong select { padding: 5px 8px; }
+  #colours { display: inline-flex; gap: 5px; align-items: center; }
+  #colours button { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); }
+  #colours button:hover { box-shadow: 0 0 0 2px var(--accent); }
+  #evSet { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 8px; }
+  #evSet .evAdj { display: inline-flex; gap: 6px; align-items: center; }
+  #evSet .evAdj .name { font-weight: 700; }
+  #evSet .evAdj .num { min-width: 3.2em; text-align: center; }
+  #checkBar { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #scMeter { width: 90px; height: 10px; border-radius: 5px; background: #fff; border: 1px solid var(--border); overflow: hidden; }
+  #scMeter i { display: block; height: 100%; width: 0; background: #2B9348; }
+  #keysHelp { font-size: 12.5px; color: var(--faint); }
+  #keysHelp[open] { flex-basis: 100%; }
+  #keysHelp summary { cursor: pointer; }
+  .cursor { position: absolute; width: 3px; margin-left: -1px; background: var(--accent); box-shadow: 0 0 0 3px rgba(229,169,60,0.25); border-radius: 2px; pointer-events: none; display: none; }
+  #pages img { display: block; width: 100%; max-width: 900px; margin: 14px auto 0; background: var(--paper); border: 0; border-radius: 6px; mix-blend-mode: multiply; }
+  textarea { width: 100%; font: inherit; color: var(--white); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+  #tapPanel { margin-top: 10px; padding: 12px; background: var(--track); border: 1px solid var(--border); border-radius: 10px; }
+  #tapLines { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+  #tapLines button { text-align: left; padding: 12px 14px; font-size: 15px; }
+  #tapLines button b { color: var(--accent); margin-right: 8px; }
+  #tapLines button.hit { background: var(--accent); color: var(--btn-text); }
+  #tapLines button.hit b { color: var(--btn-text); }
+  #tapList { margin-top: 10px; line-height: 1.9; }
+  #tapList span { display: inline-block; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1px 8px; margin: 0 6px 4px 0; color: var(--white); }
+  [hidden] { display: none !important; }
+  /* HER ASK 11/27: overline = sing it high (underline = low); r = a rest, a planned pause, in the words' own colour and size */
+  /* HER NOTE 11/27: the overline sits just above its own word, not up by the line above */
+  o { --ov: .3em; background: linear-gradient(currentColor, currentColor) 0 var(--ov) / 100% .08em no-repeat; }
+  #navLyrics o { --ov: .22em; }      /* the handwritten font sits lower in its box */
+  /* HER ASK 11/27: the rest (a planned pause) is そ, in a sans that sits with the teleprompter font */
+  r { display: inline; margin: 0 .12em; }
+  r::before { content: 'そ'; font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', sans-serif; font-weight: 700; font-style: normal; }
+  .dmLine .txt b { font-weight: 900; }
+  /* HER NOTE 11/27: the Lyrics box on Navigate is handwritten (MuseJazz Text); the teleprompter keeps the old font */
+  /* Demonstrate */
+  #navLyrics { min-height: 12rem; max-height: 26rem; overflow: auto; white-space: pre-wrap; outline: none; }
+  #navLyrics:empty::before { content: attr(data-ph); color: rgba(26,26,26,.5); }
+  #navLyrics:focus { border-color: var(--accent); }
+  #dmShow { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .dmChip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); border-radius: 999px; padding: 3px 4px 3px 12px; background: var(--track); font-size: 14px; }
+  .dmChip.now { border-color: var(--accent); color: var(--bright); }
+  .dmChip button { min-height: 0; height: 24px; width: 24px; padding: 0; border-radius: 999px; font-size: 13px; }
+  .dmLeft { font-family: var(--mono); font-size: 1.4rem; font-variant-numeric: tabular-nums; color: var(--bright); border: 1px solid var(--border); border-radius: 10px; padding: .3rem .8rem; background: var(--track); }
+  .dmLeft .lbl { font-size: .75rem; color: var(--slate-dim); letter-spacing: .08em; }
+  .dmRec { color: #ff5a4e; font-weight: 700; }
+  .dmRec.on { background: #c8281e; color: #fff; border-color: #c8281e; }
+  .stem .bgTick { font-size: 13px; display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
+  #wuScores { margin: 8px 0; font-size: 14px; }
+  #wuScores table { border-collapse: collapse; } #wuScores td, #wuScores th { padding: 3px 12px 3px 0; text-align: left; }
+  #navLyrics { width: 100%; background: var(--paper); color: var(--ink); border: 1px solid #D9D3C7; border-radius: 10px; font-family: 'MuseJazz Text', var(--sans); font-size: 18px; line-height: 1.75; padding: 14px 16px; }
+  #navSongSlot select { min-width: 220px; }
+  #dmView { position: relative; background: #000; border-radius: 12px; overflow: hidden; height: calc(100vh - var(--hdr, 90px) - 170px); min-height: 360px; border: 1px solid var(--border); }
+  #dmCam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  #dmPrompter { position: absolute; left: 0; right: 0; top: 0; bottom: 84px; overflow: hidden; background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.2) 42%, rgba(0,0,0,.2) 58%, rgba(0,0,0,.6)); }
+  #dmLines { position: absolute; left: 0; right: 0; top: 0; transition: transform .45s ease; }
+  .dmLine { display: grid; grid-template-columns: 3.2rem 1fr 3.2rem; align-items: center; gap: .6rem; padding: .35rem 1rem; opacity: .45; transition: opacity .25s; }
+  .dmLine.now { opacity: 1; }
+  .dmLine .txt { color: #fff; font-weight: 700; line-height: 1.2; text-align: center; text-shadow: 0 2px 6px rgba(0,0,0,.8); cursor: pointer; }
+  .dmLine.now { background: rgba(229,169,60,.18); }
+  .dmLine button { background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; width: 3rem; height: 3rem; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 1.6rem; color: var(--accent); }
+  .dmLine button.empty { opacity: .35; }
+  .dmLine button svg { width: 26px; height: 26px; }
+  #dmWave { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 84px; background: rgba(0,0,0,.6); display: block; cursor: pointer; }
+  #dmEmoPick { position: fixed; z-index: 60; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 6px; display: grid; grid-template-columns: repeat(5, 2.6rem); gap: 4px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  #dmEmoPick button { font-size: 1.5rem; height: 2.6rem; padding: 0; border-radius: 8px; background: transparent; border: 0; }
+  #dmEmoPick button:hover { background: var(--track); }
+  @media (max-width: 620px) { .stem { grid-template-columns: 1fr auto auto auto; } .stem input[type=range] { grid-column: 1 / -1; order: 5; } .now .big { font-size: 48px; } }
 </style>
 </head>
 <body>
-<header class="app">
-  <div class="brand"><img src="/ornithology/icon.png" alt=""><div class="brand-words"><span class="wordmark">Ornithology</span><span class="byline">by BirdSong Guild</span></div></div>
-  <nav class="section-nav">
-    <a href="/BirdSong"><img src="/ornithology/icon-home.png" alt="">Home</a>
-    <button data-v="calibrate"><img src="/ornithology/icon-calibrate.png" alt="">Calibrate</button>
-    <button data-v="navigate"><img src="/ornithology/icon-navigate.png" alt="">Navigate</button>
-    <button data-v="isolate"><img src="/ornithology/icon-isolate.png" alt="">Isolate</button>
-    <button data-v="notate"><img src="/ornithology/icon-notate.png" alt="">Notate</button>
-    <button data-v="evaluate"><img src="/ornithology/icon-evaluate.png" alt="">Evaluate</button>
-    <button data-v="demonstrate"><img src="/ornithology/icon-demonstrate.png" alt="">Demonstrate</button>
-    <button data-v="ai">Your AI</button>
-  </nav>
-</header>
+<div class="livebar">
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark"><img src="icon-o.png" alt="Ornithology"></div>
+      <div class="brand-words"><span class="wordmark">Ornithology</span><span class="byline">by BirdSong Guild</span></div>
+    </div>
+    <div class="hdr-mid">
+    <nav class="section-nav" id="sectionNav" aria-label="App sections">
+      <a class="home-link" href="https://www.omegabone.com/BirdSong"><img src="icon-home.png" alt="">Home</a>
+      <button type="button" data-section="calibrate" aria-selected="false"><img src="icon-calibrate.png" alt="">Calibrate</button>
+      <button type="button" data-section="navigate" aria-selected="true"><img src="icon-navigate.png" alt="">Navigate</button>
+      <button type="button" data-section="isolate" aria-selected="false"><img src="icon-isolate.png" alt="">Isolate</button>
+      <button type="button" data-section="notate" aria-selected="false"><img src="icon-notate.png" alt="">Notate</button>
+      <button type="button" data-section="evaluate" aria-selected="false"><img src="icon-evaluate.png" alt="">Evaluate</button>
+      <button type="button" data-section="demonstrate" aria-selected="false"><img src="icon-demonstrate.png" alt="">Demonstrate</button>
+    </nav>
+      <!-- HER ASK 11/27: the song choice lives on Navigate now; this header menu stays hidden -->
+      <div class="tempo-pill" id="songMenu" title="Choose a song" hidden>
+        <span id="hdrTitle">Choose a song</span>
+        <span class="sep"></span>
+        <span><span class="lbl">BPM&nbsp;</span><span id="hdrBpm">--</span></span>
+        <span class="sep key-sep"></span>
+        <span class="key-part"><span class="lbl">KEY&nbsp;</span><span id="hdrKey">--</span></span>
+        <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <span id="hdrSongSlot"></span>
+      </div>
+    </div>
+    <div class="header-actions">
+
+      <button class="hbtn" type="button" id="hdrImport" title="Add a wav or mp3 recording, or a MusicXML file of the notes and words (from Noteflight or other notation software)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+        <span class="btn-label">Import File</span>
+      </button>
+      <div id="exportBox">
+        <button class="hbtn gold" type="button" id="hdrExport" title="Save the music: PDF, MIDI or WAV" disabled aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="btn-label">Export</span>
+        </button>
+        <div id="exportMenu" hidden>
+          <button type="button" data-export="pdf">PDF<small>The chart, in the key you set</small></button>
+          <button type="button" data-export="xml">MusicXML<small>The notes and words, for Noteflight or other notation software</small></button>
+          <button type="button" data-export="rap" id="exportRap" hidden>Rap line<small>Only the rap, as MusicXML, to add its words in Noteflight</small></button>
+          <button type="button" data-export="wav">WAV<small>The music as you hear it: key, speed, mutes and solos</small></button>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
 <main>
-  <div class="row no-print" style="justify-content:space-between;margin-bottom:12px">
-    <div><h2 style="margin:0">Your songs</h2><p class="muted" style="margin:0">Start with the Omega Bone warmups and "9 Come With Me" from the album Come With Me, or add your own song. <span class="mono" id="songMsg"></span></p>
-      <p class="muted" style="margin:4px 0 0;font-size:.88rem">Hear the album at <a href="https://music.omegabone.com" target="_blank" rel="noopener">music.omegabone.com</a>. Vocal coaching with Omega Bone at <a href="https://omegabone.com" target="_blank" rel="noopener">omegabone.com</a>.</p></div>
-    <div class="row"><select id="songPick" style="width:auto;min-width:220px"></select><label class="btn primary">Add a song<input type="file" id="songFile" accept="audio/*,video/*" hidden></label></div>
-  </div>
+  <!-- HER ASK 11/18: Calibrate, the first tab, holds the Vocal Warmup app (omegabone.com practice page) -->
+  <section class="card" id="calibrateCard" hidden style="padding:0;overflow:hidden">
+    <!-- HER ASK 11/27: two buttons, Practice Warmup and Evaluate Warmup -->
+    <div class="row" id="calBtns" style="padding:12px 16px;justify-content:center"><button id="calPractice" class="primary">Practice Warmup</button><button id="calEvaluate">Evaluate Warmup</button></div>
+    <iframe id="warmupFrame" title="Vocal Warmup" data-src="https://www.omegabone.com/ornithology/warmup" allow="autoplay; microphone" style="display:block;width:100%;height:calc(100vh - var(--hdr, 90px) - 40px);border:0"></iframe>
+  </section>
 
-  <!-- CALIBRATE -->
-  <section class="view stack" id="v-calibrate">
-    <div class="grid2">
-      <div class="box stack">
-        <h2>Calibrate</h2>
-        <p class="muted" style="margin:0">Sing or hum one note at a time. Ornithology hears your pitch and keeps your lowest and highest notes.</p>
-        <div class="row"><button class="btn primary" id="calStart">Start listening</button><button class="btn" id="calReset">Start my range over</button></div>
-        <div class="big" id="calNote">--</div>
-        <div class="hz" id="calHz">&nbsp;</div>
-        <div class="meter"><i id="calTune"></i></div>
-        <div class="mono">Flat on the left, sharp on the right, in tune in the middle.</div>
+  <section class="card" id="songCard">
+    <h2 id="songsHead">Songs</h2>
+    <div class="row" id="songsRow">
+      <select id="songSelect" aria-label="Choose a song"><option value="">Choose a song</option></select>
+      <label class="filebtn" hidden>Add an mp3 or wav<input id="file" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" hidden></label>
+      <input id="anyFile" type="file" accept=".mp3,.wav,.musicxml,.xml,.mxl,.pdf,audio/mpeg,audio/wav,application/pdf" hidden>
+      <input id="pdf" type="file" accept=".pdf,.mid,.midi,application/pdf,audio/midi" hidden>
+    </div>
+    <div id="pageBox" hidden>
+      <!-- HER LAYOUT 11/16: line 1 page size, title, subtitle; line 2 two lyricists and two composers -->
+      <div class="row" style="margin-top:12px">
+        <div style="display:flex;align-items:center;gap:12px;flex-basis:100%"><h2 style="margin:0">Page settings</h2><span style="flex:1"></span><span id="navSongSlot"></span></div>
+        <label>Page size <select id="pgSize"><option value="Letter">Letter</option><option value="A4">A4</option></select></label>
+        <label>Title <input id="pgTitle" type="text" maxlength="120"></label>
+        <label>Subtitle <input id="pgSubtitle" type="text" maxlength="120"></label>
+        <button id="songDelete" class="small" title="Take this song out of the app. Its folder goes to the Trash on this Mac." disabled style="margin-left:auto">Delete this song</button>
       </div>
-      <div class="box stack">
-        <h3>My range</h3>
-        <div class="row"><div><div class="mono">Lowest</div><div class="big" style="font-size:2.2rem" id="rLow">--</div></div><div style="width:30px"></div><div><div class="mono">Highest</div><div class="big" style="font-size:2.2rem" id="rHigh">--</div></div></div>
-        <div class="mono" id="rSpan"></div>
+      <div class="row" style="margin-top:10px">
+        <label>Lyricist 1 <input id="pgLyricist" type="text" maxlength="120" placeholder="left, below the subtitle"></label>
+        <label>Lyricist 2 <input id="pgLyricist2" type="text" maxlength="120"></label>
+        <label>Composer 1 <input id="pgComposer" type="text" maxlength="120" placeholder="right, below the subtitle"></label>
+        <label>Composer 2 <input id="pgComposer2" type="text" maxlength="120"></label>
+        <span class="hint" id="pgSaved" style="margin:0"></span>
+      </div>
+      <!-- HER LAYOUT 11/16: Modify Track sits under the lyricist, on Navigate -->
+      <h2 style="margin:16px 0 8px">Modify Track</h2>
+      <div class="sliders">
+        <div class="slider">
+          <div class="top"><span class="name">Speed</span><span><span class="num" id="tempoNum">100%</span> <button class="small" id="tempoReset">Reset</button></span></div>
+          <input id="tempo" type="range" min="25" max="150" step="1" value="100">
+        </div>
+        <div class="slider">
+          <div class="top"><span class="name">Key</span><span><span class="num" id="keyNum">0</span> <button class="small" id="keyDown">−</button> <button class="small" id="keyUp">+</button> <button class="small" id="keyReset">Reset</button></span></div>
+          <input id="key" type="range" min="-12" max="12" step="1" value="0">
+        </div>
+        <div class="slider">
+          <div class="top"><span class="name">Tuning</span><span><span class="num" id="fineNum">A = 440 Hz</span> <button class="small" id="fine432" title="Tune the song to A = 432 Hz">432</button> <button class="small" id="fineReset" title="Back to A = 440 Hz">440</button></span></div>
+          <input id="fine" type="range" min="428" max="453" step="1" value="440">
+        </div>
       </div>
     </div>
-  </section>
-
-  <!-- NAVIGATE -->
-  <section class="view stack" id="v-navigate" hidden>
-    <div class="box stack">
-      <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="navTitle">Navigate</h2><span class="times" id="navTime">0:00.0 / 0:00.0</span></div>
-      <input type="range" class="seek" id="navSeek" min="0" max="1000" value="0">
-      <div class="row"><button class="btn primary" id="navPlay">Play</button><button class="btn" id="navBack">Back 5 s</button><button class="btn" id="navLoop">Loop: off</button></div>
-      <div class="ctrls">
-        <div class="ctrl"><label>Speed <b id="spdV">100%</b></label><input type="range" id="spd" min="50" max="150" step="5" value="100"></div>
-        <div class="ctrl"><label>Key <b id="keyV">0</b></label><input type="range" id="key" min="-7" max="7" step="1" value="0"></div>
-        <div class="ctrl"><label>Volume <b id="volV">100%</b></label><input type="range" id="vol" min="0" max="150" step="5" value="100"></div>
+    <div id="newSong" hidden>
+      <div style="font-weight:700;margin:14px 0 8px">Tell me about this song, so I know what to write</div>
+      <div class="row"><label>Title <input id="title" type="text" placeholder="Song title"></label>
+        <label>Time <select id="nsBeats"><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option></select></label>
+        <label>Key <select id="nsKey"><option value="auto">Find it for me</option>
+          <option value="0">C major / A minor</option>
+          <option value="1">G major / E minor (1 sharp)</option><option value="2">D major / B minor (2 sharps)</option>
+          <option value="3">A major / F♯ minor (3 sharps)</option><option value="4">E major / C♯ minor (4 sharps)</option>
+          <option value="5">B major / G♯ minor (5 sharps)</option><option value="6">F♯ major / D♯ minor (6 sharps)</option>
+          <option value="-1">F major / D minor (1 flat)</option><option value="-2">B♭ major / G minor (2 flats)</option>
+          <option value="-3">E♭ major / C minor (3 flats)</option><option value="-4">A♭ major / F minor (4 flats)</option>
+          <option value="-5">D♭ major / B♭ minor (5 flats)</option><option value="-6">G♭ major / E♭ minor (6 flats)</option></select></label>
+        <label>Tempo <input id="nsTempo" type="text" inputmode="decimal" placeholder="bpm, or leave empty" style="min-width:0;width:170px"></label>
       </div>
+      <div class="row" style="margin-top:10px"><span style="font-weight:600">Instruments</span>
+        <label>Vocal lines <select id="nsVocals"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label>Guitars <select id="nsGuitars"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label>Keyboards <select id="nsKeyboards"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label>Basses <select id="nsBass"><option>0</option><option>1</option><option>2</option></select></label>
+        <label><input type="checkbox" id="nsDrums"> Drum kit</label>
+        <label><input type="checkbox" id="nsPerc"> Percussion</label>
+        <label>Others <input id="nsOther" type="text" placeholder="sax, flute ..." maxlength="120" style="min-width:0;width:170px"></label>
+      </div>
+      <div class="row" style="margin-top:10px"><span style="font-weight:600">Renders you already have</span>
+        <label class="filebtn">Just the voices<input id="nsVoicesFile" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" hidden></label><span class="hint" id="nsVoicesName" style="margin:0">none</span>
+        <label class="filebtn">Just the instruments<input id="nsBandFile" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" hidden></label><span class="hint" id="nsBandName" style="margin:0">none</span>
+        <span class="hint" style="margin:0;flex-basis:100%">The file you chose above is the whole song. If you add a render of just the voices, the voices are written from it. If you add one of just the instruments, drums, bass and keys are written from it. Each must start at the same moment as the whole song.</span>
+      </div>
+      <div style="margin-top:10px"><div style="font-weight:600;margin-bottom:6px">Lyrics</div>
+        <textarea id="nsLyrics" rows="7" placeholder="Paste the words in the order they are sung, one line per phrase, repeats included. Leave it empty if there are no words."></textarea></div>
+      <div class="row" style="margin-top:10px"><button id="upload" class="primary">Add this song</button><button id="nsCancel">Cancel</button></div>
     </div>
-    <div class="box stack">
-      <div class="row" style="justify-content:space-between"><h3 style="margin:0">Sections</h3><button class="btn sm" id="secAdd">New section here</button></div>
-      <p class="muted" style="margin:0;font-size:.88rem">Mark the verse, chorus or any line you want to practise. Pick a section and loop it.</p>
-      <div class="stack" id="secs" style="gap:8px"></div>
-    </div>
+    <div id="status"></div>
   </section>
 
-  <!-- ISOLATE -->
-  <section class="view stack" id="v-isolate" hidden>
-    <div class="box stack">
-      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Isolate</h2><label class="btn primary">Add parts (stems)<input type="file" id="stemFiles" accept="audio/*" multiple hidden></label></div>
-      <p class="muted" style="margin:0">Add the separate parts of the song (lead vocal, harmonies, bass, piano, drums) and hear them together. Turn any part up, down, off, or solo it.</p>
-      <div class="row"><button class="btn primary" id="stPlay">Play all</button><button class="btn" id="stStop">Back to the start</button><span class="times" id="stTime"></span></div>
-      <div class="stack" id="stems" style="gap:8px"></div>
+  <section id="player" hidden>
+    <div class="card" data-panel="navigate">
+      <div class="now">
+        <div><div class="label">Chord now</div><div class="big" id="chordNow">&nbsp;</div></div>
+        <div><div class="label">Next</div><div class="val" id="chordNext">&nbsp;</div></div>
+        <div><div class="label">Key</div><div class="val" id="keyName">&nbsp;</div></div>
+        <div><div class="label">Tempo</div><div class="val" id="bpm">&nbsp;</div></div>
+      </div>
+      <canvas id="ribbon"></canvas>
+      <canvas id="wave"></canvas>
+      <div id="arr" aria-label="Sections of the song"></div>
+      <div class="row" id="arrRow" style="margin-top:6px">
+        <select id="arrType" aria-label="Kind of section"><option>Intro</option><option>Verse</option><option>Chorus</option><option>Bridge</option><option>Rap</option><option>Outro</option><option value="">Custom</option></select>
+        <button id="arrAdd" class="small">Add this section at the play line</button>
+        <label>Label <input id="arrLabel" type="text" maxlength="40" placeholder="click a section to change its label" disabled></label>
+        <span class="swLbl" title="Colour of the section you picked, on the strip and on the stem waves">Colour <span class="swatches" data-for="arrColour"></span><input id="arrColour" type="hidden" value="#F3E9C6" disabled></span>
+        <button id="arrMove" class="small" disabled>Start it at the play line</button>
+        <button id="arrDel" class="small" disabled>Take it out</button>
+        <span class="hint" id="arrHint" style="margin:0"></span>
+      </div>
+      <div class="hint">Click a section (on the wave or the strip) to loop it. Drag across the wave to loop a smaller or bigger part. Sections show on the chart as form markers and print with it. A section named Rap (or R1, R2 ...) gets no vocal notes when the notes are written.</div>
+      <div class="row" style="margin-top:12px">
+        <button id="toStart" title="Back to the start">|◀</button>
+        <button id="back5" title="Back 5 seconds">−5s</button>
+        <button id="play" class="primary" style="min-width:110px">Play</button>
+        <button id="fwd5" title="Forward 5 seconds">+5s</button>
+        <span id="time">0:00 / 0:00</span>
+        <span style="flex:1"></span>
+        <button id="loopA" class="small">Loop start here</button>
+        <button id="loopB" class="small">Loop end here</button>
+        <button id="loopToggle" class="small" disabled>Loop off</button>
+        <button id="loopClear" class="small" disabled>Clear loop</button>
+      </div>
+      <!-- HER ASK 11/27: Lyrics below the Play button; the Demonstrate teleprompter shows these lines -->
+      <h2 style="margin:16px 0 8px">Lyrics</h2>
+      <div class="row" id="lyTools" style="margin-bottom:6px">
+        <button class="small" data-fmt="bold" title="Bold"><b>B</b></button>
+        <button class="small" data-fmt="italic" title="Italics"><i>I</i></button>
+        <button class="small" data-fmt="underline" title="Underline: sing it low"><u>U</u></button>
+        <button class="small" data-fmt="overline" title="Overline: sing it high"><o>O</o></button>
+        <button class="small" data-fmt="strikeThrough" title="Crossed out"><s>S</s></button>
+        <span class="swLbl" title="Colour of the words you picked">Colour <span class="swatches" data-for="lyColour"></span><input type="hidden" id="lyColour" value="#E5A93C"></span>
+        <button class="small" data-fmt="rest" title="A rest: a planned pause, put where the cursor is"><r></r> Rest</button>
+        <button class="small" data-fmt="removeFormat" title="Plain words again">Plain</button>
+        <span class="hint" style="margin:0">Pick words, then a style.</span>
+      </div>
+      <div id="navLyrics" contenteditable="true" spellcheck="false" data-ph="One line per phrase, in the order they are sung, repeats included. These lines scroll on Demonstrate."></div>
+      <div class="row" style="margin-top:6px"><button id="navLyricsSave" class="small primary">Save the lyrics</button><span class="hint" id="navLyricsHint" style="margin:0"></span></div>
     </div>
-  </section>
 
-  <!-- NOTATE -->
-  <section class="view stack" id="v-notate" hidden>
-    <div class="box stack no-print">
-      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Notate</h2>
-        <div class="row"><label class="btn primary">Open sheet music (MusicXML)<input type="file" id="xmlFile" accept=".xml,.musicxml,.mxl" hidden></label><button class="btn" id="zoomOut">Smaller</button><button class="btn" id="zoomIn">Bigger</button><button class="btn" id="printIt">Print or save as PDF</button></div></div>
-      <p class="muted" style="margin:0">Open the notes and words as MusicXML (from Noteflight, MuseScore, Sibelius, Finale or any notation program) and see them as sheet music.</p>
+    <!-- HER ASK 11/27: Demonstrate, after Evaluate: a teleprompter in the viewfinder, emotion on the left of each line,
+         volume on the right, and the section-coloured wave at the bottom -->
+    <div class="card" data-panel="demonstrate" hidden>
+      <div class="row" style="margin-bottom:8px">
+        <span style="font-weight:600">Show</span>
+        <span id="dmShow"></span>
+        <select id="dmAdd" aria-label="Add a song to the show"><option value="">Add a song</option></select>
+        <span style="flex:1"></span>
+        <span class="dmLeft" title="Time left in the show"><span class="lbl">LEFT</span> <span id="dmLeft">0:00</span></span>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <button id="dmPlay" class="primary" style="min-width:110px">Play</button><span id="dmTime">0:00 / 0:00</span>
+        <button id="dmRec" class="dmRec" title="Record the camera, your microphone and the background">● Record</button>
+        <span class="hint" style="margin:0">Record with:</span>
+        <label><input type="checkbox" id="dmWithLyrics" checked> Lyrics</label>
+        <label><input type="checkbox" id="dmWithVol" checked> Dynamics</label>
+        <label><input type="checkbox" id="dmWithEmo" checked> Emotions</label>
+        <button id="dmCamBtn" class="small">Camera on</button>
+        <label>Text size <input id="dmSize" type="range" min="22" max="64" step="2" value="38" style="width:110px"></label>
+        <span class="hint" id="dmHint" style="margin:0"></span>
+      </div>
+      <div id="dmView">
+        <video id="dmCam" autoplay playsinline muted></video>
+        <div id="dmPrompter"><div id="dmLines"></div></div>
+        <canvas id="dmWave" title="Click to jump. Drag across to loop that part."></canvas>
+      </div>
+      <div class="hint">Tap the face on the left of a line to set its emotion; tap the speaker on the right for soft, medium or loud. While the song plays, click a line's words to start that line there. The wave is the lead; you hear the parts ticked "Background" on Isolate. Recordings save where Export saves.</div>
+      <div id="dmEmoPick" hidden></div>
     </div>
-    <div id="osmd"><p style="color:#555;margin:0">No sheet music open yet.</p></div>
-  </section>
 
-  <!-- EVALUATE -->
-  <section class="view stack" id="v-evaluate" hidden>
-    <div class="box stack">
-      <h2 style="margin:0">Evaluate</h2>
-      <p class="muted" style="margin:0">Sing along with the song. The line shows your pitch as you sing; the lines across are the notes. Then listen back.</p>
-      <div class="row"><button class="btn primary" id="evStart">Sing with the song</button><button class="btn" id="evStop" disabled>Stop</button><label class="ck"><input type="checkbox" id="evSong" checked>Play the song while I sing</label></div>
-      <canvas class="trace" id="evCanvas" width="1600" height="520"></canvas>
-      <div class="row" id="evTake" hidden><audio controls id="evAudio"></audio><button class="btn" id="evSave">Download my take</button></div>
-      <div class="mono" id="evMsg"></div>
+    <div class="card" data-panel="isolate" hidden>
+      <h2>Stems</h2>
+      <div class="row" style="margin-bottom:10px"><button id="isoPlay" class="primary" style="min-width:110px">Play</button><span id="isoTime">0:00 / 0:00</span>
+        <label title="How the lead singer is pulled out of the voices before the harmonies are split. MDX tested best on Come With Me. Changing it splits the voices again; the notes are not changed.">Vocal splitter <select id="setLead"><option value="mdx">MDX</option><option value="vr">VR</option><option value="none">None (by pitch only)</option></select></label>
+        <span class="hint" id="splitHint" style="margin:0"></span></div>
+      <div class="hint" style="margin:0 0 10px">Mute takes a part out. Solo plays only that part. Save puts that part on your computer.</div>
+      <div id="stems"></div>
     </div>
-  </section>
-
-  <!-- DEMONSTRATE -->
-  <section class="view stack" id="v-demonstrate" hidden>
-    <div class="box stack">
-      <h2 style="margin:0">Demonstrate</h2>
-      <p class="muted" style="margin:0">Record yourself singing with the song, on camera or voice only. The song and your voice go into one file.</p>
-      <div class="row"><label class="ck"><input type="checkbox" id="dmCam" checked>Camera</label><label class="ck"><input type="checkbox" id="dmSong" checked>Song in the recording</label>
-        <label class="f" style="width:160px;margin:0">Song level<input type="range" id="dmMix" min="0" max="100" value="60"></label></div>
-      <div class="row"><button class="btn primary" id="dmStart">Record</button><button class="btn" id="dmStop" disabled>Stop</button><span class="mono" id="dmMsg"></span></div>
-      <video class="cam" id="dmView" playsinline muted hidden></video>
-      <div class="row" id="dmTake" hidden><video controls id="dmPlay" class="cam"></video></div>
-      <div class="row" id="dmTake2" hidden><button class="btn" id="dmSave">Download the recording</button></div>
+    <div class="card" data-panel="evaluate" hidden>
+      <h2>Evaluate</h2>
+      <!-- HER ASK 11/23: the Calibrate warmups can be checked here; key and speed change the chart too -->
+      <div id="evSet">
+        <label id="evWarmupLbl">Warmup <select id="evWarmup" aria-label="Pick a warmup"><option value="">Pick a warmup</option></select></label>
+        <span class="evAdj"><span class="name">Speed</span> <button class="small" id="evTempoDown" aria-label="Slower">−</button> <span class="num" id="evTempoNum">100%</span> <button class="small" id="evTempoUp" aria-label="Faster">+</button></span>
+        <span class="evAdj"><span class="name">Key</span> <button class="small" id="evKeyDown" aria-label="Key down">−</button> <span class="num" id="evKeyNum">0</span> <button class="small" id="evKeyUp" aria-label="Key up">+</button></span>
+        <button class="small" id="evReset">Reset</button>
+      </div>
+      <div id="evTop">
+      <div id="checkBar">
+        <button id="evPlay" class="primary" style="min-width:96px">Play</button>
+        <span id="evTime">0:00 / 0:00</span>
+        <button id="scGo" style="min-width:150px">SoundCheck</button>
+        <label>Line <select id="scLine" aria-label="Which line to check"></select></label>
+        <span id="scMeter" title="Microphone level" hidden><i></i></span>
+        <span id="scSay" style="font-weight:600"></span>
+        <button id="scClear" class="small" hidden>Clear the marks</button>
+      </div>
+      <canvas id="evWave" class="stemwave" title="Click to jump. Drag across to loop that part."></canvas>
+      </div>
+      <div id="wuScores" hidden></div>
+      <div class="hint">This is the line you picked, coloured by section. Click a section to loop it, or drag across to loop a smaller or bigger part, then read and sing along.</div>
     </div>
-  </section>
-
-  <!-- YOUR AI -->
-  <section class="view stack" id="v-ai" hidden>
-    <div class="box">
-      <h2>Your AI</h2>
-      <p class="muted">Ornithology works with any AI that can use your Chrome: Claude in Chrome, ChatGPT agent, Grok, Comet, Gemini. Copy this and give it to your AI.</p>
-      <button class="btn primary" id="copyPrompt">Copy for your AI</button> <span class="mono" id="copied"></span>
-      <pre class="prompt" id="prompt"></pre>
+    <div class="card" data-panel="notate evaluate" id="sheetCard" hidden>
+      <h2>Sheet music</h2>
+      <!-- HER LAYOUT 11/16: time and key / splitter and smallest note / instrumentation from the stems / the chart views / lyrics -->
+      <div class="row" id="setup" style="margin-bottom:10px">
+        <select id="setBeats" hidden><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option></select>
+        <select id="setKey" hidden>
+          <option value="auto">Find it for me</option>
+          <option value="0">C major / A minor</option>
+          <option value="1">G major / E minor (1 sharp)</option><option value="2">D major / B minor (2 sharps)</option>
+          <option value="3">A major / F♯ minor (3 sharps)</option><option value="4">E major / C♯ minor (4 sharps)</option>
+          <option value="5">B major / G♯ minor (5 sharps)</option><option value="6">F♯ major / D♯ minor (6 sharps)</option>
+          <option value="-1">F major / D minor (1 flat)</option><option value="-2">B♭ major / G minor (2 flats)</option>
+          <option value="-3">E♭ major / C minor (3 flats)</option><option value="-4">A♭ major / F minor (4 flats)</option>
+          <option value="-5">D♭ major / B♭ minor (5 flats)</option><option value="-6">G♭ major / E♭ minor (6 flats)</option>
+        </select>
+        <button id="rewrite" class="small">Rewrite the notes</button>
+        <button id="saveCopy" class="small" hidden title="Save this song as a new version: the same recording and stems, with its own notes, key and time to change">Save a copy</button>
+        <span class="hint" id="copyHint" style="margin:0"></span>
+      </div>
+      <!-- HER RULE 11/16: time, key and smallest note come from Noteflight now; the vocal splitter is on Isolate -->
+      <div hidden>
+        <select id="setSmallest"><option value="quarter">Quarter</option><option value="eighth">Eighth</option><option value="sixteenth">Sixteenth</option></select>
+        <select id="setShift" hidden><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+      </div>
+      <div class="row" style="margin-bottom:10px" id="instRow">
+        <span style="font-weight:600">Instrumentation</span>
+        <label>Vocal lines <select id="setVoices"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <span id="instPicks" class="row" title="Untick a stem to leave its lines off the chart. The sound is not changed."></span>
+        <input type="checkbox" id="setKeys" hidden><input type="checkbox" id="setBass" hidden>
+      </div>
+      <div class="row">
+        <span style="font-weight:600">View</span>
+        <select id="viewMode" aria-label="Page or scroll view"><option value="page">Page</option><option value="scroll">Scroll</option></select>
+        <button id="tabOne">One line</button>
+        <select id="linePick" hidden aria-label="Which line"></select>
+        <button id="tabLead" class="on">Lead sheet</button>
+        <button id="tabFull">Full score</button>
+        <span id="partPicks" hidden>
+          <input type="checkbox" value="vocals" checked><input type="checkbox" value="other" checked><input type="checkbox" value="bass" checked><input type="checkbox" value="drums" checked>
+        </span>
+      </div>
+      <!-- HER RULE 11/16: Pitch Color. All black or coloured by letter name; all pitches or only where voices sound together; which lines -->
+      <div class="row" style="margin-top:10px" id="pcRow">
+        <span style="font-weight:600">Pitch Color</span>
+        <span id="pcKey" aria-label="C red, D orange, E green, F teal, G blue, A purple, B pink"><b style="color:#E53935">C</b><b style="color:#FB8C00">D</b><b style="color:#43A047">E</b><b style="color:#00897B">F</b><b style="color:#1E88E5">G</b><b style="color:#8E24AA">A</b><b style="color:#D81B60">B</b></span>
+        <select id="pcOn" aria-label="Pitch Color on or off"><option value="0">All black</option><option value="1">Colored</option></select>
+        <select id="pcScope" aria-label="Which pitches"><option value="all">All pitches</option><option value="harmony">Harmony only</option></select>
+        <span id="pcLines" class="row" title="The lines that get the color"></span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="showSheet" hidden>Redraw</button>
+      </div>
+      <!-- HER RULE 11/16: the words come from Noteflight with the notes, so the Lyrics box is not shown -->
+      <div style="margin-top:14px" hidden>
+        <div style="font-weight:600;margin-bottom:6px">Lyrics</div>
+        <textarea id="words" rows="7" placeholder="The words Handy heard show here. Change them here, one line per phrase, repeats included, then put them under the notes."></textarea>
+        <div class="row" style="margin-top:8px"><button id="placeWords" class="small">Put the words under the notes</button><button id="tapToggle" class="small">Tap along</button><span class="hint" id="wordsHint" style="margin:0"></span></div>
+        <div id="tapPanel" hidden>
+          <div class="hint" style="margin:10px 0 8px">Press Play. The moment a line starts, tap that line, or press its number key. Slow the song down first if it helps. Tap a line every time it is sung.</div>
+          <div class="row"><button id="tapPlay" class="primary small">Play</button><span id="tapTime" style="font-variant-numeric:tabular-nums;font-weight:600">0:00</span><button id="tapUndo" class="small">Undo last tap</button><button id="tapClear" class="small">Start over</button><button id="tapSave" class="primary small">Put these under the notes</button></div>
+          <div id="tapLines"></div>
+          <div id="tapList" class="hint"></div>
+        </div>
+      </div>
+      <div class="hint" id="sheetHint">Drawing the pages</div>
+      <div id="sheetBar" hidden>
+        <button id="sheetPlay" class="primary" style="min-width:96px">Play</button>
+        <span id="sheetTime">0:00 / 0:00</span>
+        <label><input type="checkbox" id="follow" checked> Follow the music</label>
+        <span class="hint" style="margin:0">Click the music to play from there.</span>
+        <button id="notesPlay" style="min-width:150px">Play the notes</button>
+        <div id="editBar">
+          <span id="editWhat" style="font-weight:600;min-width:210px">Click a note to pick it.</span>
+          <span id="colours" title="Colour for the notes you picked"></span>
+          <button id="edTie" class="small" title="Tie this note to the same note right after it (the , key)">Tie</button>
+          <button id="edChordBtn" class="small" title="Type a chord name above the note you picked (the K key)">Chord</button>
+          <button id="edFind" class="small" title="Name the chord made by the notes you highlighted">Find the chord</button>
+          <button id="edRoll" class="small" title="A roll. On a chord: the wavy line, the notes played one after another from the bottom. On one note or a drum hit: slashes through the stem, played again and again. Click a drum hit on the drum line to pick it. Press again to take it away. (the ~ key)" disabled>Roll</button>
+          <button id="edTrip" class="small" title="Turn the note you picked into a triplet: three notes in its time. Then type the notes.">Triplet</button>
+          <button id="edQuad" class="small" title="Turn the note you picked into a group of four notes in its time (four in a 3/4 bar). Then type the notes.">Group of 4</button>
+          <button id="edRep" class="small" title="Highlight the bars that repeat, then press this. They are written once with repeat signs; the play line jumps back. Press it again on a repeat to take it away.">Repeat</button>
+          <select id="repTimes" aria-label="How many times it is played" style="padding:4px 6px"><option value="2">2 times</option><option value="3">3 times</option><option value="4">4 times</option></select>
+          <label id="wordLineBox" hidden>Words line <select id="wordLine" style="padding:4px 6px"></select></label>
+          <button id="edRit" class="small" title="Write rit. over the note you picked. Press again to take it away.">Rit.</button>
+          <button id="edMarkBtn" class="small" title="Write a form marker (Verse, Chorus ...) over the bar you picked. It prints with the chart.">Form marker</button>
+          <button id="edUndo" class="small" title="Undo (⌘Z)">Undo</button>
+          <label class="keep"><input type="checkbox" id="showAll"> Show empty lines</label>
+          <label class="keep"><input type="checkbox" id="standardFont"> Standard notation</label>
+          <span class="hint" id="editSaved" style="margin:0"></span>
+          <details id="keysHelp"><summary>Keys</summary>The same as Noteflight: ← → move. A to G write a note. Shift + letter adds to the chord. ↑ ↓ step, Shift ↑ ↓ half step, ⌘ ↑ ↓ octave. [ ] shorter, longer, down to a 64th note. . dot. , tie. ~ roll. - + = flat, sharp, natural. N rest. R repeat. Delete. ⌘L or double-click for words (Space or - goes to the next note). K for a chord name (Space goes to the next note; empty takes the chord away). Shift ← → or Shift + click picks several notes. ⌘C copy, ⌘X cut, ⌘V paste at the cursor. Esc lets go. ⌘Z undo, ⌘Y redo.</details>
+        </div>
+        <span id="lineMix"></span>
+        <span class="row" style="flex-basis:100%;gap:8px" hidden>      <!-- the Export menu uses these links; they are not shown (HER RULE 11/16) -->
+          <a class="dl" data-fmt="pdf">PDF to print</a>
+          <a class="dl" data-fmt="xml">MusicXML</a>
+        </span>
+      </div>
+      <canvas id="ntWave" class="stemwave" hidden title="Click a section to loop it. Drag across to loop any part."></canvas>
+      <div id="pages"></div>
+    </div>
+    <!-- HER ASK 11/18: the SoundCheck list sits under the scroll -->
+    <div class="card" data-panel="evaluate" id="evCard" hidden>
+      <div class="hint" style="margin-top:0">Press SoundCheck, sing the line with the track, then press Stop SoundCheck. On the chart, a green note head is right. A red note head shows where you sang a wrong note: higher or lower, early or late. Every note is listed here.</div>
+      <div id="evTakes" hidden>
+        <div style="font-weight:600;margin:14px 0 4px">Your takes</div>
+        <div class="hint" style="margin:0 0 6px">Takes are not saved. They are gone once the song closes. Download a take to keep it.</div>
+        <div id="takeRows"></div>
+      </div>
+      <div id="evList"></div>
     </div>
   </section>
 </main>
-
-<script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.8.9/build/opensheetmusicdisplay.min.js"></script>
-<script src="/birdsong/app.js"></script>
-<script type="module">
-import { PitchShifter } from "https://cdn.jsdelivr.net/npm/soundtouchjs@0.1.30/dist/soundtouch.js";
-const { $, esc, fmt } = BS;
-const NAMES = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
-const noteName = m => NAMES[((Math.round(m) % 12) + 12) % 12] + (Math.floor(Math.round(m) / 12) - 1);
-const hzToMidi = f => 69 + 12 * Math.log2(f / 440);
-let ctx;
-const ac = () => { ctx = ctx || new AudioContext(); if (ctx.state === "suspended") ctx.resume(); return ctx; };
-
-/* ---------- songs (kept in this browser) ---------- */
-let songs = [], cur = null, buffer = null, lib = [];
-const LIB = "/ornithology/songs/";
-async function loadSongs() {
-  try { lib = await (await fetch(LIB + "library.json")).json(); } catch (e) { lib = []; }
-  const mine = (await BS.get("songs")) || [];
-  const saved = (await BS.get("libSections")) || {};
-  const built = lib.map(L => {
-    const secs = saved[L.id] || L.sections.map((x, i) => ({ id:"s" + i, name:x.label, a:x.t, b:(L.sections[i + 1] ? L.sections[i + 1].t : L.dur) }));
-    return { id:"lib:" + L.id, name:L.name, builtin:L, sections:secs };
-  });
-  songs = [...built, ...mine.filter(s => !s.builtin)]; renderSongPick();
-}
-function renderSongPick() {
-  $("songPick").innerHTML = songs.length ? songs.map(s => `<option value="${s.id}" ${cur && cur.id === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("") : `<option value="">No songs yet</option>`;
-}
-async function loadLibParts(L) {
-  stStopAll(); stPlaying = false; stOffset = 0; $("stPlay").textContent = "Play all"; $("stTime").textContent = "";
-  stems = []; renderStems(); $("stems").innerHTML = `<p class="muted" style="margin:0">Loading the parts…</p>`;
-  const got = await Promise.all(L.stems.map(async p => { const b = await ac().decodeAudioData(await (await fetch(LIB + L.id + "/" + p.file)).arrayBuffer()); const g = ctx.createGain(); g.connect(ctx.destination); return { name:p.name, buf:b, gain:g, vol:100, mute:false, solo:false }; }));
-  if (cur && cur.builtin === L) { stems = got; renderStems(); }
-}
-async function loadLibSheet(L) {
-  try { const x = await (await fetch(LIB + L.id + "/sheet.musicxml")).text(); if (cur && cur.builtin === L) await showXml(x); }
-  catch (e) { $("osmd").innerHTML = `<p style="color:#900">The sheet music could not load.</p>`; }
-}
-$("songFile").onchange = async e => {
-  const f = e.target.files[0]; if (!f) return;
-  const s = { id:BS.uid(), name:f.name.replace(/\.[^.]+$/, ""), sections:[] };
-  $("songMsg").textContent = "Adding…";
-  try { await BS.putFile("song:" + s.id, f); songs.push(s); await saveSongs(); await pick(s.id); $("songMsg").textContent = ""; }
-  catch (err) { $("songMsg").textContent = "That song could not be kept in this browser."; }
-};
-$("songPick").onchange = () => pick($("songPick").value);
-async function pick(id) {
-  stopNav(); cur = songs.find(s => s.id === id) || null; renderSongPick(); if (!cur) return;
-  try { localStorage.setItem("orn:song", id); } catch (e) {}
-  $("songMsg").textContent = "Loading…";
-  const L = cur.builtin;
-  if (L) {
-    const me = cur;
-    loadLibParts(L); loadLibSheet(L);
-    const b = await ac().decodeAudioData(await (await fetch(LIB + L.id + "/song.mp3")).arrayBuffer());
-    if (cur !== me) return;
-    buffer = b;
-  } else {
-    const blob = await BS.getFile("song:" + id);
-    buffer = await ac().decodeAudioData(await blob.arrayBuffer());
-  }
-  $("songMsg").textContent = ""; $("navTitle").textContent = cur.name; navPos = 0; updateTime(); renderSecs();
-}
-const saveSongs = async () => {
-  await BS.set("songs", songs.filter(s => !s.builtin));
-  const m = {}; songs.filter(s => s.builtin).forEach(s => m[s.builtin.id] = s.sections); await BS.set("libSections", m);
-};
-
-/* ---------- NAVIGATE: speed and key with SoundTouch ---------- */
-let shifter = null, gain = null, playing = false, navPos = 0, loop = null;
-function makeShifter() {
-  if (shifter) { try { shifter.disconnect(); } catch (e) {} shifter.off && shifter.off(); }
-  shifter = new PitchShifter(ac(), buffer, 4096);
-  shifter.tempo = +$("spd").value / 100; shifter.pitchSemitones = +$("key").value;
-  gain = gain || ctx.createGain(); gain.gain.value = +$("vol").value / 100; gain.connect(ctx.destination);
-  shifter.percentagePlayed = navPos / buffer.duration;
-  shifter.on("play", d => {
-    navPos = d.timePlayed; updateTime();
-    const L = loop || (activeLoop());
-    if (L && navPos >= L.b) seekTo(L.a);
-    if (navPos >= buffer.duration - 0.05) { if (L) seekTo(L.a); else stopNav(); }
-  });
-}
-function activeLoop() { return null; }
-function playNav() { if (!buffer) { $("songMsg").textContent = "Add a song first."; return; } ac(); makeShifter(); shifter.connect(gain); playing = true; $("navPlay").textContent = "Pause"; }
-function stopNav() { if (shifter) try { shifter.disconnect(); } catch (e) {} playing = false; $("navPlay").textContent = "Play"; }
-function seekTo(t) { navPos = Math.max(0, Math.min(t, buffer ? buffer.duration : 0)); if (shifter) shifter.percentagePlayed = navPos / buffer.duration; updateTime(); }
-function updateTime() { const d = buffer ? buffer.duration : 0; $("navTime").textContent = fmt(navPos) + " / " + fmt(d); if (d && document.activeElement !== $("navSeek")) $("navSeek").value = Math.round(navPos / d * 1000); }
-$("navPlay").onclick = () => playing ? stopNav() : playNav();
-$("navBack").onclick = () => seekTo(navPos - 5);
-$("navSeek").oninput = () => { if (buffer) seekTo($("navSeek").value / 1000 * buffer.duration); };
-$("spd").oninput = () => { $("spdV").textContent = $("spd").value + "%"; if (shifter) shifter.tempo = +$("spd").value / 100; };
-$("key").oninput = () => { const k = +$("key").value; $("keyV").textContent = (k > 0 ? "+" : "") + k; if (shifter) shifter.pitchSemitones = k; };
-$("vol").oninput = () => { $("volV").textContent = $("vol").value + "%"; if (gain) gain.gain.value = +$("vol").value / 100; };
-$("navLoop").onclick = () => { loop = null; $("navLoop").textContent = "Loop: off"; renderSecs(); };
-
-/* sections */
-function renderSecs() {
-  const ss = cur ? cur.sections : [];
-  $("secs").innerHTML = ss.length ? ss.map(s => `<div class="sec" data-id="${s.id}"><span class="mono">${fmt(s.a)} to ${fmt(s.b)}</span><input type="text" value="${esc(s.name)}" placeholder="Verse, chorus, bridge…">
-    <button class="btn sm" data-a="from">Start here</button><button class="btn sm" data-a="to">End here</button><button class="btn sm ${loop && loop.id === s.id ? "on" : ""}" data-a="loop">Loop</button><button class="btn sm" data-a="go">Play</button></div>`).join("") : `<p class="muted" style="margin:0">No sections yet.</p>`;
-  $("secs").querySelectorAll(".sec").forEach(el => { const s = cur.sections.find(x => x.id === el.dataset.id);
-    el.querySelector("input").oninput = e => { s.name = e.target.value; saveSongs(); };
-    el.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
-      const a = b.dataset.a;
-      if (a === "from") { s.a = navPos; if (s.b <= s.a) s.b = Math.min(buffer.duration, s.a + 10); }
-      if (a === "to") { s.b = Math.max(navPos, s.a + 0.5); }
-      if (a === "loop") { loop = loop && loop.id === s.id ? null : s; $("navLoop").textContent = loop ? "Loop: " + (s.name || "section") : "Loop: off"; if (loop) { seekTo(s.a); if (!playing) playNav(); } }
-      if (a === "go") { seekTo(s.a); if (!playing) playNav(); }
-      saveSongs(); renderSecs(); }); });
-}
-$("secAdd").onclick = () => { if (!cur || !buffer) return; cur.sections.push({ id:BS.uid(), name:"", a:navPos, b:Math.min(buffer.duration, navPos + 15) }); cur.sections.sort((x,y) => x.a - y.a); saveSongs(); renderSecs(); };
-
-/* ---------- pitch detection ---------- */
-function detect(buf, rate) {
-  let rms = 0; for (const x of buf) rms += x * x; rms = Math.sqrt(rms / buf.length); if (rms < 0.012) return null;
-  const n = buf.length, c = new Float32Array(n);
-  for (let lag = 0; lag < n; lag++) { let s = 0; for (let i = 0; i < n - lag; i++) s += buf[i] * buf[i + lag]; c[lag] = s; }
-  let d = 0; while (d < n - 1 && c[d] > c[d + 1]) d++;
-  let best = -1, bv = -1; const minLag = Math.floor(rate / 1100), maxLag = Math.floor(rate / 60);
-  for (let i = Math.max(d, minLag); i < Math.min(n, maxLag); i++) if (c[i] > bv) { bv = c[i]; best = i; }
-  if (best <= 0 || bv < c[0] * 0.3) return null;
-  const x1 = c[best - 1] || 0, x2 = c[best], x3 = c[best + 1] || 0, a = (x1 + x3 - 2 * x2) / 2, b = (x3 - x1) / 2;
-  const T = a ? best - b / (2 * a) : best; return rate / T;
-}
-let mic = null, analyser = null;
-async function micOn() {
-  if (mic) return true;
-  try { mic = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:false, noiseSuppression:false, autoGainControl:false } }); }
-  catch (e) { return false; }
-  const src = ac().createMediaStreamSource(mic); analyser = ctx.createAnalyser(); analyser.fftSize = 2048; src.connect(analyser); return true;
-}
-function readPitch() { const b = new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(b); const f = detect(b, ctx.sampleRate); return f && f > 60 && f < 1100 ? f : null; }
-
-/* ---------- CALIBRATE ---------- */
-let range = { low:null, high:null }, calOn = false, stable = [];
-async function loadRange() { range = (await BS.get("range")) || range; showRange(); }
-function showRange() { $("rLow").textContent = range.low != null ? noteName(range.low) : "--"; $("rHigh").textContent = range.high != null ? noteName(range.high) : "--";
-  $("rSpan").textContent = range.low != null && range.high != null ? `${Math.round(range.high - range.low)} half steps (${((range.high - range.low) / 12).toFixed(1)} octaves)` : ""; }
-$("calStart").onclick = async () => {
-  if (calOn) { calOn = false; $("calStart").textContent = "Start listening"; return; }
-  if (!await micOn()) { $("calHz").textContent = "Allow the microphone in Chrome to use Calibrate."; return; }
-  calOn = true; $("calStart").textContent = "Stop listening";
-  const tick = () => { if (!calOn) return; const f = readPitch();
-    if (f) { const m = hzToMidi(f); $("calNote").textContent = noteName(m); $("calHz").textContent = f.toFixed(1) + " Hz"; $("calTune").style.width = (50 + (m - Math.round(m)) * 100) + "%";
-      stable.push(Math.round(m)); if (stable.length > 12) stable.shift();
-      if (stable.length === 12 && stable.every(x => x === stable[0])) { const r = stable[0]; let ch = false; if (range.low == null || r < range.low) { range.low = r; ch = true; } if (range.high == null || r > range.high) { range.high = r; ch = true; } if (ch) { BS.set("range", range); showRange(); } } }
-    else stable = [];
-    setTimeout(tick, 40); }; tick();
-};
-$("calReset").onclick = () => { range = { low:null, high:null }; BS.set("range", range); showRange(); };
-
-/* ---------- ISOLATE ---------- */
-let stems = [], stSources = [], stStart = 0, stOffset = 0, stPlaying = false;
-$("stemFiles").onchange = async e => {
-  for (const f of e.target.files) {
-    const b = await ac().decodeAudioData(await f.arrayBuffer());
-    const g = ctx.createGain(); g.connect(ctx.destination);
-    stems.push({ name:f.name.replace(/\.[^.]+$/, ""), buf:b, gain:g, vol:100, mute:false, solo:false });
-  }
-  renderStems();
-};
-function applyStems() { const anySolo = stems.some(s => s.solo); stems.forEach(s => s.gain.gain.value = (s.mute || (anySolo && !s.solo)) ? 0 : s.vol / 100); }
-function renderStems() {
-  $("stems").innerHTML = stems.length ? stems.map((s, i) => `<div class="track" data-i="${i}"><b>${esc(s.name)}</b><input type="range" min="0" max="150" value="${s.vol}"><button class="btn sm ${s.mute ? "on" : ""}" data-a="mute">Off</button><button class="btn sm ${s.solo ? "on" : ""}" data-a="solo">Solo</button></div>`).join("") : `<p class="muted" style="margin:0">No parts yet.</p>`;
-  $("stems").querySelectorAll(".track").forEach(el => { const s = stems[+el.dataset.i];
-    el.querySelector("input").oninput = e => { s.vol = +e.target.value; applyStems(); };
-    el.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { s[b.dataset.a] = !s[b.dataset.a]; applyStems(); renderStems(); }); });
-  applyStems();
-}
-function stStopAll() { stSources.forEach(x => { try { x.stop(); } catch (e) {} }); stSources = []; }
-$("stPlay").onclick = () => {
-  if (!stems.length) return;
-  if (stPlaying) { stOffset += ctx.currentTime - stStart; stStopAll(); stPlaying = false; $("stPlay").textContent = "Play all"; return; }
-  const t0 = ac().currentTime + 0.1; stems.forEach(s => { const src = ctx.createBufferSource(); src.buffer = s.buf; src.connect(s.gain); src.start(t0, stOffset); stSources.push(src); });
-  stStart = t0; stPlaying = true; $("stPlay").textContent = "Pause";
-  const tick = () => { if (!stPlaying) return; $("stTime").textContent = fmt(stOffset + ctx.currentTime - stStart); setTimeout(tick, 200); }; tick();
-};
-$("stStop").onclick = () => { stStopAll(); stPlaying = false; stOffset = 0; $("stPlay").textContent = "Play all"; $("stTime").textContent = ""; };
-
-/* ---------- NOTATE ---------- */
-let osmd = null, zoom = 1;
-$("xmlFile").onchange = async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const data = f.name.toLowerCase().endsWith(".mxl") ? new Uint8Array(await f.arrayBuffer()) : await f.text();
-    if (typeof data === "string") await BS.set("lastXml", data);
-    await showXml(data);
-  } catch (err) { $("osmd").innerHTML = `<p style="color:#900">That file could not be read as MusicXML.</p>`; }
-};
-async function showXml(data) {
-  $("osmd").innerHTML = "";
-  osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay($("osmd"), { autoResize:true, drawTitle:true, backend:"svg" });
-  await osmd.load(data); osmd.zoom = zoom; osmd.render();
-}
-$("zoomIn").onclick = () => { if (!osmd) return; zoom = Math.min(2, zoom + 0.15); osmd.zoom = zoom; osmd.render(); };
-$("zoomOut").onclick = () => { if (!osmd) return; zoom = Math.max(0.4, zoom - 0.15); osmd.zoom = zoom; osmd.render(); };
-$("printIt").onclick = () => window.print();
-
-/* ---------- song playback for singing along (plain, same speed and key as Navigate) ---------- */
-function startBacking(dest) {
-  makeShifter(); seekTo(0); shifter.percentagePlayed = 0; navPos = 0;
-  if (dest) shifter.connect(dest); else shifter.connect(gain);
-  playing = true; $("navPlay").textContent = "Pause";
-}
-
-/* ---------- EVALUATE ---------- */
-let evOn = false, evRec = null, evBlob = null, evPts = [];
-function drawTrace() {
-  const cv = $("evCanvas"), g = cv.getContext("2d"), W = cv.width, H = cv.height;
-  const lo = (range.low ?? 48) - 3, hi = (range.high ?? 72) + 3, y = m => H - (m - lo) / (hi - lo) * H;
-  g.fillStyle = "#12151B"; g.fillRect(0, 0, W, H);
-  g.font = "20px 'JetBrains Mono', monospace"; g.textBaseline = "middle";
-  for (let m = Math.ceil(lo); m <= hi; m++) { g.strokeStyle = NAMES[m % 12].length === 1 ? "#262C38" : "#1A1F28"; g.beginPath(); g.moveTo(60, y(m)); g.lineTo(W, y(m)); g.stroke(); if (m % 12 === 0 || m % 12 === 7) { g.fillStyle = "#94A3B8"; g.fillText(noteName(m), 6, y(m)); } }
-  const span = 12, now = evPts.length ? evPts[evPts.length - 1].t : 0, x = t => 60 + (t - (now - span)) / span * (W - 60);
-  g.strokeStyle = "#F2C66D"; g.lineWidth = 4; g.beginPath(); let pen = false;
-  for (const p of evPts) { if (p.t < now - span) continue; if (p.m == null) { pen = false; continue; } const X = x(p.t), Y = y(p.m); if (!pen) { g.moveTo(X, Y); pen = true; } else g.lineTo(X, Y); }
-  g.stroke();
-}
-$("evStart").onclick = async () => {
-  if (!await micOn()) { $("evMsg").textContent = "Allow the microphone in Chrome to use Evaluate."; return; }
-  if ($("evSong").checked) { if (!buffer) { $("evMsg").textContent = "Add a song first, or untick Play the song."; return; } startBacking(); }
-  evPts = []; evOn = true; $("evStart").disabled = true; $("evStop").disabled = false; $("evTake").hidden = true; $("evMsg").textContent = "Singing…";
-  const R = BS.recorder(new MediaStream(mic.getAudioTracks()));
-  try { const t = ["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(x => MediaRecorder.isTypeSupported(x)); evRec = new MediaRecorder(mic, t ? { mimeType:t } : {}); } catch (e) { evRec = R.rec; }
-  const parts = []; evRec.ondataavailable = e => e.data.size && parts.push(e.data); evRec.onstop = () => { evBlob = new Blob(parts, { type:evRec.mimeType }); $("evAudio").src = URL.createObjectURL(evBlob); $("evTake").hidden = false; };
-  evRec.start(500); const t0 = performance.now();
-  const tick = () => { if (!evOn) return; const f = readPitch(); evPts.push({ t:(performance.now() - t0) / 1000, m:f ? hzToMidi(f) : null }); drawTrace(); setTimeout(tick, 40); }; tick();
-};
-$("evStop").onclick = () => { evOn = false; stopNav(); if (evRec && evRec.state !== "inactive") evRec.stop(); $("evStart").disabled = false; $("evStop").disabled = true; $("evMsg").textContent = ""; };
-$("evSave").onclick = () => evBlob && BS.download(((cur && cur.name) || "take") + " - my take." + (evBlob.type.includes("mp4") ? "m4a" : "webm"), evBlob);
-
-/* ---------- DEMONSTRATE ---------- */
-let dm = null, dmBlob = null;
-$("dmStart").onclick = async () => {
-  const cam = $("dmCam").checked, withSong = $("dmSong").checked;
-  if (withSong && !buffer) { $("dmMsg").textContent = "Add a song first, or untick Song in the recording."; return; }
-  let media;
-  try { media = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true }, video:cam ? { width:1280, height:720 } : false }); }
-  catch (e) { $("dmMsg").textContent = "Allow the microphone" + (cam ? " and camera" : "") + " in Chrome."; return; }
-  const mixDest = ac().createMediaStreamDestination();
-  ctx.createMediaStreamSource(media).connect(mixDest);
-  if (withSong) { const sg = ctx.createGain(); sg.gain.value = +$("dmMix").value / 100; sg.connect(mixDest); startBacking(); shifter.connect(sg); }
-  const tracks = [...(cam ? media.getVideoTracks() : []), ...mixDest.stream.getAudioTracks()];
-  let R;
-  if (cam) R = BS.recorder(new MediaStream(tracks));
-  else { const t = ["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(x => MediaRecorder.isTypeSupported(x)); const rec = new MediaRecorder(new MediaStream(tracks), t ? { mimeType:t } : {}); const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data); R = { rec, done:new Promise(r => rec.onstop = () => r(new Blob(parts, { type:rec.mimeType }))), ext:(rec.mimeType || "").includes("mp4") ? "m4a" : "webm" }; }
-  dm = { R, media, cam };
-  if (cam) { $("dmView").srcObject = media; $("dmView").hidden = false; $("dmView").play(); }
-  R.rec.start(1000); $("dmStart").disabled = true; $("dmStop").disabled = false; $("dmMsg").textContent = "Recording…"; $("dmTake").hidden = true; $("dmTake2").hidden = true;
-};
-$("dmStop").onclick = async () => {
-  if (!dm) return; stopNav(); dm.R.rec.stop(); dmBlob = await dm.R.done; dm.media.getTracks().forEach(t => t.stop());
-  $("dmView").hidden = true; $("dmPlay").src = URL.createObjectURL(dmBlob); $("dmTake").hidden = false; $("dmTake2").hidden = false;
-  $("dmStart").disabled = false; $("dmStop").disabled = true; $("dmMsg").textContent = ""; dm.ext = dm.R.ext;
-};
-$("dmSave").onclick = () => dmBlob && BS.download(((cur && cur.name) || "demo") + " - demonstration." + (dm ? dm.ext : "webm"), dmBlob);
-
-/* ---------- YOUR AI ---------- */
-function prompt() {
-  return `You are helping me practise singing with Ornithology. Use my Chrome. Ornithology is at ${location.origin}/ornithology and keeps my songs on my own computer.
-
-- Add a song: the "Add a song" button at the top (I pick the file).
-- Calibrate: press Start listening and coach me to sing from my lowest comfortable note to my highest, one note at a time. It keeps my range. Tell me my range in plain words.
-- Navigate: slow the song down (Speed) or move it into my key (Key), and mark sections (verse, chorus, a hard line) with "New section here", "Start here" and "End here". Loop the section I need to practise.
-- Isolate: if I have the separate parts of the song, add them and help me hear my part alone (Solo) or sing it with my part turned off.
-- Notate: open my sheet music (MusicXML) to read the notes and words, and print it.
-- Evaluate: press "Sing with the song". The line shows my pitch against the notes. Afterwards, tell me where I went flat or sharp, gently and exactly, then let me listen back.
-- Demonstrate: record me singing with the song, on camera or voice only, and download it.
-
-Rules: ask before you start the microphone or camera. Never delete a song or a take. Two tries at most on a stuck step, then hand it to me.`;
-}
-$("copyPrompt").onclick = () => BS.copy(prompt(), $("copied"));
-
-(async () => {
-  try { await BS.open("ornithology"); await loadSongs(); await loadRange(); const last = localStorage.getItem("orn:song"); if (last && songs.find(s => s.id === last)) pick(last); else if (songs.length) pick(songs[0].id);
-    const x = await BS.get("lastXml"); if (x && !(cur && cur.builtin)) showXml(x).catch(() => {}); }
-  catch (e) { $("songMsg").textContent = "This browser is not letting Ornithology save. Open it in a normal (not private) Chrome window."; }
-  BS.tabs(["calibrate","navigate","isolate","notate","evaluate","demonstrate","ai"], v => { if (v === "ai") $("prompt").textContent = prompt(); if (v === "evaluate") drawTrace(); });
-})();
-</script>
+<input type="text" id="edWord" maxlength="40" hidden aria-label="Word for this note">
+<input type="text" id="edMark" maxlength="40" hidden aria-label="Form marker for this bar" placeholder="Verse 1" list="markNames">
+<datalist id="markNames"><option value="Intro"><option value="Verse"><option value="Chorus"><option value="Bridge"><option value="Rap"><option value="Outro"></datalist>
+<input type="text" id="edChord" maxlength="16" hidden aria-label="Chord name here" placeholder="F#m7">
+<dialog id="delAsk">
+  <h3>Delete this song?</h3>
+  <p><b id="delName"></b> will be taken out of the app. Its folder, with the stems and the chart, goes to the Trash on this Mac.</p>
+  <div class="row"><button id="delYes" class="primary">Delete it</button><button id="delNo">Keep it</button></div>
+</dialog>
+<dialog id="scAsk">
+  <h3>Put your headphones on</h3>
+  <p>SoundCheck listens through the microphone. Without headphones it hears the speakers, not you, and the marks will be wrong.</p>
+  <div class="row"><button id="scYes" class="primary">Headphones are on. Start</button><button id="scNo">Not now</button></div>
+</dialog>
+<script src="web-shim.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
