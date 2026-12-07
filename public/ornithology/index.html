@@ -78,6 +78,7 @@
     .tempo-pill .key-part, .tempo-pill .key-sep { display: none; }
     .hbtn .btn-label { display: none; }
     .section-nav button, .section-nav a.home-link { padding: .38rem .6rem; font-size: .76rem; }
+    .section-nav { flex-wrap: nowrap !important; overflow-x: auto; max-width: 100%; margin-inline: 0; justify-content: flex-start; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .section-nav::-webkit-scrollbar { display: none; } .section-nav > * { flex: none; white-space: nowrap; }
   }
   /* Evaluate: what you sang, note by note */
   #evList { margin-top: 12px; }
@@ -106,7 +107,7 @@
   .fix-row.ok .do { color: #7ED492; } .fix-row.bad .do { color: #FF9A94; } .fix-row.none .do { color: var(--faint); }
 
   h1 { font-size: 22px; margin: 0 0 14px; letter-spacing: 0.02em; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); margin: 0 0 10px; font-weight: 600; }
+  h2 { font-size: 14px; letter-spacing: 0; color: var(--dim); margin: 0 0 10px; font-weight: 600; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
   .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   button, select, input[type=text], .filebtn {
@@ -123,7 +124,7 @@
   #status.err { color: #FF7B72; }
   .now { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 12px; }
   .now .big { font-size: 64px; font-weight: 800; line-height: 1; color: var(--bright); min-width: 150px; }
-  .now .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint); }
+  .now .label { font-size: 12px; letter-spacing: 0; color: var(--faint); }
   .now .val { font-size: 22px; font-weight: 600; }
   canvas { display: block; width: 100%; border-radius: 10px; background: var(--track); border: 1px solid var(--border); }
   #ribbon { height: 86px; margin-bottom: 10px; }
