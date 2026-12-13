@@ -474,11 +474,11 @@ export function FrequencyPage() {
             <span className="plate">Vocal Mastery for Entrepreneurs</span>
             <h1>Your voice is not the obstacle.<br />It is the <span className="accent-word">answer</span>.</h1>
 
-            {/* THE TRANSMISSION — main VSL, hosted on YouTube (unlisted) */}
-            <div className="vsl" style={{ aspectRatio: "1920 / 1246" }}>
+            {/* The Frequency Series intro, hosted on YouTube (public, 2026-12-12). Old video: nPGkC8zPkr4 */}
+            <div className="vsl" style={{ aspectRatio: "16 / 9" }}>
               <iframe
-                src="https://www.youtube.com/embed/nPGkC8zPkr4"
-                title="The Transmission — Omega Bone"
+                src="https://www.youtube.com/embed/1oPpulGk-Xc"
+                title="The Frequency Series | Voice as Liberation | Omega Bone"
                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, zIndex: 1 }}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
