@@ -36,6 +36,18 @@
   ],
   "rewrites": [
     {
+      "source": "/cwm",
+      "destination": "/cwm/index.html"
+    },
+    {
+      "source": "/CWM",
+      "destination": "/cwm/index.html"
+    },
+    {
+      "source": "/Cwm",
+      "destination": "/cwm/index.html"
+    },
+    {
       "source": "/ornithology",
       "destination": "/ornithology/index.html"
     },
