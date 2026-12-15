@@ -112,6 +112,14 @@
       "destination": "/workplaceharassment.html"
     },
     {
+      "source": "/landing",
+      "destination": "/landing.html"
+    },
+    {
+      "source": "/Landing",
+      "destination": "/landing.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
