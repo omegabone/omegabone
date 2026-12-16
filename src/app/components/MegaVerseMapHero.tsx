@@ -79,9 +79,11 @@ function pointsToSvgString(points: Point[]): string {
 
 export function MegaVerseMapHero() {
   const navigate = useNavigate();
+  const mobileScrollRef = useRef<HTMLDivElement | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const hasAutoCenteredRef = useRef(false);
 
   const imageWidth = initialData.imageWidth;
   const imageHeight = initialData.imageHeight;
@@ -112,7 +114,53 @@ export function MegaVerseMapHero() {
   }, [initialData]);
 
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [hasInteractedMobile, setHasInteractedMobile] = useState(false);
+  const [showCenterTowerBtn, setShowCenterTowerBtn] = useState(false);
   const [setupAvailable] = useState<boolean>(() => canUseSetupMode());
+
+  const centerOnTower = useCallback((smooth = false) => {
+    const el = mobileScrollRef.current;
+    if (!el || typeof window === "undefined" || window.innerWidth >= 640) return;
+    if (el.scrollWidth <= el.clientWidth) return;
+    const targetLeft = Math.max(0, el.scrollWidth * 0.5 - el.clientWidth / 2);
+    const targetTop = Math.max(0, el.scrollHeight * 0.4 - el.clientHeight / 2);
+    el.scrollTo({
+      left: targetLeft,
+      top: targetTop,
+      behavior: smooth ? "smooth" : ("instant" as ScrollBehavior),
+    });
+    setShowCenterTowerBtn(false);
+  }, []);
+
+  useEffect(() => {
+    const run = () => {
+      if (hasAutoCenteredRef.current) return;
+      const el = mobileScrollRef.current;
+      if (!el || window.innerWidth >= 640) return;
+      if (el.scrollWidth > el.clientWidth && el.scrollHeight > el.clientHeight) {
+        centerOnTower(false);
+        hasAutoCenteredRef.current = true;
+      }
+    };
+    const raf = requestAnimationFrame(run);
+    const timer = window.setTimeout(run, 180);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [centerOnTower]);
+
+  const handleMobileScroll = useCallback(() => {
+    const el = mobileScrollRef.current;
+    if (!el || window.innerWidth >= 640) return;
+    if (hasAutoCenteredRef.current) {
+      const centerLeft = el.scrollWidth * 0.5 - el.clientWidth / 2;
+      const centerTop = el.scrollHeight * 0.4 - el.clientHeight / 2;
+      const dist = Math.hypot(el.scrollLeft - centerLeft, el.scrollTop - centerTop);
+      if (dist > 36) setHasInteractedMobile(true);
+      setShowCenterTowerBtn(dist > 140);
+    }
+  }, []);
   const [setupMode, setSetupMode] = useState(false);
   const [selectedSetupId, setSelectedSetupId] = useState<string>(
     () => (initialData as LandmarkFile).landmarks[0]?.id ?? ""
@@ -358,39 +406,53 @@ export function MegaVerseMapHero() {
         </div>
       </div>
 
-      <div
-        ref={mapContainerRef}
-        className="relative w-full overflow-hidden"
-        onClick={(e) => {
-          if (!setupMode && e.target === e.currentTarget) {
-            setActiveId(null);
-          }
-        }}
-      >
-        <img
-          src="/images/megaverse-map.jpg"
-          alt="The MegaVerse interactive map"
-          width={imageWidth}
-          height={imageHeight}
-          draggable={false}
-          className="block w-full h-auto"
-          style={{
-            maskImage:
-              "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.14) 2.5%, rgba(0,0,0,0.46) 5.5%, rgba(0,0,0,0.82) 8.5%, rgba(0,0,0,1) 11.5%, rgba(0,0,0,1) 100%)",
-            WebkitMaskImage:
-              "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.14) 2.5%, rgba(0,0,0,0.46) 5.5%, rgba(0,0,0,0.82) 8.5%, rgba(0,0,0,1) 11.5%, rgba(0,0,0,1) 100%)",
-          }}
-        />
-
-        {/* Subtle, seamless fade at the bottom of the map into the dark page canvas */}
+      {/* Map Viewport: on mobile (<640px) framed closely on The Frequency Tower with full pan/scroll to explore; on desktop (sm+) full-width map */}
+      <div className="relative w-full">
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%] z-10"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.12) 28%, rgba(5, 5, 5, 0.42) 56%, rgba(5, 5, 5, 0.80) 82%, #050505 100%)",
-          }}
-        />
+          ref={mobileScrollRef}
+          onScroll={handleMobileScroll}
+          className="relative w-full h-[64svh] min-h-[430px] max-h-[580px] overflow-auto sm:h-auto sm:min-h-0 sm:max-h-none sm:overflow-visible"
+          style={{ WebkitOverflowScrolling: "touch" }}
+        >
+          <div
+            ref={mapContainerRef}
+            className="relative w-[400vw] sm:w-full overflow-hidden"
+            onClick={(e) => {
+              if (!setupMode && e.target === e.currentTarget) {
+                setActiveId(null);
+              }
+            }}
+          >
+            <img
+              src="/images/megaverse-map.jpg"
+              alt="The MegaVerse interactive map"
+              width={imageWidth}
+              height={imageHeight}
+              draggable={false}
+              onLoad={() => {
+                if (!hasAutoCenteredRef.current) {
+                  centerOnTower(false);
+                  hasAutoCenteredRef.current = true;
+                }
+              }}
+              className="block w-full h-auto"
+              style={{
+                maskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.14) 2.5%, rgba(0,0,0,0.46) 5.5%, rgba(0,0,0,0.82) 8.5%, rgba(0,0,0,1) 11.5%, rgba(0,0,0,1) 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.14) 2.5%, rgba(0,0,0,0.46) 5.5%, rgba(0,0,0,0.82) 8.5%, rgba(0,0,0,1) 11.5%, rgba(0,0,0,1) 100%)",
+              }}
+            />
+
+            {/* Subtle, seamless fade at the bottom of the full desktop map into the dark page canvas */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block pointer-events-none absolute inset-x-0 bottom-0 h-[18%] z-10"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.12) 28%, rgba(5, 5, 5, 0.42) 56%, rgba(5, 5, 5, 0.80) 82%, #050505 100%)",
+              }}
+            />
 
         {/* SVG Interactive Overlay */}
         <svg
@@ -837,6 +899,58 @@ export function MegaVerseMapHero() {
               </div>
             )}
           </div>
+        )}
+          </div>
+        </div>
+
+        {/* Mobile-only top sky seam & bottom dark fade pinned cleanly to the scrollable map viewport */}
+        <div
+          aria-hidden="true"
+          className="sm:hidden pointer-events-none absolute inset-x-0 top-0 h-8 z-20"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(153, 213, 246, 0.9) 0%, rgba(153, 213, 246, 0) 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="sm:hidden pointer-events-none absolute inset-x-0 bottom-0 h-16 z-20"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.45) 55%, #050505 100%)",
+          }}
+        />
+
+        {/* Mobile-only subtle explore hint (fades away once user pans or taps) */}
+        {!hasInteractedMobile && !activeLandmark && !setupMode && (
+          <div className="sm:hidden pointer-events-none absolute inset-x-0 bottom-3 z-30 flex justify-center">
+            <span
+              className="rounded-full px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F6E7B8]"
+              style={{
+                background: "rgba(8, 8, 12, 0.78)",
+                border: "1px solid rgba(212, 175, 55, 0.45)",
+                backdropFilter: "blur(8px)",
+              }}
+            >
+              Tap a floor &middot; Swipe map to explore
+            </span>
+          </div>
+        )}
+
+        {/* Mobile-only quick recenter button when user has scrolled away from the Tower */}
+        {showCenterTowerBtn && !setupMode && (
+          <button
+            type="button"
+            onClick={() => centerOnTower(true)}
+            className="sm:hidden absolute right-3 bottom-3 z-30 rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#F6E7B8] cursor-pointer"
+            style={{
+              background: "rgba(8, 8, 12, 0.88)",
+              border: "1px solid rgba(212, 175, 55, 0.6)",
+              backdropFilter: "blur(8px)",
+            }}
+          >
+            Center Tower
+          </button>
         )}
       </div>
 
