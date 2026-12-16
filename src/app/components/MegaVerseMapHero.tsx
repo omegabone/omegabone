@@ -329,13 +329,13 @@ export function MegaVerseMapHero() {
       }}
     >
       {/* Pure extended tropical sky band seamlessly continuing behind the top of the map */}
-      <div className="relative w-full overflow-hidden pt-8 sm:pt-11 md:pt-14 pb-3 sm:pb-4 md:pb-5 px-4 text-center">
+      <div className="relative w-full overflow-hidden pt-14 sm:pt-11 md:pt-14 pb-2 sm:pb-4 md:pb-5 px-4 text-center">
         <div className="relative z-10 max-w-4xl mx-auto">
           <p
             className="font-bold tracking-wide text-[#FFF4CC] leading-tight"
             style={{
               fontFamily: "'Cinzel', Georgia, serif",
-              fontSize: "clamp(1.25rem, 3.4vw, 3rem)",
+              fontSize: "clamp(1.05rem, 3.4vw, 3rem)",
               textShadow:
                 "0 2px 10px rgba(8, 28, 48, 0.72), 0 1px 2px rgba(5, 18, 34, 0.9)",
             }}
@@ -343,10 +343,10 @@ export function MegaVerseMapHero() {
             Welcome to the MegaVerse 2030
           </p>
           <p
-            className="mt-1.5 sm:mt-2 text-white font-semibold leading-snug tracking-wide"
+            className="mt-1 sm:mt-2 text-white font-semibold leading-snug tracking-wide"
             style={{
               fontFamily: "'Cinzel', Georgia, serif",
-              fontSize: "clamp(0.75rem, 1.45vw, 1.25rem)",
+              fontSize: "clamp(0.7rem, 1.45vw, 1.25rem)",
               textShadow:
                 "0 2px 8px rgba(8, 28, 48, 0.78), 0 1px 2px rgba(5, 18, 34, 0.92)",
             }}
@@ -582,7 +582,7 @@ export function MegaVerseMapHero() {
           )}
         </svg>
 
-        {/* SLEEK DARK-AND-GOLD HOVER TEXTBOX (name only, plus gold link when available) */}
+        {/* DESKTOP FLOATING HOVER TEXTBOX (sm and up: floats right beside the hovered building) */}
         {!setupMode && activeLandmark && tooltipPosition && (
           <div
             onMouseEnter={clearCloseTimer}
@@ -597,10 +597,10 @@ export function MegaVerseMapHero() {
                   ? "translate(-50%, 0)"
                   : "translate(-50%, -100%)",
             }}
-            className="absolute z-30 pointer-events-auto transition-all duration-150 ease-out"
+            className="hidden sm:block absolute z-30 pointer-events-auto transition-all duration-150 ease-out"
           >
             <div
-              className="w-[240px] sm:w-[270px] rounded-xl px-5 py-4 text-center"
+              className="w-[235px] md:w-[250px] rounded-xl px-4 py-3 text-center"
               style={{
                 background:
                   "linear-gradient(160deg, rgba(14, 13, 17, 0.96) 0%, rgba(7, 7, 10, 0.96) 100%)",
@@ -610,9 +610,8 @@ export function MegaVerseMapHero() {
                 backdropFilter: "blur(12px)",
               }}
             >
-              {/* Line 1: Artist name only (or business name for Frequency Tower floors) */}
               <h2
-                className={`text-white text-sm sm:text-base leading-snug tracking-wide ${
+                className={`text-white text-sm leading-snug tracking-wide ${
                   activeLandmark.artist ? "whitespace-nowrap" : ""
                 }`}
                 style={{
@@ -623,50 +622,48 @@ export function MegaVerseMapHero() {
                 {activeLandmark.artist || activeLandmark.name}
               </h2>
 
-              {/* Line 2: Building name */}
               {activeLandmark.building && (
-                <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F5D56E] whitespace-nowrap">
+                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F5D56E] whitespace-nowrap">
                   {activeLandmark.building}
                 </p>
               )}
 
-              {/* Lines 3-5: Title and description from the buildings tab */}
               {activeLandmark.description && (
-                <p className="mt-2 text-xs text-neutral-300 leading-relaxed">
+                <p className="mt-1.5 text-[11.5px] text-neutral-300 leading-relaxed">
                   {activeLandmark.description}
                 </p>
               )}
 
               {activeLandmark.href && (
-                <div className="mt-3">
+                <div className="mt-2.5">
                   {isExternalHref(activeLandmark.href) ? (
                     <a
                       href={activeLandmark.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold tracking-wide text-[#F5D56E] hover:text-[#FFF1B5] transition-colors underline underline-offset-4 decoration-[#D4AF37]/70 hover:decoration-[#FFF1B5]"
+                      className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold tracking-wide text-[#F5D56E] hover:text-[#FFF1B5] transition-colors underline underline-offset-4 decoration-[#D4AF37]/70 hover:decoration-[#FFF1B5]"
                       style={{ fontFamily: "'Cinzel', Georgia, serif" }}
                     >
                       <span>{activeLandmark.linkLabel || "Explore"}</span>
-                      <ArrowRight size={14} />
+                      <ArrowRight size={13} />
                     </a>
                   ) : STATIC_HTML_PATHS.has(activeLandmark.href) ? (
                     <a
                       href={activeLandmark.href}
-                      className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold tracking-wide text-[#F5D56E] hover:text-[#FFF1B5] transition-colors underline underline-offset-4 decoration-[#D4AF37]/70 hover:decoration-[#FFF1B5]"
+                      className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold tracking-wide text-[#F5D56E] hover:text-[#FFF1B5] transition-colors underline underline-offset-4 decoration-[#D4AF37]/70 hover:decoration-[#FFF1B5]"
                       style={{ fontFamily: "'Cinzel', Georgia, serif" }}
                     >
                       <span>{activeLandmark.linkLabel || "Explore"}</span>
-                      <ArrowRight size={14} />
+                      <ArrowRight size={13} />
                     </a>
                   ) : (
                     <Link
                       to={activeLandmark.href}
-                      className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold tracking-wide text-[#F5D56E] hover:text-[#FFF1B5] transition-colors underline underline-offset-4 decoration-[#D4AF37]/70 hover:decoration-[#FFF1B5]"
+                      className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold tracking-wide text-[#F5D56E] hover:text-[#FFF1B5] transition-colors underline underline-offset-4 decoration-[#D4AF37]/70 hover:decoration-[#FFF1B5]"
                       style={{ fontFamily: "'Cinzel', Georgia, serif" }}
                     >
                       <span>{activeLandmark.linkLabel || "Explore"}</span>
-                      <ArrowRight size={14} />
+                      <ArrowRight size={13} />
                     </Link>
                   )}
                 </div>
@@ -842,6 +839,89 @@ export function MegaVerseMapHero() {
           </div>
         )}
       </div>
+
+      {/* MOBILE COMPACT TAPPED TEXTBOX (docked cleanly below the map so it never clips or covers buildings) */}
+      {!setupMode && activeLandmark && (
+        <div className="sm:hidden px-4 -mt-3 pb-3 relative z-30">
+          <div
+            className="relative mx-auto max-w-[260px] rounded-xl px-4 py-2.5 text-center"
+            style={{
+              background:
+                "linear-gradient(160deg, rgba(14, 13, 17, 0.97) 0%, rgba(7, 7, 10, 0.97) 100%)",
+              border: "1px solid rgba(212, 175, 55, 0.72)",
+              boxShadow:
+                "0 10px 28px rgba(0, 0, 0, 0.8), 0 0 18px rgba(212, 175, 55, 0.16)",
+              backdropFilter: "blur(10px)",
+            }}
+          >
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={() => setActiveId(null)}
+              className="absolute top-1.5 right-1.5 p-1 text-neutral-400 hover:text-white"
+            >
+              <X size={12} />
+            </button>
+
+            <h2
+              className="text-white text-xs leading-snug tracking-wide pr-3"
+              style={{
+                fontFamily: "'Cinzel', Georgia, serif",
+                fontWeight: 700,
+              }}
+            >
+              {activeLandmark.artist || activeLandmark.name}
+            </h2>
+
+            {activeLandmark.building && (
+              <p className="mt-0.5 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#F5D56E]">
+                {activeLandmark.building}
+              </p>
+            )}
+
+            {activeLandmark.description && (
+              <p className="mt-1.5 text-[11px] text-neutral-300 leading-snug">
+                {activeLandmark.description}
+              </p>
+            )}
+
+            {activeLandmark.href && (
+              <div className="mt-2">
+                {isExternalHref(activeLandmark.href) ? (
+                  <a
+                    href={activeLandmark.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1 text-[11px] font-semibold tracking-wide text-[#F5D56E] underline underline-offset-4 decoration-[#D4AF37]/70"
+                    style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+                  >
+                    <span>{activeLandmark.linkLabel || "Explore"}</span>
+                    <ArrowRight size={12} />
+                  </a>
+                ) : STATIC_HTML_PATHS.has(activeLandmark.href) ? (
+                  <a
+                    href={activeLandmark.href}
+                    className="inline-flex items-center justify-center gap-1 text-[11px] font-semibold tracking-wide text-[#F5D56E] underline underline-offset-4 decoration-[#D4AF37]/70"
+                    style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+                  >
+                    <span>{activeLandmark.linkLabel || "Explore"}</span>
+                    <ArrowRight size={12} />
+                  </a>
+                ) : (
+                  <Link
+                    to={activeLandmark.href}
+                    className="inline-flex items-center justify-center gap-1 text-[11px] font-semibold tracking-wide text-[#F5D56E] underline underline-offset-4 decoration-[#D4AF37]/70"
+                    style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+                  >
+                    <span>{activeLandmark.linkLabel || "Explore"}</span>
+                    <ArrowRight size={12} />
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

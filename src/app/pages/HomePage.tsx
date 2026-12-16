@@ -49,48 +49,48 @@ export function HomePage() {
             style={{ background: "radial-gradient(ellipse at center, rgba(212, 175, 55, 0.09) 0%, transparent 72%)" }}
           />
 
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-20 sm:pb-28 lg:pb-32 text-center">
-            <p className="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-[#F5D56E] mb-6">
+          <div className="relative max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 sm:pt-20 pb-14 sm:pb-28 lg:pb-32 text-center">
+            <p className="text-[11px] sm:text-sm font-bold tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#F5D56E] mb-4 sm:mb-6">
               OMEGA BONE | VOCAL MASTERY, MUSIC EDUCATION &amp; LIVE PRODUCTION
             </p>
 
             <h1
-              className="font-bold text-[#F6E7B8] leading-tight tracking-wide whitespace-nowrap mx-auto"
+              className="font-bold text-[#F6E7B8] leading-tight tracking-wide sm:whitespace-nowrap mx-auto"
               style={{
                 ...cinzelStyle,
-                fontSize: "clamp(1.5rem, 4.6vw, 4.25rem)",
+                fontSize: "clamp(1.65rem, 4.6vw, 4.25rem)",
               }}
             >
               Your Voice is Your Birthright
             </h1>
 
-            <p className="mt-6 sm:mt-8 text-base sm:text-xl text-neutral-300 leading-relaxed max-w-3xl mx-auto">
+            <p className="mt-5 sm:mt-8 text-[15px] sm:text-xl text-neutral-300 leading-relaxed max-w-3xl mx-auto">
               Your voice is not the obstacle. It is the answer. Whether you are raising a creative child, finding your singing voice, commanding a room as a founder, or building a live concert from scratch, you do not need permission to create.
             </p>
 
-            <p className="mt-4 text-base sm:text-xl font-bold text-white leading-relaxed max-w-3xl mx-auto">
+            <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-xl font-bold text-white leading-relaxed max-w-3xl mx-auto">
               You need the tools to turn your vision into reality.
             </p>
 
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
               <div className="w-full sm:w-auto flex flex-col items-center">
                 <a
                   href={BOOK_CALL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto font-bold text-base px-8 py-4 rounded-xl transition-all hover:brightness-110 text-center"
+                  className="w-full sm:w-auto font-bold text-sm sm:text-base px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all hover:brightness-110 text-center"
                   style={goldButtonStyle}
                 >
                   Book Your Free 20-Minute Frequency Call
                 </a>
-                <span className="mt-2.5 text-xs text-neutral-400">
+                <span className="mt-2 text-xs text-neutral-400">
                   Private. Twenty minutes. No pitch you have to sit through.
                 </span>
               </div>
 
               <a
                 href="#four-paths"
-                className="w-full sm:w-auto sm:self-start border border-[#D4AF37]/50 hover:border-[#F5D56E] text-[#F6E7B8] font-semibold text-base px-8 py-4 rounded-xl hover:bg-[#D4AF37]/10 transition-all text-center"
+                className="w-full sm:w-auto sm:self-start border border-[#D4AF37]/50 hover:border-[#F5D56E] text-[#F6E7B8] font-semibold text-sm sm:text-base px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl hover:bg-[#D4AF37]/10 transition-all text-center"
               >
                 Explore the Four Paths
               </a>
@@ -99,9 +99,9 @@ export function HomePage() {
         </section>
 
         {/* Section 1: From Interference to Signal */}
-        <section id="interference-to-signal" className="py-20 sm:py-24 bg-[#0D0D0D] border-b border-white/10">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <section id="interference-to-signal" className="py-14 sm:py-24 bg-[#0D0D0D] border-b border-white/10">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
               {/* Left Column: Narrative */}
               <div className="lg:col-span-6 space-y-6">
                 <h2
@@ -172,9 +172,9 @@ export function HomePage() {
         </section>
 
         {/* Section 2: In Their Own Words */}
-        <section id="testimonials" className="py-20 sm:py-24 bg-black border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-14">
+        <section id="testimonials" className="py-14 sm:py-24 bg-black border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-9 sm:mb-14">
               <h2
                 className="text-3xl sm:text-4xl font-bold text-white"
                 style={cinzelStyle}
@@ -322,9 +322,9 @@ export function HomePage() {
         </section>
 
         {/* Section 3: Four Paths to Reclaim Your Voice */}
-        <section id="four-paths" className="py-20 sm:py-24 bg-[#0D0D0D] border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-14">
+        <section id="four-paths" className="py-14 sm:py-24 bg-[#0D0D0D] border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-9 sm:mb-14">
               <h2
                 className="text-3xl sm:text-4xl font-bold text-white"
                 style={cinzelStyle}
@@ -498,12 +498,12 @@ export function HomePage() {
         </section>
 
         {/* Section 4: The MegaVerse in 2030 (Topaz & Gold accents) */}
-        <section id="megaverse-2030" className="relative overflow-hidden py-20 sm:py-24 bg-black border-b border-white/10">
+        <section id="megaverse-2030" className="relative overflow-hidden py-14 sm:py-24 bg-black border-b border-white/10">
           <div
             className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[280px] rounded-full blur-3xl"
             style={{ background: "radial-gradient(ellipse at center, rgba(20, 184, 166, 0.14) 0%, rgba(212, 175, 55, 0.08) 50%, transparent 75%)" }}
           />
-          <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="relative max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
             <h2
               className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F6E7B8] leading-tight"
               style={cinzelStyle}
@@ -527,8 +527,8 @@ export function HomePage() {
           </div>
         </section>
         {/* Conversion Callout (Gold accents) */}
-        <section className="py-20 bg-[#0D0D0D] border-b border-white/10">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <section className="py-14 sm:py-20 bg-[#0D0D0D] border-b border-white/10">
+          <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl sm:text-4xl font-bold text-[#F6E7B8]" style={cinzelStyle}>
               Ready to Clear the Interference?
             </h2>
