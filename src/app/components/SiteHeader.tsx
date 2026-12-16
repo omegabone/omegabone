@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: "Warm Ups",               href: "/frequencyseries/practice" },
 ];
 
-type Theme = "light" | "dark" | "cwm";
+type Theme = "light" | "dark" | "cwm" | "black";
 
 /*
   SiteHeader — the single, consistent header used across every page on the
@@ -48,6 +48,7 @@ export function SiteHeader({
   const [isOpen, setIsOpen] = useState(false);
   const isDark = theme === "dark";
   const isCwm = theme === "cwm";
+  const isBlack = theme === "black";
 
   useEffect(() => {
     if (!isOpen) return;
@@ -72,8 +73,10 @@ export function SiteHeader({
             onClick={() => setIsOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={isOpen}
-            className={`pointer-events-auto rounded-full backdrop-blur-md transition-colors ${
-              isCwm
+            className={`pointer-events-auto rounded-full backdrop-blur-md transition-colors cursor-pointer ${
+              isBlack
+                ? "bg-black text-white border border-white/25 hover:bg-neutral-900 shadow-lg shadow-black/50"
+                : isCwm
                 ? "bg-[#ef4444] text-[#f0ead8] hover:bg-[#dc2626]"
                 : isDark
                 ? "bg-white/10 text-white hover:bg-white/20"
@@ -95,7 +98,11 @@ export function SiteHeader({
           />
           <div
             className={`fixed right-0 z-[100] w-full sm:w-80 shadow-xl sm:rounded-bl-lg overflow-hidden ${
-              isCwm ? "bg-[#ef4444]" : "bg-white"
+              isBlack
+                ? "bg-black border-l border-b border-white/15"
+                : isCwm
+                ? "bg-[#ef4444]"
+                : "bg-white"
             }`}
             style={{ top: topOffsetPx + 56 }}
           >
@@ -106,12 +113,16 @@ export function SiteHeader({
                   href={link.href}
                   onClick={() => setIsOpen(false)}
                   className={
-                    isCwm
+                    isBlack
+                      ? "block text-sm text-white hover:bg-white/10 transition-colors border-b border-white/10 last:border-0"
+                      : isCwm
                       ? "block text-sm text-[#D5BF86] hover:bg-black/10 transition-colors"
                       : "block px-6 py-4 text-sm text-gray-800 hover:bg-gray-50 hover:text-[#1a56db] transition-colors border-b border-gray-100 last:border-0"
                   }
                   style={
-                    isCwm
+                    isBlack
+                      ? { fontWeight: 600, fontFamily: "'Cinzel', serif", letterSpacing: "0.04em", paddingLeft: 24, paddingRight: 24, paddingTop: 18, paddingBottom: 18 }
+                      : isCwm
                       ? { fontWeight: 600, fontFamily: "'Cinzel', serif", letterSpacing: "0.04em", paddingLeft: 24, paddingRight: 24, paddingTop: 20, paddingBottom: 20 }
                       : { fontWeight: 600 }
                   }

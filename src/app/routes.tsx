@@ -26,6 +26,7 @@ const FrequencyPracticePage = lazy(() => import("./pages/PracticePage").then(m =
 const OrnithologyPracticePage = lazy(() => import("./pages/PracticePage").then(m => ({ default: m.OrnithologyPracticePage })));
 const MusicEducationLandingPage = lazy(() => import("./pages/MusicEducationLandingPage").then(m => ({ default: m.MusicEducationLandingPage })));
 const FrequencyPage        = lazy(() => import("./pages/FrequencyPage").then(m => ({ default: m.FrequencyPage })));
+const HomePage             = lazy(() => import("./pages/HomePage").then(m => ({ default: m.HomePage })));
 const CourseVaultPage      = lazy(() => import("./pages/CourseVaultPage").then(m => ({ default: m.CourseVaultPage })));
 
 function PageLoader() {
@@ -62,7 +63,7 @@ function slugRedirect(base: string) {
 }
 
 export const router = createBrowserRouter([
-  { path: "/",                                  Component: wrap(FrequencyPage) },
+  { path: "/",                                  Component: wrap(HomePage) },
   { path: "/about",                             Component: wrap(AboutPage) },
   { path: "/Music_Room_33",                     Component: wrap(Music33Page) },
   { path: "/Vocal_Mastery",              Component: wrap(Learn2SingPage) },

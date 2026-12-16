@@ -12,15 +12,27 @@ function TikTokIcon({ size = 20 }: { size?: number }) {
   );
 }
 
+function BandcampIcon({ size = 20 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z" />
+    </svg>
+  );
+}
+
 const downloadableResources: Record<string, { label: string; file: string }> = {
   "Vocal Warm-Up Series": { label: "7-Day Vocal Warm-Up Series", file: "vocal-warmup-series.zip" },
   "Singer's Handbook": { label: "The Singer's Technique Handbook", file: "singers-handbook.pdf" },
 };
 
-export function Footer() {
+export function Footer({
+  includeBandcampAndScore = false,
+}: {
+  includeBandcampAndScore?: boolean;
+} = {}) {
   const [activeResource, setActiveResource] = useState<{ label: string; file: string } | null>(null);
 
-  const links: Record<string, { label: string; href: string }[]> = {
+  const links: Record<string, { label: string; href: string; external?: boolean; staticFile?: boolean }[]> = {
     Programs: [
       { label: "Vocal Mastery", href: "/Vocal_Mastery" },
       { label: "Learn 2 Sing", href: "/Learn_2_Sing" },
@@ -33,6 +45,12 @@ export function Footer() {
     Resources: [
       { label: "Vocal Warm-Up Series", href: "/Vocal_Mastery#resources" },
       { label: "Singer's Handbook", href: "/Vocal_Mastery#resources" },
+      ...(includeBandcampAndScore
+        ? [
+            { label: "The Frequency Score", href: "/the-frequency-score.html", staticFile: true },
+            { label: "Bandcamp", href: "https://omegabone.bandcamp.com/subscribe", external: true },
+          ]
+        : []),
     ],
     Company: [
       { label: "About Omega Bone", href: "/about" },
@@ -51,6 +69,9 @@ export function Footer() {
     { icon: <Instagram size={20} />, label: "Instagram", href: "https://www.instagram.com/omegabone?igsi=MTRkbHhoYW9tajR2cg%3D%3D&utm_source=qr" },
     { icon: <TikTokIcon size={20} />, label: "TikTok", href: "https://www.tiktok.com/@vocal.mastery?_r=1&_t=ZT-995ELhBOoMY" },
     { icon: <Youtube size={20} />, label: "YouTube", href: "https://www.youtube.com/omegabone" },
+    ...(includeBandcampAndScore
+      ? [{ icon: <BandcampIcon size={20} />, label: "Bandcamp", href: "https://omegabone.bandcamp.com" }]
+      : []),
     { icon: <Facebook size={20} />, label: "Facebook", href: "https://www.facebook.com/groups/266096668213824/about" },
     { icon: <Linkedin size={20} />, label: "LinkedIn", href: "https://www.linkedin.com/in/omegabone/" },
   ];
@@ -107,6 +128,22 @@ export function Footer() {
                         >
                           {item.label}
                         </button>
+                      ) : item.external ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-400 text-sm hover:text-white transition-colors"
+                        >
+                          {item.label}
+                        </a>
+                      ) : item.staticFile ? (
+                        <a
+                          href={item.href}
+                          className="text-gray-400 text-sm hover:text-white transition-colors"
+                        >
+                          {item.label}
+                        </a>
                       ) : (
                         <Link
                           to={item.href.split("#")[0]}
