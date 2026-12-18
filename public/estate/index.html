@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/estate/">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estate sale inventory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pan:light-dark(#fff,#211e1b);--ink:light-dark(#111,#eeeae4);--mut:light-dark(#5d5852,#a59e95);--line:light-dark(#d6d1ca,#3a3530);--acc:#c8371e;--soft:light-dark(#fbeee9,#3a1f18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}html{scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{background:#111;color:#f4f1ec;padding:40px 0 32px}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700}
+header p{margin:0;color:#c9c3bb;max-width:62ch}
+.priv{display:inline-block;margin-bottom:16px;background:var(--acc);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:4px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:26px}
+.stats b{display:block;font-size:34px;line-height:1.1}
+.stats span{color:#c9c3bb;font-size:14px}
+</style>
+<header><div class="wrap">
+<span class="priv">Private — for the estate sale company only</span>
+<h1>Household contents for sale</h1>
+<p>Everything in the house that is up for sale, listed room by room. Prices are what was originally paid; estimated values come from the owner's own records, not an appraisal.</p>
+<div class="stats"><div><b id="sLines"></b><span>listings</span></div><div><b id="sRooms"></b><span>rooms</span></div><div><b id="sPieces"></b><span>pieces counted</span></div></div>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar input{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink)}
+.bar input:focus,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 100%}
+.chip{flex:none;font:inherit;font-size:14px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--pan);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<div class="bar"><div class="wrap">
+<input id="q" type="search" placeholder="Search items, brands, details…" aria-label="Search items">
+<div class="chips" id="chips" role="toolbar" aria-label="Filter by room"></div>
+</div></div>
+
+<style>
+main{padding:28px 0 60px}
+section.ant{margin-bottom:32px}
+.ant h2{margin:0 0 16px;font-size:30px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:3px solid var(--acc);padding-bottom:10px}
+.ant h2 small{font-size:14px;font-weight:400;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.card button{padding:0;border:0;background:none;cursor:zoom-in;display:block}
+.card button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.big img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:4px;display:block}
+.cb{padding:6px 16px 16px}.cb h3{margin:6px 0;font-size:19px;line-height:1.25}.cb p{margin:0 0 8px;color:var(--mut);font-size:15px}.cb .v{color:var(--ink);font-weight:600;font-size:16px}.cb span{font-size:13px;color:var(--acc);font-weight:600}
+section.room{background:var(--pan);border:1px solid var(--line);border-radius:8px;margin-bottom:24px;overflow:hidden}
+.room h2{margin:0;padding:18px 20px 14px;font-size:24px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink)}
+.room h2 small{font-size:14px;font-weight:400;color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.det{color:var(--mut);font-size:15px}
+.flag{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--acc)}
+td.ph{width:112px}
+.ph button{display:block;padding:0;border:0;background:none;cursor:zoom-in;position:relative;border-radius:5px;overflow:hidden}
+.ph img{display:block;width:100px;height:76px;object-fit:cover}
+.ph span{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:1px 6px;border-radius:3px}
+.ph i{display:flex;width:100px;height:76px;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:var(--mut);border:1px dashed var(--line);border-radius:5px;text-align:center}
+.box{position:fixed;inset:0;z-index:20;background:rgba(10,9,8,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+.box.on{display:flex}.box img{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;border-radius:4px}
+.box p{margin:0;color:#f4f1ec;font-weight:600;text-align:center}
+.box nav{display:flex;gap:10px}.box button{font:inherit;min-height:44px;min-width:44px;padding:0 16px;border:1px solid #666;border-radius:6px;background:#222;color:#fff;cursor:pointer}
+@media(max-width:600px){td.ph{width:auto}.ph img,.ph i{width:100%;height:auto;aspect-ratio:4/3}.ph i{display:none}}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+footer{color:var(--mut);font-size:14px;padding:0 0 40px}
+@media(max-width:600px){td.num{text-align:start}}
+</style>
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Photo"><img id="bi" alt=""><p id="bc"></p><nav><button id="bp">Previous</button><button id="bn">Next</button><button id="bx">Close</button></nav></div>
+<main><div class="wrap" id="list"></div></main>
+<footer><div class="wrap">Built from the owner's home inventory spreadsheet, last updated December 18, 2026. Items already donated or given away are not included, nor are parts of the house itself (flooring, lighting, solar panels, the under-sink water filter). Tap a photo to see it larger.</div></footer>
+
+<script>
+{
+const D=[{"n": "Autumn Landscape 6-Panel Embroidered Screen", "det": "Size: 8 ft. Silk embroidery of an autumn scene with a thatched cottage, waterwheel and footbridge over a stream, on gold brocade panels.", "pix": ["img/a7441.jpg", "img/a7443.jpg", "img/a7442.jpg"], "room": "Antiques", "cat": "Korean Cultural Antiques", "cond": "", "yr": null, "src": "", "price": null, "val": 1750}, {"n": "Two-Sided 6-Panel Folding Screen: Embroidered Vases / Calligraphy", "det": "Size: 8 ft. Front: silk embroidery of celadon-style vases, teapots and bowls on red panels, each with embroidered calligraphy. Back: brush calligraphy panels on pale blue mounting, with the artist's red seal. One panel reads 千里黃雲 北風吹雁 (\"A thousand miles of yellow clouds; the north wind blows the wild geese\"), lines from the Tang poem \"Farewell to Dong Da\" by Gao Shi. Another begins 昨夜秋風 (\"Last night's autumn wind\").", "pix": ["img/a7462.jpg", "img/a7451.jpg", "img/a7456.jpg", "img/a7454.jpg", "img/a7453.jpg", "img/a7450.jpg", "img/a7449.jpg"], "room": "Antiques", "cat": "Korean Cultural Antiques", "cond": "", "yr": null, "src": "", "price": null, "val": 1750}, {"n": "Embroidered Eagle 2-Panel Folding Screen", "det": "Size: 6 ft. Silk embroidery of an eagle perched on a gnarled branch with autumn leaves, on gold brocade panels. Very fine, detailed stitching on the head and feathers. The inscription 雄視八荒 means \"Proudly surveying all directions,\" a classic phrase for eagle artwork.", "pix": ["img/a7444.jpg", "img/a7446.jpg", "img/a7445.jpg"], "room": "Antiques", "cat": "Korean Cultural Antiques", "cond": "", "yr": null, "src": "", "price": null, "val": 1275}, {"n": "Owl & Autumn Tree 4-Panel Folding Screen", "det": "Size: 4 ft. Hand-painted owl on an autumn tree branch with chrysanthemums, on a gold-toned background, wood frame. Signed with a red seal.", "pix": ["img/a7458.jpg", "img/a7459.jpg"], "room": "Antiques", "cat": "Korean Cultural Antiques", "cond": "", "yr": null, "src": "", "price": null, "val": 550}, {"n": "Bamboo Grove 4-Panel Folding Screen", "det": "Size: 4 ft. Hand-painted ink bamboo on silk, wood frame. Signed by the artist with a red seal on the right panel.", "pix": ["img/a7467.jpg", "img/a7468.jpg"], "room": "Antiques", "cat": "Korean Cultural Antiques", "cond": "", "yr": null, "src": "", "price": null, "val": 550}, {"n": "Carved Inkstones (2)", "det": "Stone inkstones for calligraphy. One is carved with a dragon and a turtle; the other is a plain rectangle with an engraved seal mark on the back.", "pix": ["img/a7460.jpg", "img/a7461.jpg"], "room": "Antiques", "cat": "Korean Cultural Antiques", "cond": "", "yr": null, "src": "", "price": null, "val": 150}, {"n": "Horseshoe Armchair", "room": "Antiques", "cat": "Home Furniture", "det": "Chinese-style horseshoe-back armchair: one continuous curved wood rail forms the back and arms, with a carved scroll design on the center back panel, tapered legs and an upholstered seat.", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": null, "val": 1800.0, "pix": ["img/c7469r.jpg", "img/c7470.jpg"]}, {"n": "Mother-of-Pearl Inlaid Round Table", "room": "Antiques", "cat": "Home Furniture", "det": "Round lacquered low table inlaid with mother-of-pearl: a pair of phoenixes in the center, a ring of \"double happiness\" symbols, and a border of birds and flowers. Scalloped edge, carved apron and folding carved legs with brass latches.", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": null, "val": 750.0, "pix": ["img/t7478.jpg", "img/t7479.jpg", "img/t7480.jpg"]}, {"n": "Computer Desk w/Hutch", "room": "Bedroom 1", "cat": "Home Furniture", "det": "", "cond": "Excellent", "yr": 2017, "src": "Office Depot", "price": 183.53, "val": null, "pix": ["img/p15.jpg"]}, {"n": "Queen Size Foam Mattress", "room": "Bedroom 1", "cat": "Home Furniture", "det": "", "cond": "", "yr": 2013, "src": "Costco", "price": 80.06, "val": null, "pix": []}, {"n": "27\" Sony TV", "room": "Bedroom 1", "cat": "Electronics", "det": "", "cond": "Excellent", "yr": 2016, "src": "Costco", "price": 328.79, "val": null, "pix": ["img/p27.jpg"]}, {"n": "Queen Size Bed", "room": "Bedroom 2", "cat": "Home Furniture", "det": "", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": null, "val": null, "pix": ["img/p20.jpg", "img/p18.jpg"]}, {"n": "Bedside Linen Storage", "room": "Bedroom 2", "cat": "Home Furniture", "det": "", "cond": "", "yr": 2017, "src": "Ross Dress 4 Less", "price": 43.72, "val": null, "pix": ["img/p19.jpg"]}, {"n": "Night Stands (2)", "room": "Bedroom 2", "cat": "Home Furniture", "det": "2 & 3 Drawers", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": null, "val": null, "pix": ["img/p17.jpg", "img/p18.jpg"]}, {"n": "Storage Racks A B & C [6x4x2] (4)", "room": "Bedroom 3", "cat": "Home Equipment", "det": "", "cond": "Excellent", "yr": 2019, "src": "Costco", "price": 1399.96, "val": null, "pix": ["img/p21.jpg", "img/p23.jpg"]}, {"n": "Rowing Machine", "room": "Bedroom 3", "cat": "Exercise Equipment", "det": "", "cond": "Excellent", "yr": 2024, "src": "Gift", "price": 479.99, "val": null, "pix": ["img/p22.jpg"]}, {"n": "Trampoline", "room": "Bedroom 3", "cat": "Exercise Equipment", "det": "", "cond": "Excellent", "yr": 2008, "src": "", "price": 80.0, "val": null, "pix": ["img/p21.jpg", "img/p22.jpg"]}, {"n": "Computer Desk & Chair", "room": "Bedroom 3", "cat": "Home Furniture", "det": "White Wood", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": 254.0, "val": null, "pix": ["img/p14.jpg"]}, {"n": "Metal Shoe Rack & Leather Seat", "room": "Foyer", "cat": "Home Furniture", "det": "", "cond": "Excellent", "yr": 2023, "src": "Ross Dress 4 Less", "price": 90.0, "val": null, "pix": ["img/p25.jpg"]}, {"n": "GE SxS Fridge", "room": "Garage", "cat": "Home Equipment", "det": "", "cond": "New", "yr": 2017, "src": "Costco", "price": 1599.0, "val": null, "pix": ["img/p32.jpg"]}, {"n": "15 CU Ft Freezer", "room": "Garage", "cat": "Home Equipment", "det": "", "cond": "Excellent", "yr": 2009, "src": "Gift", "price": 479.99, "val": null, "pix": ["img/p32.jpg"]}, {"n": "Storage Racks A & B [6x4x2] (6)", "room": "Garage", "cat": "Home Equipment", "det": "", "cond": "New", "yr": 2007, "src": "Costco", "price": 2099.94, "val": null, "pix": ["img/p30.jpg", "img/p29.jpg"]}, {"n": "Metal Storage Racks [4x2x6] (3)", "room": "Garage", "cat": "Home Equipment", "det": "", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": null, "val": null, "pix": ["img/p31.jpg"]}, {"n": "Cursor Elliptical Machine", "room": "Garage", "cat": "Exercise Equipment", "det": "Rec'd May 2026", "cond": "New", "yr": 2026, "src": "Gift", "price": 87.59, "val": null, "pix": []}, {"n": "14Ft Utility Ladder", "room": "Garage", "cat": "Home Equipment", "det": "", "cond": "Excellent", "yr": 2022, "src": "Home Depot", "price": 215.38, "val": null, "pix": ["img/p35.jpg"]}, {"n": "1750 PSI Pressure Washer (Electric)", "room": "Garage", "cat": "Home Equipment", "det": "", "cond": "Excellent", "yr": 2016, "src": "Harbor Freight Tools", "price": 125.0, "val": null, "pix": ["img/p38.jpg"]}, {"n": "50 Ft Drain Cleaner", "room": "Garage", "cat": "Home Equipment", "det": "HydroStar", "cond": "Excellent", "yr": 2017, "src": "Home Depot", "price": 299.0, "val": null, "pix": ["img/p37.jpg"]}, {"n": "12 Gal RIDGID WetDry ShopVac (2)", "room": "Garage", "cat": "Home Equipment", "det": "", "cond": "Excellent", "yr": 2016, "src": "Home Depot", "price": 209.06, "val": null, "pix": ["img/p36.jpg", "img/p39.jpg"]}, {"n": "800-lb Hand Truck", "room": "Garage", "cat": "Home Equipment", "det": "Milwaukee", "cond": "", "yr": 2010, "src": "Home Depot", "price": 129.0, "val": null, "pix": ["img/p40.jpg"]}, {"n": "Samsung SxS Fridge", "room": "Kitchen", "cat": "Home Furniture", "det": "", "cond": "New", "yr": 2022, "src": "Costco", "price": 1646.91, "val": null, "pix": ["img/p43.jpg"]}, {"n": "8 Ft Dining Table (6 Chairs)", "room": "Kitchen", "cat": "Home Furniture", "det": "WoodBriar by DREXEL; 2 Removable Leaves", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": null, "val": 650.0, "pix": ["img/p42.jpg"]}, {"n": "Book Shelf (6 Shelves)", "room": "Kitchen", "cat": "Home Furniture", "det": "Dual Sided", "cond": "Excellent", "yr": 2008, "src": "", "price": null, "val": null, "pix": ["img/p41.jpg"]}, {"n": "Glass Display Frame", "room": "Kitchen", "cat": "Home Furniture", "det": "", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": null, "val": null, "pix": ["img/p45.jpg"]}, {"n": "Washer", "room": "Laundry Room", "cat": "Home Equipment", "det": "Kenmore 4.5 CuFt", "cond": "Excellent", "yr": 2024, "src": "Lowes", "price": 586.0, "val": null, "pix": ["img/p80.jpg"]}, {"n": "GE Dryer", "room": "Laundry Room", "cat": "Home Equipment", "det": "GE 7.5 CuFt", "cond": "", "yr": 2019, "src": "Gift", "price": 538.0, "val": null, "pix": ["img/p80.jpg"]}, {"n": "Dell Computer w/ Philips 24\" Monitor", "room": "Living Room", "cat": "Electronics", "det": "T3500", "cond": "New", "yr": 2021, "src": "TekBoost", "price": 325.0, "val": null, "pix": ["img/pdell.jpg"]}, {"n": "Computer Book Shelf", "room": "Living Room", "cat": "Home Furniture", "det": "", "cond": "", "yr": 2008, "src": "", "price": 45.0, "val": null, "pix": []}, {"n": "4 & 6-Shelf Book Case (2)", "room": "Living Room", "cat": "Home Furniture", "det": "", "cond": "Excellent", "yr": 2008, "src": "Gift", "price": null, "val": null, "pix": ["img/p16.jpg"]}, {"n": "Sony Bravia 5K 65\" TV", "room": "Living Room", "cat": "Electronics", "det": "Speakers shown in the photo are listed separately.", "cond": "Excellent", "yr": 2015, "src": "Gift", "price": 1599.0, "val": 1500.0, "pix": ["img/p55.jpg"]}, {"n": "Glass Side Table (83\" x 20\")", "room": "Living Room", "cat": "Home Furniture", "det": "", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": 175.0, "val": 175.0, "pix": ["img/p57.jpg"]}, {"n": "3-Seat Sofa (2)", "room": "Living Room", "cat": "Home Furniture", "det": "White", "cond": "Excellent", "yr": 2023, "src": "Costco", "price": 2600.38, "val": 2000.0, "pix": ["img/p52.jpg", "img/p53.jpg"]}, {"n": "Glass Desk (62\" x 30\") (3)", "room": "Living Room", "cat": "Home Furniture", "det": "", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": null, "val": 1050.0, "pix": ["img/p60.jpg", "img/p78.jpg"]}, {"n": "Computer Chairs (2)", "room": "Living Room", "cat": "Home Furniture", "det": "", "cond": "New", "yr": 2009, "src": "", "price": 540.0, "val": 540.0, "pix": ["img/p71.jpg"]}, {"n": "28\" Bose Speakers (2)", "room": "Living Room", "cat": "Home Furniture", "det": "The two tall speakers on either side, under the TV.", "cond": "", "yr": 1999, "src": "", "price": 325.0, "val": null, "pix": ["img/p55.jpg"]}, {"n": "20\" Speakers (2)", "room": "Living Room", "cat": "Home Furniture", "det": "One is the wood speaker in the middle, under the clock. The second is hidden behind it and not visible in the photo.", "cond": "", "yr": 1999, "src": "", "price": 325.0, "val": null, "pix": ["img/p55.jpg"]}, {"n": "ELMO HP Z640 w/ 24\" & 27\" Sceptre Monitors", "room": "Living Room", "cat": "Electronics", "det": "24GB RAM, DVD drive, 1TB SSD + 5TB hard drive; monitors: 24\" and 27\" Sceptre, HDMI, 75Hz", "cond": "Computer used; monitors excellent", "yr": 2024, "src": "TekBoost", "price": 887.94, "val": null, "pix": ["img/pelmo_set.jpg", "img/p67.jpg", "img/p68.jpg", "img/p64.jpg"]}, {"n": "HERO HPZ420", "room": "Living Room", "cat": "Electronics", "det": "16GB RAM, DVD drive, 255GB SSD + 3TB hard drive", "cond": "Used", "yr": 2023, "src": "TekBoost", "price": 284.0, "val": null, "pix": ["img/p66.jpg"]}, {"n": "27\" Monitor Sceptre HDMI 75", "room": "Living Room", "cat": "Electronics", "det": "", "cond": "Excellent", "yr": 2023, "src": "Amazon", "price": 319.0, "val": null, "pix": ["img/psceptre27.jpg"]}, {"n": "Dell OptiFlex T3500 Computer w/ Philips 24\" Monitor", "room": "Living Room", "cat": "Electronics", "det": "16GB RAM, DVD drive, 500GB SSD + 1TB hard drive", "cond": "Used", "yr": 2021, "src": "TekBoost", "price": 323.24, "val": null, "pix": ["img/poptiflex_pc.jpg", "img/poptiflex_set.jpg"]}, {"n": "24\" Monitor", "room": "Living Room", "cat": "Electronics", "det": "", "cond": "Used", "yr": 2021, "src": "TekBoost", "price": 180.0, "val": null, "pix": ["img/pphil24.jpg", "img/poptiflex_set.jpg"]}, {"n": "MONA HP Z420", "room": "Living Room", "cat": "Electronics", "det": "16GB RAM, DVD drive, 255GB SSD + 4TB + 3TB + 3TB hard drives", "cond": "Used", "yr": 2022, "src": "TekBoost", "price": 364.0, "val": null, "pix": ["img/p65.jpg"]}, {"n": "27\" Monitor:Sansui HDMI 75", "room": "Living Room", "cat": "Electronics", "det": "", "cond": "Excellent", "yr": 2021, "src": "", "price": 254.0, "val": null, "pix": ["img/p62.jpg"]}, {"n": "Octagonal End Tables (2)", "room": "Living Room", "cat": "Home Furniture", "det": "Wood (Teak)", "cond": "Excellent", "yr": 2018, "src": "Ross Dress 4 Less", "price": 95.0, "val": null, "pix": ["img/p59.jpg", "img/p70.jpg"]}, {"n": "Floor Lamp (Reading)", "room": "Living Room", "cat": "Home Furniture", "det": "", "cond": "Excellent", "yr": 2008, "src": "", "price": 54.0, "val": null, "pix": ["img/p72.jpg"]}, {"n": "Floor Lamp (Dimmable)", "room": "Living Room", "cat": "Home Furniture", "det": "Various Models", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": 280.0, "val": 125.0, "pix": ["img/p69.jpg"]}, {"n": "Recliner", "room": "Living Room", "cat": "Home Furniture", "det": "FLEXISPOT XRC2 360° Swivel Rocker", "cond": "New", "yr": 2026, "src": "Amazon", "price": 281.69, "val": 282.0, "pix": ["img/p79.jpg"]}, {"n": "Lounge Chair (Wicker) w/ Foot Stool", "room": "Back Patio", "cat": "Home Furniture", "det": "Palecek (San Francisco) woven rattan lounge chair with matching footstool; original Palecek tag still attached. Includes burgundy velvet seat and back cushions.", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": null, "val": 485.0, "pix": ["img/w7474.jpg", "img/w7473.jpg", "img/w7471.jpg", "img/w7472.jpg"]}, {"n": "Patio Glass Table w/Wrought Iron Base", "room": "Back Patio", "cat": "Home Furniture", "det": "", "cond": "Excellent", "yr": 2019, "src": "Gift", "price": null, "val": 425.0, "pix": ["img/p84.jpg"]}, {"n": "Arm Chair (Padded) (4)", "room": "Back Patio", "cat": "Home Furniture", "det": "", "cond": "", "yr": 1999, "src": "Gift", "price": null, "val": 200.0, "pix": ["img/p86.jpg", "img/p88.jpg"]}, {"n": "Plastic Lawn Chair (4) & Table", "room": "Back Patio", "cat": "Home Furniture", "det": "", "cond": "", "yr": 2019, "src": "Costco", "price": null, "val": 50.0, "pix": []}, {"n": "Kimchi: By Florence C & Helen C Lee", "room": "Garage", "cat": "Cook Books", "det": "Published and ready for Distribution", "cond": "ShrinkWrapped", "yr": null, "src": "", "price": 15.0, "val": 15000.0, "pix": []}];
+const order=['Antiques','Living Room','Kitchen','Laundry Room','Foyer','Bedroom 1','Bedroom 2','Bedroom 3','Garage','Back Patio'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>v==null?'':'$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const pieces=n=>{const m=n.match(/\((\d+)\)/g);return m?+m[m.length-1].replace(/\D/g,''):1};
+const rooms=order.filter(r=>D.some(d=>d.room===r));
+document.getElementById('sLines').textContent=D.length;
+document.getElementById('sRooms').textContent=rooms.length;
+document.getElementById('sPieces').textContent=D.reduce((a,d)=>a+pieces(d.n),0);
+let room='All';
+const chips=document.getElementById('chips'),q=document.getElementById('q'),list=document.getElementById('list');
+function drawChips(){chips.innerHTML=['All',...rooms].map(r=>`<button class="chip" aria-pressed="${r===room}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}
+function row(d){
+  const bought=[d.yr,d.src].filter(Boolean).join(' · ');
+  const k=D.indexOf(d);const ph=d.pix.length?`<button data-k="${k}" aria-label="View photos of ${esc(d.n)}"><img src="${esc(d.pix[0])}" alt="${esc(d.n)}" loading="lazy">${d.pix.length>1?`<span>${d.pix.length}</span>`:''}</button>`:'<i>No photo</i>';
+  return `<tr><td class="ph">${ph}</td><td class="n">${esc(d.n)}</td><td class="det">${esc([d.det,d.cat].filter(Boolean).join(' — '))}</td><td>${esc(d.cond)}</td><td>${esc(bought)}</td><td class="num">${money(d.price)}</td><td class="num">${money(d.val)}</td></tr>`}
+function card(d){const k=D.indexOf(d);
+  return `<article class="card"><button class="big" data-k="${k}" data-i="0" aria-label="View photos of ${esc(d.n)}"><img src="${esc(d.pix[0])}" alt="${esc(d.n)}" loading="lazy"></button>${d.pix.length>1?`<div class="thumbs">${d.pix.slice(1).map((p,i)=>`<button data-k="${k}" data-i="${i+1}" aria-label="Close-up ${i+1} of ${esc(d.n)}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<div class="cb"><h3>${esc(d.n)}</h3><p>${esc(d.det)}</p>${d.val?`<p class="v">Est. value ${money(d.val)}</p>`:''}<span>${d.pix.length} photo${d.pix.length>1?'s':''} · tap to enlarge</span></div></article>`}
+function draw(){
+  const t=q.value.trim().toLowerCase();
+  const hit=d=>(room==='All'||d.room===room)&&(!t||[d.n,d.det,d.cat,d.cond,d.src,d.room].join(' ').toLowerCase().includes(t));
+  const html=rooms.map(r=>{const rs=D.filter(d=>d.room===r&&hit(d));if(!rs.length)return'';
+    if(r==='Antiques')return `<section class="ant" id="antiques"><h2>Antiques<small>Korean cultural antiques · ${rs.length} listing${rs.length>1?'s':''}</small></h2><div class="cards">${rs.map(card).join('')}</div></section>`;
+    return `<section class="room" id="${r.replace(/\W+/g,'-').toLowerCase()}"><h2>${esc(r)}<small>${rs.length} listing${rs.length>1?'s':''}</small></h2><table class="stack"><thead><tr><th>Photo</th><th>Item</th><th>Details</th><th>Condition</th><th>Bought</th><th class="num">Paid</th><th class="num">Est. value</th></tr></thead><tbody>${rs.map(row).join('')}</tbody></table></section>`}).join('');
+  list.innerHTML=html||'<p class="empty">No items match that search.</p>'}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;room=b.dataset.r;drawChips();draw()});
+q.addEventListener('input',draw);
+const box=document.getElementById('box'),bi=document.getElementById('bi'),bc=document.getElementById('bc');let cur=null,ix=0;
+function show(){bi.src=cur.pix[ix];bi.alt=cur.n;bc.textContent=cur.n+(cur.pix.length>1?`  (${ix+1} of ${cur.pix.length})`:'');document.getElementById('bp').hidden=document.getElementById('bn').hidden=cur.pix.length<2}
+list.addEventListener('click',e=>{const b=e.target.closest('.ph button,.card button');if(!b)return;cur=D[+b.dataset.k];ix=+(b.dataset.i||0);show();box.classList.add('on');document.getElementById('bx').focus()});
+const step=s=>{ix=(ix+s+cur.pix.length)%cur.pix.length;show()};
+document.getElementById('bp').onclick=()=>step(-1);document.getElementById('bn').onclick=()=>step(1);
+const close=()=>box.classList.remove('on');document.getElementById('bx').onclick=close;box.addEventListener('click',e=>{if(e.target===box)close()});
+document.addEventListener('keydown',e=>{if(!box.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&cur.pix.length>1)step(1);if(e.key==='ArrowLeft'&&cur.pix.length>1)step(-1)});
+drawChips();draw();
+}
+</script>
+</body>
+</html>

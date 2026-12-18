@@ -120,11 +120,41 @@
       "destination": "/landing.html"
     },
     {
+      "source": "/estate",
+      "destination": "/estate/index.html"
+    },
+    {
+      "source": "/Estate",
+      "destination": "/estate/index.html"
+    },
+    {
+      "source": "/estate/",
+      "destination": "/estate/index.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
+    {
+      "source": "/estate(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, noimageindex"
+        }
+      ]
+    },
+    {
+      "source": "/Estate(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, noimageindex"
+        }
+      ]
+    },
     {
       "source": "/workplaceharassment(.*)",
       "headers": [
