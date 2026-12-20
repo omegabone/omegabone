@@ -87,10 +87,11 @@ td.ph{width:112px}
 @media(max-width:600px){td.ph{width:auto}.ph img,.ph i{width:100%;height:auto;aspect-ratio:4/3}.ph i{display:none}}
 .empty{padding:40px;text-align:center;color:var(--mut)}
 footer{color:var(--mut);font-size:14px;padding:0 0 40px}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px}.dl button{font:inherit;font-weight:600;font-size:16px;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--acc);color:#fff;cursor:pointer}.dl button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.dl span{color:var(--mut);font-size:14px}
 @media(max-width:600px){td.num{text-align:start}}
 </style>
 <div class="box" id="box" role="dialog" aria-modal="true" aria-label="Photo"><img id="bi" alt=""><p id="bc"></p><nav><button id="bp">Previous</button><button id="bn">Next</button><button id="bx">Close</button></nav></div>
-<main><div class="wrap" id="list"></div></main>
+<main><div class="wrap" id="list"></div><div class="wrap dl"><button id="xl" type="button">Download all items (Excel)</button><span id="xlm" role="status"></span></div></main>
 
 <script>
 {
@@ -128,6 +129,13 @@ const step=s=>{ix=(ix+s+cur.pix.length)%cur.pix.length;show()};
 document.getElementById('bp').onclick=()=>step(-1);document.getElementById('bn').onclick=()=>step(1);
 const close=()=>box.classList.remove('on');document.getElementById('bx').onclick=close;box.addEventListener('click',e=>{if(e.target===box)close()});
 document.addEventListener('keydown',e=>{if(!box.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&cur.pix.length>1)step(1);if(e.key==='ArrowLeft'&&cur.pix.length>1)step(-1)});
+document.getElementById('xl').onclick=async()=>{const m=document.getElementById('xlm');m.textContent='Preparing…';
+ try{const load=u=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=u;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});if(!window.XLSX)await load('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js').catch(()=>load('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'));
+ const rows=rooms.flatMap(r=>D.filter(d=>d.room===r)).map(d=>({'Room':d.room,'Item':d.n,'Quantity':pieces(d.n),'Details':d.det||'','Category':d.cat||'','Condition':d.cond||'','Year bought':d.yr??'','Bought from':d.src||'','Paid ($)':d.price??'','Est. value ($)':d.val??'','Photos':d.pix.length}));
+ const ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=[14,40,9,60,20,16,11,20,10,13,8].map(w=>({wch:w}));ws['!autofilter']={ref:ws['!ref']};
+ rows.forEach((_,i)=>{for(const c of ['I','J']){const x=ws[c+(i+2)];if(x&&x.t==='n')x.z='$#,##0.00'}});
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Inventory');XLSX.writeFile(wb,'Estate sale inventory.xlsx');m.textContent=''}
+ catch(e){m.textContent='Download failed. Please check your connection and try again.'}};
 drawChips();draw();
 }
 </script>
