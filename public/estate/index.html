@@ -42,13 +42,13 @@ header p{margin:0;color:#c9c3bb;max-width:62ch}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .bar input{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink)}
 .bar input:focus,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 100%}
+.row2{display:flex;gap:6px;align-items:center;flex:1 1 100%}.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto}.xl{flex:none;font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 14px;border:0;border-radius:20px;background:var(--acc);color:#fff;cursor:pointer}.xl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}#xlm{font-size:14px;color:var(--mut)}#xlm:empty{display:none}
 .chip{flex:none;font:inherit;font-size:14px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--pan);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <div class="bar"><div class="wrap">
 <input id="q" type="search" placeholder="Search items, brands, details…" aria-label="Search items">
-<div class="chips" id="chips" role="toolbar" aria-label="Filter by room"></div>
+<div class="row2"><button id="xl" class="xl" type="button">Download Excel</button><div class="chips" id="chips" role="toolbar" aria-label="Filter by room"></div></div><span id="xlm" role="status"></span>
 </div></div>
 
 <style>
@@ -91,7 +91,7 @@ footer{color:var(--mut);font-size:14px;padding:0 0 40px}
 @media(max-width:600px){td.num{text-align:start}}
 </style>
 <div class="box" id="box" role="dialog" aria-modal="true" aria-label="Photo"><img id="bi" alt=""><p id="bc"></p><nav><button id="bp">Previous</button><button id="bn">Next</button><button id="bx">Close</button></nav></div>
-<main><div class="wrap" id="list"></div><div class="wrap dl"><button id="xl" type="button">Download all items (Excel)</button><span id="xlm" role="status"></span></div></main>
+<main><div class="wrap" id="list"></div></main>
 
 <script>
 {
