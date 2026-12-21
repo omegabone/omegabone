@@ -36,6 +36,9 @@
   .app p.desc { margin: 0; color: var(--dim); font-size: .94rem; line-height: 1.55; }
   .app .go { margin-left: auto; align-self: center; white-space: nowrap; display: inline-block; text-decoration: none; font-weight: 600; font-size: .95rem; padding: .6rem 1.15rem; border-radius: 10px; background: var(--accent); color: var(--btn-text); }
   .app .go:hover { background: var(--bright); }
+  .app .go.soon { position: relative; cursor: default; }
+  .app .go .peek { display: none; position: absolute; right: 0; top: calc(100% + 10px); width: 380px; max-width: 80vw; border-radius: 12px; border: 1px solid var(--accent); box-shadow: 0 18px 40px rgba(0,0,0,.55); z-index: 10; }
+  .app .go.soon:hover .peek, .app .go.soon:focus .peek { display: block; }
   .app .note { margin: 0; font-size: .85rem; color: var(--slate-dim); }
   .o { --accent: #E5A93C; --bright: #F2C66D; --btn-text: #191204; }
   .h { --accent: #22C55E; --bright: #4ADE80; --btn-text: #052E16; }
@@ -90,7 +93,7 @@
       <div class="app-top">
         <div class="tile"><img src="/birdsong/icon-d.png" alt="Doves icon"></div>
         <div><h2>Doves</h2><p class="what">Story Editor</p></div>
-        <a class="go" href="/doves">Open Doves</a>
+        <span class="go soon" tabindex="0">Coming Soon<img class="peek" src="/birdsong/doves-preview.jpg" alt="Doves: the Come With Me story map" loading="lazy"></span>
       </div>
       <p class="desc">Inspired by the visionary world-building of Purple Rain, Doves is the sanctuary for your living mythology. Gather your chapters, reflections, and recurring motifs into a cohesive arc that transcends linear time. Here, the Come With Me album suite, your vocal coaching evolution, and your visual transmissions converge, helping you claim your voice, embody your gift, and leave an enduring legacy across space and time.</p>
     </section>
