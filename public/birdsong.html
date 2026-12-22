@@ -36,8 +36,9 @@
   .app p.desc { margin: 0; color: var(--dim); font-size: .94rem; line-height: 1.55; }
   .app .go { margin-left: auto; align-self: center; white-space: nowrap; display: inline-block; text-decoration: none; font-weight: 600; font-size: .95rem; padding: .6rem 1.15rem; border-radius: 10px; background: var(--accent); color: var(--btn-text); }
   .app .go:hover { background: var(--bright); }
-  .app .go.soon { position: relative; cursor: default; }
-  .app .go .peek { display: none; position: absolute; right: 0; top: calc(100% + 10px); width: 380px; max-width: 80vw; border-radius: 12px; border: 1px solid var(--accent); box-shadow: 0 18px 40px rgba(0,0,0,.55); z-index: 10; }
+  .app .go.soon { position: relative; cursor: default; background: var(--btn-text); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .app .go.soon:hover { background: var(--btn-text); color: var(--bright); }
+  .app .go .peek { display: none; position: absolute; right: 0; top: calc(100% + 10px); width: 340px; max-width: 80vw; border-radius: 12px; border: 1px solid var(--accent); box-shadow: 0 18px 40px rgba(0,0,0,.55); z-index: 10; pointer-events: none; }
   .app .go.soon:hover .peek, .app .go.soon:focus .peek { display: block; }
   .app .note { margin: 0; font-size: .85rem; color: var(--slate-dim); }
   .o { --accent: #E5A93C; --bright: #F2C66D; --btn-text: #191204; }
@@ -66,7 +67,7 @@
       <div class="app-top">
         <div class="tile"><img src="/birdsong/icon-o.png" alt="Ornithology icon"></div>
         <div><h2>Ornithology</h2><p class="what">Vocal Analyzer</p></div>
-        <a class="go" href="/ornithology">Open Ornithology</a>
+        <span class="go soon" tabindex="0">Coming Soon<img class="peek" src="/birdsong/ornithology-preview.jpg" alt="Ornithology: Navigate with Come With Me loaded" loading="lazy"></span>
       </div>
       <p class="desc">Your voice is the instrument of your awakening. Ornithology reveals the sacred geometry of your sound, aligning your vibration with your highest creative potential. Through real-time vocal analysis, you uncover hidden registers, clear energetic resistance, and embody your true resonance, opening the doorway to deeper mastery through personalized vocal coaching and the vibrational blueprint of the Come With Me album suite.</p>
     </section>
@@ -75,7 +76,7 @@
       <div class="app-top">
         <div class="tile"><img src="/birdsong/icon-h.png" alt="HummingBird icon"></div>
         <div><h2>HummingBird</h2><p class="what">Video Editor</p></div>
-        <a class="go" href="/hummingbird">Open HummingBird</a>
+        <span class="go soon" tabindex="0">Coming Soon<img class="peek" src="/birdsong/hummingbird-preview.jpg" alt="HummingBird: Long Form podcast editor" loading="lazy"></span>
       </div>
       <p class="desc">Born from the pulse of Cuba, where the Come With Me journey begins, Hummingbird moves with effortless agility, precision, and untamed grace. Like the hummingbird suspended in pure frequency, this space empowers you to alchemize raw light, time, and motion into a living visual transmission. By uniting vocal coaching, the narrative current of the Come With Me suite, and intuitive editing, you strip away the static so your soul’s true rhythm is seen and felt.</p>
     </section>
@@ -84,7 +85,7 @@
       <div class="app-top">
         <div class="tile"><img src="/birdsong/icon-s.png" alt="Sparrow icon"></div>
         <div><h2>Sparrow</h2><p class="what">Video Publisher</p></div>
-        <a class="go" href="/sparrow">Open Sparrow</a>
+        <span class="go soon" tabindex="0">Coming Soon<img class="peek" src="/birdsong/sparrow-preview.jpg" alt="Sparrow: the video Queue" loading="lazy"></span>
       </div>
       <p class="desc">Your frequency is meant to be heard across the collective. Sparrow is the sacred portal for projecting your sovereign presence into the world with fearless clarity. It stages and transmits your finished creations, weaving the transformative resonance of the Come With Me suite and the authority cultivated in vocal coaching into a signal that reaches everyone tuned to receive your gift.</p>
     </section>
@@ -93,7 +94,7 @@
       <div class="app-top">
         <div class="tile"><img src="/birdsong/icon-d.png" alt="Doves icon"></div>
         <div><h2>Doves</h2><p class="what">Story Editor</p></div>
-        <span class="go soon" tabindex="0">Coming Soon<img class="peek" src="/birdsong/doves-preview.jpg" alt="Doves: the Come With Me story map" loading="lazy"></span>
+        <span class="go soon" tabindex="0">Coming Soon<img class="peek" src="/birdsong/doves-preview.jpg" alt="Doves: the story Timeline" loading="lazy"></span>
       </div>
       <p class="desc">Inspired by the visionary world-building of Purple Rain, Doves is the sanctuary for your living mythology. Gather your chapters, reflections, and recurring motifs into a cohesive arc that transcends linear time. Here, the Come With Me album suite, your vocal coaching evolution, and your visual transmissions converge, helping you claim your voice, embody your gift, and leave an enduring legacy across space and time.</p>
     </section>
