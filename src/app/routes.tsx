@@ -5,6 +5,7 @@ const Music33Page        = lazy(() => import("./pages/Music33Page").then(m => ({
 const AboutPage          = lazy(() => import("./pages/AboutPage").then(m => ({ default: m.AboutPage })));
 const Learn2SingPage     = lazy(() => import("./pages/Learn2SingPage").then(m => ({ default: m.Learn2SingPage })));
 const ComeWithMePage     = lazy(() => import("./pages/ComeWithMePage").then(m => ({ default: m.ComeWithMePage })));
+const ComeWithMePreviewPage = lazy(() => import("./pages/ComeWithMePreviewPage").then(m => ({ default: m.ComeWithMePreviewPage })));
 const BlogPage           = lazy(() => import("./pages/BlogPage").then(m => ({ default: m.BlogPage })));
 const BlogPostPage       = lazy(() => import("./pages/BlogPostPage").then(m => ({ default: m.BlogPostPage })));
 const BlogspotPostPage   = lazy(() => import("./pages/BlogspotPostPage").then(m => ({ default: m.BlogspotPostPage })));
@@ -67,7 +68,8 @@ export const router = createBrowserRouter([
   { path: "/about",                             Component: wrap(AboutPage) },
   { path: "/Music_Room_33",                     Component: wrap(Music33Page) },
   { path: "/Vocal_Mastery",              Component: wrap(Learn2SingPage) },
-  { path: "/Come_with_Me",                         Component: wrap(ComeWithMePage) },
+  { path: "/Come_with_Me",                         Component: wrap(ComeWithMePreviewPage) },
+  { path: "/cwm-preview",                          Component: wrap(ComeWithMePreviewPage) },
   { path: "/contact",                           Component: wrap(ContactPage) },
   { path: "/Learn_2_Sing",                        Component: wrap(VocalPresencePage) },
   { path: "/Learn_2_Sing/blog",                   Component: wrap(BlogPage) },
