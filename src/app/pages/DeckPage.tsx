@@ -200,7 +200,10 @@ export function DeckPage() {
 
         {/* Filter Bar */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-14">
-          <button className={pillClass(albumFilter === "all")} onClick={() => setAlbumFilter("all")}>
+          <button
+            className={pillClass(albumFilter === "all" && elementFilter === "all")}
+            onClick={() => { setAlbumFilter("all"); setElementFilter("all"); }}
+          >
             All Albums ({totalLocked}/{DECK_CARDS.length})
           </button>
           {ALBUMS.map((a) => {
@@ -209,8 +212,8 @@ export function DeckPage() {
             return (
               <button
                 key={a.key}
-                className={pillClass(albumFilter === a.key)}
-                onClick={() => setAlbumFilter(a.key)}
+                className={pillClass(albumFilter === a.key && elementFilter === "all")}
+                onClick={() => { setAlbumFilter(a.key); setElementFilter("all"); }}
               >
                 {a.key} ({done}/{cards.length})
               </button>
@@ -222,25 +225,80 @@ export function DeckPage() {
           <button className={pillClass(elementFilter === "all")} onClick={() => setElementFilter("all")}>
             All Elements
           </button>
-          {(["Aether", "Air", "Water", "Earth", "Fire"] as ElementKey[]).map((el) => (
-            <button
-              key={el}
-              className={pillClass(elementFilter === el)}
-              onClick={() => setElementFilter(el)}
-            >
-              {el}
-            </button>
-          ))}
+          {(["Aether", "Air", "Water", "Earth", "Fire"] as ElementKey[]).map((el) => {
+            const generatedCount = DECK_CARDS.filter((c) => c.element === el && Boolean(c.src)).length;
+            return (
+              <button
+                key={el}
+                className={pillClass(elementFilter === el)}
+                onClick={() => {
+                  setElementFilter(el);
+                  setAlbumFilter("all");
+                }}
+              >
+                {el} ({generatedCount})
+              </button>
+            );
+          })}
         </div>
 
-        {/* Album Sections in Exact Track Order */}
+        {/* Elemental View: generated cards only across all albums */}
+        {elementFilter !== "all" ? (
+          (() => {
+            const elementCards = DECK_CARDS.filter(
+              (c) =>
+                Boolean(c.src) &&
+                c.element === elementFilter &&
+                (albumFilter === "all" || c.album === albumFilter)
+            );
+            if (elementCards.length === 0) {
+              return (
+                <p className="text-center text-sm text-[#f0ead8]/55 py-16">
+                  No generated {elementFilter} cards yet.
+                </p>
+              );
+            }
+            return (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 sm:gap-10">
+                {elementCards.map((card) => (
+                  <div
+                    key={card.id}
+                    onClick={() => setActiveCardId(card.id)}
+                    className="group flex flex-col items-center cursor-pointer"
+                  >
+                    <div className="relative w-full aspect-square flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03]">
+                      <img
+                        src={card.src}
+                        alt={`${card.arcana} — ${card.song}`}
+                        loading="lazy"
+                        className="w-full h-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)]"
+                      />
+                    </div>
+                    <div className="mt-3 text-center">
+                      <p className="text-[11px] tracking-[0.18em] uppercase text-[#ef4444]/90">
+                        {card.album} · {card.displayNum} · {card.arcana}
+                      </p>
+                      <p className="text-sm text-[#f0ead8] font-medium mt-0.5">
+                        {card.song}
+                      </p>
+                      {card.subtitle && (
+                        <p className="text-xs text-[#f0ead8]/50 mt-0.5">
+                          {card.subtitle}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            );
+          })()
+        ) : (
+        /* Album Sections in Exact Track Order (includes empty elemental frames for upcoming cards) */
         <div className="space-y-16">
           {visibleAlbums.map((albumMeta) => {
-            const albumCards = DECK_CARDS.filter((c) => {
-              if (c.album !== albumMeta.key) return false;
-              if (elementFilter !== "all" && c.element !== elementFilter) return false;
-              return true;
-            }).sort((a, b) => a.order - b.order);
+            const albumCards = DECK_CARDS.filter((c) => c.album === albumMeta.key).sort(
+              (a, b) => a.order - b.order
+            );
 
             if (albumCards.length === 0) return null;
 
@@ -318,6 +376,7 @@ export function DeckPage() {
             );
           })}
         </div>
+        )}
       </main>
 
       {/* Lightbox (for completed cards) */}
