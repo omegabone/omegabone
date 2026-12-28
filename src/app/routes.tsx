@@ -29,6 +29,7 @@ const MusicEducationLandingPage = lazy(() => import("./pages/MusicEducationLandi
 const FrequencyPage        = lazy(() => import("./pages/FrequencyPage").then(m => ({ default: m.FrequencyPage })));
 const HomePage             = lazy(() => import("./pages/HomePage").then(m => ({ default: m.HomePage })));
 const CourseVaultPage      = lazy(() => import("./pages/CourseVaultPage").then(m => ({ default: m.CourseVaultPage })));
+const DeckPage             = lazy(() => import("./pages/DeckPage").then(m => ({ default: m.DeckPage })));
 
 function PageLoader() {
   return <div className="page-loading" aria-label="Loading" />;
@@ -70,6 +71,8 @@ export const router = createBrowserRouter([
   { path: "/Vocal_Mastery",              Component: wrap(Learn2SingPage) },
   { path: "/Come_with_Me",                         Component: wrap(ComeWithMePreviewPage) },
   { path: "/cwm-preview",                          Component: wrap(ComeWithMePreviewPage) },
+  { path: "/deck",                                 Component: wrap(DeckPage) },
+  { path: "/Deck",                                 Component: () => <Navigate to="/deck" replace /> },
   { path: "/contact",                           Component: wrap(ContactPage) },
   { path: "/Learn_2_Sing",                        Component: wrap(VocalPresencePage) },
   { path: "/Learn_2_Sing/blog",                   Component: wrap(BlogPage) },
