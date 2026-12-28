@@ -3,211 +3,178 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { SiteHeader } from "../components/SiteHeader";
 import { Footer } from "../components/Footer";
 
-type AlbumFilter = "all" | "CWM1" | "CWM2";
-type ElementFilter = "all" | "Aether" | "Air" | "Water";
+type AlbumKey = "CWM1" | "CWM2" | "CWM3" | "CWM4";
+type AlbumFilter = "all" | AlbumKey;
+type ElementKey = "Aether" | "Air" | "Water" | "Earth" | "Fire";
+type ElementFilter = "all" | ElementKey;
 
 interface DeckCard {
   id: string;
-  album: "CWM1" | "CWM2";
-  element: "Aether" | "Air" | "Water";
+  album: AlbumKey;
+  order: number;
+  displayNum: string;
+  element: ElementKey;
   arcana: string;
   song: string;
-  location: string;
-  src: string;
+  subtitle?: string;
+  src?: string; // present when locked; otherwise renders empty elemental frame
 }
 
-const DECK_CARDS: DeckCard[] = [
-  // CWM1 — Come With Me (10 of 10 Locked)
-  {
-    id: "cwm1-00",
-    album: "CWM1",
-    element: "Aether",
-    arcana: "0 · The Fool",
-    song: "Beautiful",
-    location: "Santa Monica",
-    src: "/deck/cwm1-00-fool.webp",
-  },
-  {
-    id: "cwm1-01",
-    album: "CWM1",
-    element: "Aether",
-    arcana: "VI · The Lovers",
-    song: "One",
-    location: "Las Vegas",
-    src: "/deck/cwm1-01-lovers.webp",
-  },
-  {
-    id: "cwm1-02",
-    album: "CWM1",
-    element: "Aether",
-    arcana: "III · The Empress",
-    song: "Top of the World",
-    location: "Düsseldorf",
-    src: "/deck/cwm1-02-empress.webp",
-  },
-  {
-    id: "cwm1-03",
-    album: "CWM1",
-    element: "Aether",
-    arcana: "XIII · Death",
-    song: "The Beast",
-    location: "Nierstein",
-    src: "/deck/cwm1-03-death.webp",
-  },
-  {
-    id: "cwm1-04",
-    album: "CWM1",
-    element: "Aether",
-    arcana: "XVIII · The Moon",
-    song: "I Am",
-    location: "Frankfurt",
-    src: "/deck/cwm1-04-moon.webp",
-  },
-  {
-    id: "cwm1-05",
-    album: "CWM1",
-    element: "Air",
-    arcana: "Six of Swords",
-    song: "Mirror",
-    location: "Seoul",
-    src: "/deck/cwm1-05-six-swords.webp",
-  },
-  {
-    id: "cwm1-06",
-    album: "CWM1",
-    element: "Water",
-    arcana: "Knight of Cups",
-    song: "Dreams",
-    location: "Tokyo",
-    src: "/deck/cwm1-06-knight-cups.webp",
-  },
-  {
-    id: "cwm1-07",
-    album: "CWM1",
-    element: "Aether",
-    arcana: "XII · The Hanged Man",
-    song: "Born Again",
-    location: "Lombok",
-    src: "/deck/cwm1-07-hanged-man.webp",
-  },
-  {
-    id: "cwm1-08",
-    album: "CWM1",
-    element: "Aether",
-    arcana: "XIX · The Sun",
-    song: "Light of GOD",
-    location: "Havana",
-    src: "/deck/cwm1-08-sun.webp",
-  },
-  {
-    id: "cwm1-09",
-    album: "CWM1",
-    element: "Water",
-    arcana: "Ten of Cups",
-    song: "Come With Me",
-    location: "MegaVerse",
-    src: "/deck/cwm1-09-ten-cups.webp",
-  },
+const FRAME_BY_ELEMENT: Record<ElementKey, string> = {
+  Aether: "/deck/frame-aether.webp",
+  Air: "/deck/frame-air.webp",
+  Water: "/deck/frame-water.webp",
+  Earth: "/deck/frame-earth.webp",
+  Fire: "/deck/frame-fire.webp",
+};
 
-  // CWM2 (6 of 13 Locked)
-  {
-    id: "cwm2-devil",
-    album: "CWM2",
-    element: "Aether",
-    arcana: "XV · The Devil",
-    song: "Rumplestiltskin",
-    location: "Hillcrest",
-    src: "/deck/cwm2-devil.webp",
-  },
-  {
-    id: "cwm2-werewolf",
-    album: "CWM2",
-    element: "Air",
-    arcana: "Five of Swords",
-    song: "Werewolf",
-    location: "Hillcrest",
-    src: "/deck/cwm2-werewolf-5-swords.webp",
-  },
-  {
-    id: "cwm2-vampire",
-    album: "CWM2",
-    element: "Air",
-    arcana: "Seven of Swords",
-    song: "Dracula",
-    location: "Hillcrest",
-    src: "/deck/cwm2-vampire-7-swords.webp",
-  },
-  {
-    id: "cwm2-fallen-angels",
-    album: "CWM2",
-    element: "Air",
-    arcana: "Nine of Swords",
-    song: "Kingdom of Fallen Angels",
-    location: "Hollywood",
-    src: "/deck/cwm2-fallen-angels-9-swords.webp",
-  },
-  {
-    id: "cwm2-zombies",
-    album: "CWM2",
-    element: "Water",
-    arcana: "Seven of Cups",
-    song: "Teachers (Zombies)",
-    location: "Hillcrest",
-    src: "/deck/cwm2-zombies-7-cups.webp",
-  },
-  {
-    id: "cwm2-foxcat",
-    album: "CWM2",
-    element: "Water",
-    arcana: "Nine of Cups",
-    song: "Close Friends (Fox & Cat)",
-    location: "Hillcrest",
-    src: "/deck/cwm2-foxcat-9-cups.webp",
-  },
+const ALBUMS: { key: AlbumKey; title: string; subtitle: string }[] = [
+  { key: "CWM1", title: "CWM 1 · Come With Me", subtitle: "10 Cards" },
+  { key: "CWM2", title: "CWM 2 · FairyTales", subtitle: "13 Cards" },
+  { key: "CWM3", title: "CWM 3 · Network", subtitle: "33 Cards" },
+  { key: "CWM4", title: "CWM 4 · Welcome to the MegaVerse", subtitle: "22 Cards" },
+];
+
+const DECK_CARDS: DeckCard[] = [
+  // ── CWM 1: Come With Me (10 of 10 Locked) ──
+  { id: "cwm1-00", album: "CWM1", order: 0, displayNum: "00", element: "Aether", arcana: "0 · The Fool", song: "Beautiful", subtitle: "Santa Monica", src: "/deck/cwm1-00-fool.webp" },
+  { id: "cwm1-01", album: "CWM1", order: 1, displayNum: "01", element: "Aether", arcana: "VI · The Lovers", song: "One Afternoon", subtitle: "Las Vegas", src: "/deck/cwm1-01-lovers.webp" },
+  { id: "cwm1-02", album: "CWM1", order: 2, displayNum: "02", element: "Aether", arcana: "III · The Empress", song: "Top of the World", subtitle: "Düsseldorf", src: "/deck/cwm1-02-empress.webp" },
+  { id: "cwm1-03", album: "CWM1", order: 3, displayNum: "03", element: "Aether", arcana: "XIII · Death", song: "The Beast", subtitle: "Nierstein", src: "/deck/cwm1-03-death.webp" },
+  { id: "cwm1-04", album: "CWM1", order: 4, displayNum: "04", element: "Aether", arcana: "XVIII · The Moon", song: "I Am", subtitle: "Frankfurt", src: "/deck/cwm1-04-moon.webp" },
+  { id: "cwm1-05", album: "CWM1", order: 5, displayNum: "05", element: "Air", arcana: "Six of Swords", song: "Mirror", subtitle: "Seoul", src: "/deck/cwm1-05-six-swords.webp" },
+  { id: "cwm1-06", album: "CWM1", order: 6, displayNum: "06", element: "Water", arcana: "Knight of Cups", song: "Dreams", subtitle: "Tokyo", src: "/deck/cwm1-06-knight-cups.webp" },
+  { id: "cwm1-07", album: "CWM1", order: 7, displayNum: "07", element: "Aether", arcana: "XII · The Hanged Man", song: "Born Again", subtitle: "Lombok", src: "/deck/cwm1-07-hanged-man.webp" },
+  { id: "cwm1-08", album: "CWM1", order: 8, displayNum: "08", element: "Aether", arcana: "XIX · The Sun", song: "Light of GOD", subtitle: "Havana", src: "/deck/cwm1-08-sun.webp" },
+  { id: "cwm1-09", album: "CWM1", order: 9, displayNum: "09", element: "Water", arcana: "Ten of Cups", song: "Come With Me", subtitle: "MegaVerse", src: "/deck/cwm1-09-ten-cups.webp" },
+
+  // ── CWM 2: FairyTales (6 of 13 Locked, exact album track order 1–13) ──
+  { id: "cwm2-01", album: "CWM2", order: 1, displayNum: "01", element: "Aether", arcana: "X · Wheel of Fortune", song: "School in China", subtitle: "Glass Palace" },
+  { id: "cwm2-02", album: "CWM2", order: 2, displayNum: "02", element: "Air", arcana: "Nine of Swords", song: "Kingdom of Fallen Angels", subtitle: "Hollywood", src: "/deck/cwm2-fallen-angels-9-swords.webp" },
+  { id: "cwm2-03", album: "CWM2", order: 3, displayNum: "03", element: "Fire", arcana: "Four of Wands", song: "The Fairy", subtitle: "Kathy" },
+  { id: "cwm2-04", album: "CWM2", order: 4, displayNum: "04", element: "Earth", arcana: "Ten of Pentacles", song: "Castle on the Hill", subtitle: "Hillcrest" },
+  { id: "cwm2-05", album: "CWM2", order: 5, displayNum: "05", element: "Aether", arcana: "XV · The Devil", song: "Rumplestiltskin", subtitle: "Hillcrest", src: "/deck/cwm2-devil.webp" },
+  { id: "cwm2-06", album: "CWM2", order: 6, displayNum: "06", element: "Air", arcana: "Seven of Swords", song: "Dracula", subtitle: "Vampire", src: "/deck/cwm2-vampire-7-swords.webp" },
+  { id: "cwm2-07", album: "CWM2", order: 7, displayNum: "07", element: "Air", arcana: "Five of Swords", song: "Werewolf", subtitle: "Hillcrest", src: "/deck/cwm2-werewolf-5-swords.webp" },
+  { id: "cwm2-08", album: "CWM2", order: 8, displayNum: "08", element: "Water", arcana: "Seven of Cups", song: "Teachers", subtitle: "Zombies", src: "/deck/cwm2-zombies-7-cups.webp" },
+  { id: "cwm2-09", album: "CWM2", order: 9, displayNum: "09", element: "Fire", arcana: "Five of Wands", song: "Wicked Queen", subtitle: "Mother & Sister" },
+  { id: "cwm2-10", album: "CWM2", order: 10, displayNum: "10", element: "Water", arcana: "Nine of Cups", song: "Close Friends", subtitle: "Fox & Cat", src: "/deck/cwm2-foxcat-9-cups.webp" },
+  { id: "cwm2-11", album: "CWM2", order: 11, displayNum: "11", element: "Air", arcana: "Ten of Swords", song: "The Long Winter", subtitle: "Winter Window" },
+  { id: "cwm2-12", album: "CWM2", order: 12, displayNum: "12", element: "Aether", arcana: "XVI · The Tower", song: "The Troll Bridge", subtitle: "Three Billy Goats Gruff" },
+  { id: "cwm2-13", album: "CWM2", order: 13, displayNum: "13", element: "Aether", arcana: "VIII · Strength", song: "Dragon", subtitle: "Restoration" },
+
+  // ── CWM 3: Network (0 of 33 Locked, exact album order 1–33) ──
+  { id: "cwm3-01", album: "CWM3", order: 1, displayNum: "01", element: "Aether", arcana: "VII · The Chariot", song: "Flight to Malaysia" },
+  { id: "cwm3-02", album: "CWM3", order: 2, displayNum: "02", element: "Aether", arcana: "XIV · Temperance", song: "13th Floor" },
+  { id: "cwm3-03", album: "CWM3", order: 3, displayNum: "03", element: "Water", arcana: "Three of Cups", song: "Breakfast Table", subtitle: "Breakfast Crew" },
+  { id: "cwm3-04", album: "CWM3", order: 4, displayNum: "04", element: "Water", arcana: "Five of Cups", song: "Breakfast Table", subtitle: "Mateusz" },
+  { id: "cwm3-05", album: "CWM3", order: 5, displayNum: "05", element: "Air", arcana: "Page of Swords", song: "Breakfast Table", subtitle: "Adrian" },
+  { id: "cwm3-06", album: "CWM3", order: 6, displayNum: "06", element: "Earth", arcana: "Nine of Pentacles", song: "Breakfast Table", subtitle: "Susan Virgo" },
+  { id: "cwm3-07", album: "CWM3", order: 7, displayNum: "07", element: "Air", arcana: "King of Swords", song: "Breakfast Table", subtitle: "French Adam" },
+  { id: "cwm3-08", album: "CWM3", order: 8, displayNum: "08", element: "Water", arcana: "Two of Cups", song: "Breakfast Table", subtitle: "Serge" },
+  { id: "cwm3-09", album: "CWM3", order: 9, displayNum: "09", element: "Aether", arcana: "XXI · The World", song: "Learn 2 Sing Feb Concert", subtitle: "L2S Ensemble" },
+  { id: "cwm3-10", album: "CWM3", order: 10, displayNum: "10", element: "Aether", arcana: "XVII · The Star", song: "Learn 2 Sing Feb Concert", subtitle: "Ira" },
+  { id: "cwm3-11", album: "CWM3", order: 11, displayNum: "11", element: "Earth", arcana: "Knight of Pentacles", song: "Learn 2 Sing Feb Concert", subtitle: "Antoine" },
+  { id: "cwm3-12", album: "CWM3", order: 12, displayNum: "12", element: "Air", arcana: "Ace of Swords", song: "Learn 2 Sing Feb Concert", subtitle: "Šimon" },
+  { id: "cwm3-13", album: "CWM3", order: 13, displayNum: "13", element: "Aether", arcana: "I · The Magician", song: "Valentine's Day Concert", subtitle: "Omega" },
+  { id: "cwm3-14", album: "CWM3", order: 14, displayNum: "14", element: "Water", arcana: "Six of Cups", song: "Valentine's Day Concert", subtitle: "Arron" },
+  { id: "cwm3-15", album: "CWM3", order: 15, displayNum: "15", element: "Fire", arcana: "Queen of Wands", song: "Valentine's Day Concert", subtitle: "Maanasa" },
+  { id: "cwm3-16", album: "CWM3", order: 16, displayNum: "16", element: "Water", arcana: "King of Cups", song: "Valentine's Day Concert", subtitle: "Braxton" },
+  { id: "cwm3-17", album: "CWM3", order: 17, displayNum: "17", element: "Aether", arcana: "XI · Justice", song: "Protection", subtitle: "Jackson" },
+  { id: "cwm3-18", album: "CWM3", order: 18, displayNum: "18", element: "Fire", arcana: "Eight of Wands", song: "Shifting Timelines", subtitle: "Lightning" },
+  { id: "cwm3-19", album: "CWM3", order: 19, displayNum: "19", element: "Water", arcana: "Page of Cups", song: "Shifting Timelines", subtitle: "Souvik" },
+  { id: "cwm3-20", album: "CWM3", order: 20, displayNum: "20", element: "Water", arcana: "Queen of Cups", song: "Shifting Timelines", subtitle: "Daniella" },
+  { id: "cwm3-21", album: "CWM3", order: 21, displayNum: "21", element: "Fire", arcana: "King of Wands", song: "Shifting Timelines", subtitle: "Sammarth" },
+  { id: "cwm3-22", album: "CWM3", order: 22, displayNum: "22", element: "Aether", arcana: "II · The High Priestess", song: "Shifting Timelines", subtitle: "Seiko" },
+  { id: "cwm3-23", album: "CWM3", order: 23, displayNum: "23", element: "Air", arcana: "Eight of Swords", song: "Immigration to Lombok", subtitle: "Omega" },
+  { id: "cwm3-24", album: "CWM3", order: 24, displayNum: "24", element: "Earth", arcana: "Ace of Pentacles", song: "Immigration to Lombok", subtitle: "Sam" },
+  { id: "cwm3-25", album: "CWM3", order: 25, displayNum: "25", element: "Air", arcana: "Queen of Swords", song: "Immigration to Lombok", subtitle: "Helen" },
+  { id: "cwm3-26", album: "CWM3", order: 26, displayNum: "26", element: "Fire", arcana: "Knight of Wands", song: "Immigration to Lombok", subtitle: "Danette" },
+  { id: "cwm3-27", album: "CWM3", order: 27, displayNum: "27", element: "Water", arcana: "Ace of Cups", song: "Kris & Sonia's Wedding" },
+  { id: "cwm3-28", album: "CWM3", order: 28, displayNum: "28", element: "Fire", arcana: "Six of Wands", song: "Finishing Come With Me", subtitle: "Omega & Collaborators" },
+  { id: "cwm3-29", album: "CWM3", order: 29, displayNum: "29", element: "Aether", arcana: "V · The Hierophant", song: "Finishing Come With Me", subtitle: "Being Seen" },
+  { id: "cwm3-30", album: "CWM3", order: 30, displayNum: "30", element: "Aether", arcana: "XX · Judgement", song: "Finishing Come With Me", subtitle: "Album Release" },
+  { id: "cwm3-31", album: "CWM3", order: 31, displayNum: "31", element: "Fire", arcana: "Ace of Wands", song: "Finishing Come With Me", subtitle: "Kate" },
+  { id: "cwm3-32", album: "CWM3", order: 32, displayNum: "32", element: "Earth", arcana: "Queen of Pentacles", song: "Finishing Come With Me", subtitle: "Natalia / Meta Muse" },
+  { id: "cwm3-33", album: "CWM3", order: 33, displayNum: "33", element: "Aether", arcana: "IV · The Emperor (Inverted)", song: "Balaji & Technomancy" },
+
+  // ── CWM 4: Welcome to the MegaVerse (0 of 22 Locked, exact album order 1–22) ──
+  { id: "cwm4-01", album: "CWM4", order: 1, displayNum: "01", element: "Aether", arcana: "IX · The Hermit", song: "Frequency Tower" },
+  { id: "cwm4-02", album: "CWM4", order: 2, displayNum: "02", element: "Water", arcana: "Eight of Cups", song: "Horizons" },
+  { id: "cwm4-03", album: "CWM4", order: 3, displayNum: "03", element: "Fire", arcana: "Two of Wands", song: "Horizons" },
+  { id: "cwm4-04", album: "CWM4", order: 4, displayNum: "04", element: "Fire", arcana: "Three of Wands", song: "Horizons" },
+  { id: "cwm4-05", album: "CWM4", order: 5, displayNum: "05", element: "Fire", arcana: "Page of Wands", song: "Horizons" },
+  { id: "cwm4-06", album: "CWM4", order: 6, displayNum: "06", element: "Fire", arcana: "Seven of Wands", song: "Resonance" },
+  { id: "cwm4-07", album: "CWM4", order: 7, displayNum: "07", element: "Fire", arcana: "Nine of Wands", song: "Resonance" },
+  { id: "cwm4-08", album: "CWM4", order: 8, displayNum: "08", element: "Fire", arcana: "Ten of Wands", song: "Resonance" },
+  { id: "cwm4-09", album: "CWM4", order: 9, displayNum: "09", element: "Air", arcana: "Knight of Swords", song: "Resonance" },
+  { id: "cwm4-10", album: "CWM4", order: 10, displayNum: "10", element: "Water", arcana: "Four of Cups", song: "Attunement" },
+  { id: "cwm4-11", album: "CWM4", order: 11, displayNum: "11", element: "Air", arcana: "Two of Swords", song: "Attunement" },
+  { id: "cwm4-12", album: "CWM4", order: 12, displayNum: "12", element: "Air", arcana: "Four of Swords", song: "Attunement" },
+  { id: "cwm4-13", album: "CWM4", order: 13, displayNum: "13", element: "Earth", arcana: "Three of Pentacles", song: "Architects" },
+  { id: "cwm4-14", album: "CWM4", order: 14, displayNum: "14", element: "Earth", arcana: "Eight of Pentacles", song: "Architects" },
+  { id: "cwm4-15", album: "CWM4", order: 15, displayNum: "15", element: "Earth", arcana: "Page of Pentacles", song: "Architects" },
+  { id: "cwm4-16", album: "CWM4", order: 16, displayNum: "16", element: "Earth", arcana: "Two of Pentacles", song: "Harmonics" },
+  { id: "cwm4-17", album: "CWM4", order: 17, displayNum: "17", element: "Earth", arcana: "Six of Pentacles", song: "Harmonics" },
+  { id: "cwm4-18", album: "CWM4", order: 18, displayNum: "18", element: "Earth", arcana: "Seven of Pentacles", song: "Harmonics" },
+  { id: "cwm4-19", album: "CWM4", order: 19, displayNum: "19", element: "Earth", arcana: "King of Pentacles", song: "Harmonics" },
+  { id: "cwm4-20", album: "CWM4", order: 20, displayNum: "20", element: "Air", arcana: "Three of Swords", song: "Sanctuary" },
+  { id: "cwm4-21", album: "CWM4", order: 21, displayNum: "21", element: "Earth", arcana: "Four of Pentacles", song: "Sanctuary" },
+  { id: "cwm4-22", album: "CWM4", order: 22, displayNum: "22", element: "Earth", arcana: "Five of Pentacles", song: "Sanctuary" },
 ];
 
 export function DeckPage() {
-  const [album, setAlbum] = useState<AlbumFilter>("all");
-  const [element, setElement] = useState<ElementFilter>("all");
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [albumFilter, setAlbumFilter] = useState<AlbumFilter>("all");
+  const [elementFilter, setElementFilter] = useState<ElementFilter>("all");
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = "The Harmonic Deck — Omega Bone";
   }, []);
 
-  const filtered = DECK_CARDS.filter((c) => {
-    if (album !== "all" && c.album !== album) return false;
-    if (element !== "all" && c.element !== element) return false;
+  const totalLocked = DECK_CARDS.filter((c) => Boolean(c.src)).length;
+
+  const visibleAlbums = ALBUMS.filter(
+    (a) => albumFilter === "all" || a.key === albumFilter
+  );
+
+  const visibleLockedCards = DECK_CARDS.filter((c) => {
+    if (!c.src) return false;
+    if (albumFilter !== "all" && c.album !== albumFilter) return false;
+    if (elementFilter !== "all" && c.element !== elementFilter) return false;
     return true;
   });
 
+  const activeIndex = activeCardId
+    ? visibleLockedCards.findIndex((c) => c.id === activeCardId)
+    : -1;
+  const activeCard = activeIndex >= 0 ? visibleLockedCards[activeIndex] : null;
+
   const handlePrev = useCallback(() => {
-    setActiveIndex((prev) =>
-      prev === null ? null : (prev - 1 + filtered.length) % filtered.length
-    );
-  }, [filtered.length]);
+    if (visibleLockedCards.length === 0 || activeIndex < 0) return;
+    const nextIdx = (activeIndex - 1 + visibleLockedCards.length) % visibleLockedCards.length;
+    setActiveCardId(visibleLockedCards[nextIdx].id);
+  }, [activeIndex, visibleLockedCards]);
 
   const handleNext = useCallback(() => {
-    setActiveIndex((prev) =>
-      prev === null ? null : (prev + 1) % filtered.length
-    );
-  }, [filtered.length]);
+    if (visibleLockedCards.length === 0 || activeIndex < 0) return;
+    const nextIdx = (activeIndex + 1) % visibleLockedCards.length;
+    setActiveCardId(visibleLockedCards[nextIdx].id);
+  }, [activeIndex, visibleLockedCards]);
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (!activeCard) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveIndex(null);
+      if (e.key === "Escape") setActiveCardId(null);
       if (e.key === "ArrowLeft") handlePrev();
       if (e.key === "ArrowRight") handleNext();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeIndex, handlePrev, handleNext]);
-
-  const activeCard = activeIndex !== null ? filtered[activeIndex] : null;
+  }, [activeCard, handlePrev, handleNext]);
 
   const pillClass = (selected: boolean) =>
-    `px-4 py-1.5 rounded-full text-xs tracking-[0.14em] uppercase transition-all cursor-pointer border ${
+    `px-3.5 py-1.5 rounded-full text-xs tracking-[0.13em] uppercase transition-all cursor-pointer border ${
       selected
         ? "bg-[#f0ead8] text-[#0c0c0c] border-[#f0ead8] font-semibold"
         : "bg-transparent text-[#f0ead8]/75 border-[#f0ead8]/20 hover:border-[#f0ead8]/60 hover:text-[#f0ead8]"
@@ -227,85 +194,147 @@ export function DeckPage() {
             The Harmonic Deck
           </h1>
           <p className="text-sm text-[#f0ead8]/65 tracking-wide">
-            {DECK_CARDS.length} Locked Transparent-Frame Tarot Cards · CWM1 (10) &amp; CWM2 (6)
+            {totalLocked} of {DECK_CARDS.length} Cards Complete · Ordered by Album
           </p>
         </header>
 
         {/* Filter Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          <button className={pillClass(album === "all")} onClick={() => { setAlbum("all"); setActiveIndex(null); }}>
-            All ({DECK_CARDS.length})
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-14">
+          <button className={pillClass(albumFilter === "all")} onClick={() => setAlbumFilter("all")}>
+            All Albums ({totalLocked}/{DECK_CARDS.length})
           </button>
-          <button className={pillClass(album === "CWM1")} onClick={() => { setAlbum("CWM1"); setActiveIndex(null); }}>
-            CWM1 (10)
-          </button>
-          <button className={pillClass(album === "CWM2")} onClick={() => { setAlbum("CWM2"); setActiveIndex(null); }}>
-            CWM2 (6)
-          </button>
+          {ALBUMS.map((a) => {
+            const cards = DECK_CARDS.filter((c) => c.album === a.key);
+            const done = cards.filter((c) => c.src).length;
+            return (
+              <button
+                key={a.key}
+                className={pillClass(albumFilter === a.key)}
+                onClick={() => setAlbumFilter(a.key)}
+              >
+                {a.key} ({done}/{cards.length})
+              </button>
+            );
+          })}
 
-          <span className="mx-2 text-[#f0ead8]/25 hidden sm:inline">|</span>
+          <span className="mx-1.5 text-[#f0ead8]/25 hidden md:inline">|</span>
 
-          <button className={pillClass(element === "all")} onClick={() => { setElement("all"); setActiveIndex(null); }}>
+          <button className={pillClass(elementFilter === "all")} onClick={() => setElementFilter("all")}>
             All Elements
           </button>
-          <button className={pillClass(element === "Aether")} onClick={() => { setElement("Aether"); setActiveIndex(null); }}>
-            Aether
-          </button>
-          <button className={pillClass(element === "Air")} onClick={() => { setElement("Air"); setActiveIndex(null); }}>
-            Air · Swords
-          </button>
-          <button className={pillClass(element === "Water")} onClick={() => { setElement("Water"); setActiveIndex(null); }}>
-            Water · Cups
-          </button>
-        </div>
-
-        {/* Transparent Card Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 sm:gap-10">
-          {filtered.map((card, idx) => (
+          {(["Aether", "Air", "Water", "Earth", "Fire"] as ElementKey[]).map((el) => (
             <button
-              key={card.id}
-              onClick={() => setActiveIndex(idx)}
-              className="group text-left flex flex-col items-center focus:outline-none cursor-pointer"
+              key={el}
+              className={pillClass(elementFilter === el)}
+              onClick={() => setElementFilter(el)}
             >
-              <div className="w-full aspect-square flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03]">
-                <img
-                  src={card.src}
-                  alt={`${card.arcana} — ${card.song}`}
-                  loading="lazy"
-                  className="w-full h-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)]"
-                />
-              </div>
-              <div className="mt-3 text-center">
-                <p className="text-[11px] tracking-[0.18em] uppercase text-[#ef4444]/90">
-                  {card.album} · {card.arcana}
-                </p>
-                <p className="text-sm text-[#f0ead8] font-medium mt-0.5">
-                  {card.song}
-                </p>
-                <p className="text-xs text-[#f0ead8]/50 mt-0.5">
-                  {card.location}
-                </p>
-              </div>
+              {el}
             </button>
           ))}
         </div>
+
+        {/* Album Sections in Exact Track Order */}
+        <div className="space-y-16">
+          {visibleAlbums.map((albumMeta) => {
+            const albumCards = DECK_CARDS.filter((c) => {
+              if (c.album !== albumMeta.key) return false;
+              if (elementFilter !== "all" && c.element !== elementFilter) return false;
+              return true;
+            }).sort((a, b) => a.order - b.order);
+
+            if (albumCards.length === 0) return null;
+
+            const lockedCount = albumCards.filter((c) => c.src).length;
+
+            return (
+              <section key={albumMeta.key}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 mb-8 border-b border-[#f0ead8]/15">
+                  <h2 className="text-xl sm:text-2xl font-light tracking-[0.12em] uppercase text-[#f0ead8]">
+                    {albumMeta.title}
+                  </h2>
+                  <p className="text-xs tracking-[0.2em] uppercase text-[#f0ead8]/55">
+                    {lockedCount} / {albumCards.length} Complete
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 sm:gap-10">
+                  {albumCards.map((card) => {
+                    const isLocked = Boolean(card.src);
+                    const imgSrc = card.src || FRAME_BY_ELEMENT[card.element];
+
+                    return (
+                      <div
+                        key={card.id}
+                        onClick={isLocked ? () => setActiveCardId(card.id) : undefined}
+                        className={`group flex flex-col items-center ${
+                          isLocked ? "cursor-pointer" : "cursor-default"
+                        }`}
+                      >
+                        <div
+                          className={`relative w-full aspect-square flex items-center justify-center transition-transform duration-300 ${
+                            isLocked ? "group-hover:scale-[1.03]" : "opacity-85"
+                          }`}
+                        >
+                          <img
+                            src={imgSrc}
+                            alt={`${card.arcana} — ${card.song}`}
+                            loading="lazy"
+                            className="w-full h-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)]"
+                          />
+                          {!isLocked && (
+                            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-12 pointer-events-none">
+                              <span className="text-[10px] tracking-[0.26em] uppercase text-[#f0ead8]/45 mb-1.5">
+                                #{card.displayNum} · {card.element}
+                              </span>
+                              <span className="text-sm sm:text-base font-light tracking-[0.08em] uppercase text-[#f0ead8]/85 leading-snug">
+                                {card.arcana}
+                              </span>
+                              <span className="text-xs text-[#f0ead8]/55 mt-1.5 leading-snug">
+                                {card.song}
+                                {card.subtitle ? ` · ${card.subtitle}` : ""}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="mt-3 text-center">
+                          <p className="text-[11px] tracking-[0.18em] uppercase text-[#ef4444]/90">
+                            {card.displayNum} · {card.arcana}
+                          </p>
+                          <p className="text-sm text-[#f0ead8] font-medium mt-0.5">
+                            {card.song}
+                          </p>
+                          {card.subtitle && (
+                            <p className="text-xs text-[#f0ead8]/50 mt-0.5">
+                              {card.subtitle}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
       </main>
 
-      {/* Lightbox */}
-      {activeCard && (
+      {/* Lightbox (for completed cards) */}
+      {activeCard && activeCard.src && (
         <div
           className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setActiveIndex(null)}
+          onClick={() => setActiveCardId(null)}
         >
           <button
             aria-label="Close"
-            onClick={() => setActiveIndex(null)}
+            onClick={() => setActiveCardId(null)}
             className="absolute top-5 right-5 p-2 rounded-full text-[#f0ead8]/80 hover:text-[#f0ead8] hover:bg-white/10 transition cursor-pointer"
           >
             <X className="w-6 h-6" />
           </button>
 
-          {filtered.length > 1 && (
+          {visibleLockedCards.length > 1 && (
             <>
               <button
                 aria-label="Previous card"
@@ -335,10 +364,11 @@ export function DeckPage() {
             />
             <div className="mt-4 text-center">
               <p className="text-xs tracking-[0.22em] uppercase text-[#ef4444]">
-                {activeCard.album} · {activeCard.element} · {activeCard.arcana}
+                {activeCard.album} · #{activeCard.displayNum} · {activeCard.element} · {activeCard.arcana}
               </p>
               <p className="text-lg text-[#f0ead8] font-medium mt-1">
-                {activeCard.song} — {activeCard.location}
+                {activeCard.song}
+                {activeCard.subtitle ? ` — ${activeCard.subtitle}` : ""}
               </p>
             </div>
           </div>
