@@ -48,7 +48,7 @@ const DECK_CARDS: DeckCard[] = [
   { id: "cwm1-08", album: "CWM1", order: 8, displayNum: "08", element: "Aether", arcana: "XIX · The Sun", song: "Light of GOD", subtitle: "Havana", src: "/deck/cwm1-08-sun.webp" },
   { id: "cwm1-09", album: "CWM1", order: 9, displayNum: "09", element: "Water", arcana: "Ten of Cups", song: "Come With Me", subtitle: "MegaVerse", src: "/deck/cwm1-09-ten-cups.webp" },
 
-  // ── CwM 2: FairyTales (T 11–23, S 1–13 — 7 of 13 Complete) ──
+  // ── CwM 2: FairyTales (T 11–23, S 1–13 — 8 of 13 Complete) ──
   { id: "cwm2-01", album: "CWM2", order: 1, displayNum: "01", element: "Aether", arcana: "X · Wheel of Fortune", song: "School in China", subtitle: "Glass Palace", src: "/deck/cwm2-wheel-of-fortune.webp" },
   { id: "cwm2-02", album: "CWM2", order: 2, displayNum: "02", element: "Air", arcana: "Nine of Swords", song: "Covid", subtitle: "Kingdom of Fallen Angels", src: "/deck/cwm2-fallen-angels-9-swords.webp" },
   { id: "cwm2-03", album: "CWM2", order: 3, displayNum: "03", element: "Fire", arcana: "Four of Wands", song: "Kathy", subtitle: "The Fairy" },
@@ -61,7 +61,7 @@ const DECK_CARDS: DeckCard[] = [
   { id: "cwm2-10", album: "CWM2", order: 10, displayNum: "10", element: "Fire", arcana: "Five of Wands", song: "Wicked Queen", subtitle: "Hansel and Gretel" },
   { id: "cwm2-11", album: "CWM2", order: 11, displayNum: "11", element: "Air", arcana: "Ten of Swords", song: "The Long Winter" },
   { id: "cwm2-12", album: "CWM2", order: 12, displayNum: "12", element: "Aether", arcana: "XVI · The Tower", song: "Troll", subtitle: "Three Billy Goats Gruff" },
-  { id: "cwm2-13", album: "CWM2", order: 13, displayNum: "13", element: "Aether", arcana: "VIII · Strength", song: "Dragon", subtitle: "Restoration" },
+  { id: "cwm2-13", album: "CWM2", order: 13, displayNum: "13", element: "Aether", arcana: "VIII · Strength", song: "Dragon", subtitle: "Restoration", src: "/deck/cwm2-strength.webp" },
 
   // ── CwM 3: Network (X Aisle) (T 24–56, 33 cards) ──
   { id: "cwm3-01", album: "CWM3", order: 1, displayNum: "01", element: "Aether", arcana: "VII · The Chariot", song: "Flight to Malaysia" },
