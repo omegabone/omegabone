@@ -28,9 +28,16 @@ const FRAME_BY_ELEMENT: Record<ElementKey, string> = {
   Fire: "/deck/frame-fire.webp",
 };
 
-const ALBUMS: { key: AlbumKey; title: string; subtitle: string }[] = [
-  { key: "CWM1", title: "CwM 1 · Come With Me", subtitle: "10 Cards" },
-  { key: "CWM2", title: "CwM 2 · FairyTales", subtitle: "13 Cards" },
+interface AlbumMeta {
+  key: AlbumKey;
+  title: string;
+  subtitle: string;
+  coverSrc?: string;
+}
+
+const ALBUMS: AlbumMeta[] = [
+  { key: "CWM1", title: "CwM 1 · Come With Me", subtitle: "10 Cards", coverSrc: "/deck/cwm1-album-cover.webp" },
+  { key: "CWM2", title: "CwM 2 · FairyTales", subtitle: "13 Cards", coverSrc: "/deck/cwm2-album-cover.webp" },
   { key: "CWM3", title: "CwM 3 · Network (X Aisle)", subtitle: "33 Cards" },
   { key: "CWM4", title: "CwM 4 · MegaVerse: Frequency Architect", subtitle: "22 Cards" },
 ];
@@ -138,32 +145,75 @@ export function DeckPage() {
     (a) => albumFilter === "all" || a.key === albumFilter
   );
 
-  const visibleLockedCards = DECK_CARDS.filter((c) => {
-    if (!c.src) return false;
-    if (albumFilter !== "all" && c.album !== albumFilter) return false;
-    if (elementFilter !== "all" && c.element !== elementFilter) return false;
-    return true;
-  });
+  interface LightboxItem {
+    id: string;
+    src: string;
+    label: string;
+    title: string;
+    subtitle?: string;
+  }
+
+  const visibleLightboxItems: LightboxItem[] = (() => {
+    if (elementFilter !== "all") {
+      return DECK_CARDS.filter(
+        (c) =>
+          Boolean(c.src) &&
+          c.element === elementFilter &&
+          (albumFilter === "all" || c.album === albumFilter)
+      ).map((c) => ({
+        id: c.id,
+        src: c.src!,
+        label: `${c.album} · #${c.displayNum} · ${c.element} · ${c.arcana}`,
+        title: c.song,
+        subtitle: c.subtitle,
+      }));
+    }
+
+    const items: LightboxItem[] = [];
+    for (const albumMeta of visibleAlbums) {
+      if (albumMeta.coverSrc) {
+        items.push({
+          id: `cover-${albumMeta.key}`,
+          src: albumMeta.coverSrc,
+          label: `${albumMeta.key} · Album Cover`,
+          title: albumMeta.title,
+        });
+      }
+      const albumCards = DECK_CARDS.filter(
+        (c) => c.album === albumMeta.key && Boolean(c.src)
+      ).sort((a, b) => a.order - b.order);
+      for (const c of albumCards) {
+        items.push({
+          id: c.id,
+          src: c.src!,
+          label: `${c.album} · #${c.displayNum} · ${c.element} · ${c.arcana}`,
+          title: c.song,
+          subtitle: c.subtitle,
+        });
+      }
+    }
+    return items;
+  })();
 
   const activeIndex = activeCardId
-    ? visibleLockedCards.findIndex((c) => c.id === activeCardId)
+    ? visibleLightboxItems.findIndex((c) => c.id === activeCardId)
     : -1;
-  const activeCard = activeIndex >= 0 ? visibleLockedCards[activeIndex] : null;
+  const activeItem = activeIndex >= 0 ? visibleLightboxItems[activeIndex] : null;
 
   const handlePrev = useCallback(() => {
-    if (visibleLockedCards.length === 0 || activeIndex < 0) return;
-    const nextIdx = (activeIndex - 1 + visibleLockedCards.length) % visibleLockedCards.length;
-    setActiveCardId(visibleLockedCards[nextIdx].id);
-  }, [activeIndex, visibleLockedCards]);
+    if (visibleLightboxItems.length === 0 || activeIndex < 0) return;
+    const nextIdx = (activeIndex - 1 + visibleLightboxItems.length) % visibleLightboxItems.length;
+    setActiveCardId(visibleLightboxItems[nextIdx].id);
+  }, [activeIndex, visibleLightboxItems]);
 
   const handleNext = useCallback(() => {
-    if (visibleLockedCards.length === 0 || activeIndex < 0) return;
-    const nextIdx = (activeIndex + 1) % visibleLockedCards.length;
-    setActiveCardId(visibleLockedCards[nextIdx].id);
-  }, [activeIndex, visibleLockedCards]);
+    if (visibleLightboxItems.length === 0 || activeIndex < 0) return;
+    const nextIdx = (activeIndex + 1) % visibleLightboxItems.length;
+    setActiveCardId(visibleLightboxItems[nextIdx].id);
+  }, [activeIndex, visibleLightboxItems]);
 
   useEffect(() => {
-    if (!activeCard) return;
+    if (!activeItem) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveCardId(null);
       if (e.key === "ArrowLeft") handlePrev();
@@ -171,7 +221,7 @@ export function DeckPage() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeCard, handlePrev, handleNext]);
+  }, [activeItem, handlePrev, handleNext]);
 
   const pillClass = (selected: boolean) =>
     `px-3.5 py-1.5 rounded-full text-xs tracking-[0.13em] uppercase transition-all cursor-pointer border ${
@@ -316,6 +366,31 @@ export function DeckPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 sm:gap-10">
+                  {albumMeta.coverSrc && (
+                    <div
+                      key={`cover-${albumMeta.key}`}
+                      onClick={() => setActiveCardId(`cover-${albumMeta.key}`)}
+                      className="group flex flex-col items-center cursor-pointer"
+                    >
+                      <div className="relative w-full aspect-square flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03]">
+                        <img
+                          src={albumMeta.coverSrc}
+                          alt={`${albumMeta.title} — Album Cover`}
+                          loading="lazy"
+                          className="w-full h-full object-contain rounded-sm border border-[#f0ead8]/15 drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)]"
+                        />
+                      </div>
+                      <div className="mt-3 text-center">
+                        <p className="text-[11px] tracking-[0.18em] uppercase text-[#ef4444]/90">
+                          Album Cover
+                        </p>
+                        <p className="text-sm text-[#f0ead8] font-medium mt-0.5">
+                          {albumMeta.title}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
                   {albumCards.map((card) => {
                     const isLocked = Boolean(card.src);
                     const imgSrc = card.src || FRAME_BY_ELEMENT[card.element];
@@ -379,8 +454,8 @@ export function DeckPage() {
         )}
       </main>
 
-      {/* Lightbox (for completed cards) */}
-      {activeCard && activeCard.src && (
+      {/* Lightbox (for album covers and completed cards) */}
+      {activeItem && (
         <div
           className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveCardId(null)}
@@ -393,17 +468,17 @@ export function DeckPage() {
             <X className="w-6 h-6" />
           </button>
 
-          {visibleLockedCards.length > 1 && (
+          {visibleLightboxItems.length > 1 && (
             <>
               <button
-                aria-label="Previous card"
+                aria-label="Previous"
                 onClick={(e) => { e.stopPropagation(); handlePrev(); }}
                 className="absolute left-3 sm:left-6 p-3 rounded-full text-[#f0ead8]/80 hover:text-[#f0ead8] hover:bg-white/10 transition cursor-pointer"
               >
                 <ChevronLeft className="w-7 h-7" />
               </button>
               <button
-                aria-label="Next card"
+                aria-label="Next"
                 onClick={(e) => { e.stopPropagation(); handleNext(); }}
                 className="absolute right-3 sm:right-6 p-3 rounded-full text-[#f0ead8]/80 hover:text-[#f0ead8] hover:bg-white/10 transition cursor-pointer"
               >
@@ -417,17 +492,17 @@ export function DeckPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={activeCard.src}
-              alt={`${activeCard.arcana} — ${activeCard.song}`}
+              src={activeItem.src}
+              alt={activeItem.title}
               className="max-h-[76vh] w-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
             />
             <div className="mt-4 text-center">
               <p className="text-xs tracking-[0.22em] uppercase text-[#ef4444]">
-                {activeCard.album} · #{activeCard.displayNum} · {activeCard.element} · {activeCard.arcana}
+                {activeItem.label}
               </p>
               <p className="text-lg text-[#f0ead8] font-medium mt-1">
-                {activeCard.song}
-                {activeCard.subtitle ? ` — ${activeCard.subtitle}` : ""}
+                {activeItem.title}
+                {activeItem.subtitle ? ` — ${activeItem.subtitle}` : ""}
               </p>
             </div>
           </div>
