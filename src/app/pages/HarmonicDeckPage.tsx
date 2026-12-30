@@ -167,8 +167,8 @@ export function HarmonicDeckPage() {
           <img
             src={logoImg}
             alt="Omega Bone"
-            className="mx-auto mb-5 h-auto"
-            style={{ width: "min(240px, 65vw)", filter: "invert(1)" }}
+            className="mx-auto mb-3 h-auto opacity-90"
+            style={{ width: "min(130px, 38vw)", filter: "invert(1)" }}
           />
           <h1
             className="text-3xl sm:text-5xl md:text-6xl font-normal tracking-[0.08em] text-white mb-3"

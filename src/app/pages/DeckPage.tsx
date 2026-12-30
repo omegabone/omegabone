@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { SiteHeader } from "../components/SiteHeader";
 import { Footer } from "../components/Footer";
+import logoImg from "../../assets/omegabone-logo-trimmed.png";
 
 export type AlbumKey = "CWM1" | "CWM2" | "CWM3" | "CWM4";
 type AlbumFilter = "all" | AlbumKey;
@@ -242,9 +243,12 @@ export function DeckPage() {
       <main className="flex-1 pt-28 pb-20 px-4 sm:px-8 max-w-7xl mx-auto w-full">
         {/* Header */}
         <header className="text-center mb-10">
-          <p className="text-xs tracking-[0.3em] uppercase text-[#ef4444] mb-3">
-            OMEGA B•O•N•E
-          </p>
+          <img
+            src={logoImg}
+            alt="Omega Bone"
+            className="mx-auto mb-3 h-auto opacity-90"
+            style={{ width: "min(130px, 38vw)", filter: "invert(1)" }}
+          />
           <h1 className="text-3xl sm:text-5xl font-light tracking-[0.12em] uppercase text-[#f0ead8] mb-3">
             The Harmonic Deck
           </h1>
