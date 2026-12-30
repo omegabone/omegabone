@@ -70,7 +70,7 @@ const ALBUM_PILL_LABEL: Record<AlbumKey, string> = {
   CWM1: "Come With Me",
   CWM2: "II: Fairytales",
   CWM3: "III: The Network (XAisle)",
-  CWM4: "IV: Welcome to the MegaVerse 2030",
+  CWM4: "IV: MegaVerse 2030",
 };
 
 export function HarmonicDeckPage() {
