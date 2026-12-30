@@ -507,8 +507,8 @@ export function DeckPage() {
               title={zoomed ? "Click to fit screen" : "Click to zoom in"}
               className={
                 zoomed
-                  ? "w-[min(1400px,180vw)] max-w-none h-auto object-contain cursor-zoom-out drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
-                  : "max-h-[86vh] max-w-[90vw] w-auto h-auto object-contain cursor-zoom-in drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
+                  ? "w-[950px] max-w-none h-auto object-contain cursor-zoom-out drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
+                  : "w-[min(950px,90vw)] max-h-[88vh] h-auto object-contain cursor-zoom-in drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
               }
             />
             <div className="mt-3 text-center">
