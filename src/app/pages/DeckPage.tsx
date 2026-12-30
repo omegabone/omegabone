@@ -106,7 +106,7 @@ const DECK_CARDS: DeckCard[] = [
   { id: "cwm3-33", album: "CWM3", order: 33, displayNum: "33", element: "Aether", arcana: "IV · The Emperor", song: "Balaji and Technomancy" },
 
   // ── CwM 4: MegaVerse: Frequency Architect (T 57–78, 22 cards) ──
-  { id: "cwm4-01", album: "CWM4", order: 1, displayNum: "01", element: "Aether", arcana: "IX · The Hermit", song: "Frequency" },
+  { id: "cwm4-01", album: "CWM4", order: 1, displayNum: "01", element: "Aether", arcana: "IX · The Hermit", song: "Frequency", src: "/deck/cwm4-01-hermit-frequency.webp" },
   { id: "cwm4-02", album: "CWM4", order: 2, displayNum: "02", element: "Air", arcana: "Three of Swords", song: "Sanctuary" },
   { id: "cwm4-03", album: "CWM4", order: 3, displayNum: "03", element: "Earth", arcana: "Four of Pentacles", song: "Sanctuary" },
   { id: "cwm4-04", album: "CWM4", order: 4, displayNum: "04", element: "Earth", arcana: "Five of Pentacles", song: "Sanctuary" },
