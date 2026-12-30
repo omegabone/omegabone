@@ -67,10 +67,10 @@ const PUBLIC_CARD_IDS = new Set<string>([
 const PUBLIC_CARDS = DECK_CARDS.filter((c) => PUBLIC_CARD_IDS.has(c.id));
 
 const ALBUM_PILL_LABEL: Record<AlbumKey, string> = {
-  CWM1: "CwM 1",
-  CWM2: "CwM 2",
-  CWM3: "CwM 3",
-  CWM4: "CwM 4",
+  CWM1: "Come With Me",
+  CWM2: "II: Fairytales",
+  CWM3: "III: The Network (XAisle)",
+  CWM4: "IV: Welcome to the MegaVerse 2030",
 };
 
 export function HarmonicDeckPage() {
