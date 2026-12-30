@@ -55,10 +55,10 @@ const DECK_CARDS: DeckCard[] = [
   { id: "cwm1-08", album: "CWM1", order: 8, displayNum: "08", element: "Aether", arcana: "XIX · The Sun", song: "Light of GOD", subtitle: "Havana", src: "/deck/cwm1-08-sun.webp" },
   { id: "cwm1-09", album: "CWM1", order: 9, displayNum: "09", element: "Water", arcana: "Ten of Cups", song: "Come With Me", subtitle: "MegaVerse", src: "/deck/cwm1-09-ten-cups.webp" },
 
-  // ── CwM 2: FairyTales (T 11–23, S 1–13 — 8 of 13 Complete) ──
+  // ── CwM 2: FairyTales (T 11–23, S 1–13 — 9 of 13 Complete) ──
   { id: "cwm2-01", album: "CWM2", order: 1, displayNum: "01", element: "Aether", arcana: "X · Wheel of Fortune", song: "School in China", subtitle: "Glass Palace", src: "/deck/cwm2-wheel-of-fortune.webp" },
   { id: "cwm2-02", album: "CWM2", order: 2, displayNum: "02", element: "Air", arcana: "Nine of Swords", song: "Covid", subtitle: "Kingdom of Fallen Angels", src: "/deck/cwm2-fallen-angels-9-swords.webp" },
-  { id: "cwm2-03", album: "CWM2", order: 3, displayNum: "03", element: "Fire", arcana: "Four of Wands", song: "Kathy", subtitle: "The Fairy" },
+  { id: "cwm2-03", album: "CWM2", order: 3, displayNum: "03", element: "Fire", arcana: "Four of Wands", song: "Kathy", subtitle: "The Fairy", src: "/deck/cwm2-fairy-4-wands.webp" },
   { id: "cwm2-04", album: "CWM2", order: 4, displayNum: "04", element: "Earth", arcana: "Ten of Pentacles", song: "Castle on the Hill", subtitle: "Hillcrest" },
   { id: "cwm2-05", album: "CWM2", order: 5, displayNum: "05", element: "Aether", arcana: "XV · The Devil", song: "Rumplestiltskin", subtitle: "Persons", src: "/deck/cwm2-devil.webp" },
   { id: "cwm2-06", album: "CWM2", order: 6, displayNum: "06", element: "Water", arcana: "Nine of Cups", song: "Fox and Cat", subtitle: "Deanna & Tomiko", src: "/deck/cwm2-foxcat-9-cups.webp" },
