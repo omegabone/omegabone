@@ -30,6 +30,7 @@ const FrequencyPage        = lazy(() => import("./pages/FrequencyPage").then(m =
 const HomePage             = lazy(() => import("./pages/HomePage").then(m => ({ default: m.HomePage })));
 const CourseVaultPage      = lazy(() => import("./pages/CourseVaultPage").then(m => ({ default: m.CourseVaultPage })));
 const DeckPage             = lazy(() => import("./pages/DeckPage").then(m => ({ default: m.DeckPage })));
+const HarmonicDeckPage     = lazy(() => import("./pages/HarmonicDeckPage").then(m => ({ default: m.HarmonicDeckPage })));
 
 function PageLoader() {
   return <div className="page-loading" aria-label="Loading" />;
@@ -73,6 +74,9 @@ export const router = createBrowserRouter([
   { path: "/cwm-preview",                          Component: wrap(ComeWithMePreviewPage) },
   { path: "/deck",                                 Component: wrap(DeckPage) },
   { path: "/Deck",                                 Component: () => <Navigate to="/deck" replace /> },
+  { path: "/harmonicdeck",                         Component: wrap(HarmonicDeckPage) },
+  { path: "/HarmonicDeck",                         Component: () => <Navigate to="/harmonicdeck" replace /> },
+  { path: "/harmonic-deck",                        Component: () => <Navigate to="/harmonicdeck" replace /> },
   { path: "/contact",                           Component: wrap(ContactPage) },
   { path: "/Learn_2_Sing",                        Component: wrap(VocalPresencePage) },
   { path: "/Learn_2_Sing/blog",                   Component: wrap(BlogPage) },

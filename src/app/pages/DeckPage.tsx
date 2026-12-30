@@ -3,12 +3,12 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { SiteHeader } from "../components/SiteHeader";
 import { Footer } from "../components/Footer";
 
-type AlbumKey = "CWM1" | "CWM2" | "CWM3" | "CWM4";
+export type AlbumKey = "CWM1" | "CWM2" | "CWM3" | "CWM4";
 type AlbumFilter = "all" | AlbumKey;
 type ElementKey = "Aether" | "Air" | "Water" | "Earth" | "Fire";
 type ElementFilter = "all" | ElementKey;
 
-interface DeckCard {
+export interface DeckCard {
   id: string;
   album: AlbumKey;
   order: number;
@@ -20,7 +20,7 @@ interface DeckCard {
   src?: string; // present when locked; otherwise renders empty elemental frame
 }
 
-const FRAME_BY_ELEMENT: Record<ElementKey, string> = {
+export const FRAME_BY_ELEMENT: Record<ElementKey, string> = {
   Aether: "/deck/frame-aether.webp",
   Air: "/deck/frame-air.webp",
   Water: "/deck/frame-water.webp",
@@ -35,14 +35,14 @@ interface AlbumMeta {
   coverSrc?: string;
 }
 
-const ALBUMS: AlbumMeta[] = [
+export const ALBUMS: AlbumMeta[] = [
   { key: "CWM1", title: "CwM 1 · Come With Me", subtitle: "10 Cards", coverSrc: "/deck/cwm1-album-cover.webp" },
   { key: "CWM2", title: "CwM 2 · FairyTales", subtitle: "13 Cards", coverSrc: "/deck/cwm2-album-cover.webp" },
   { key: "CWM3", title: "CwM 3 · Network (X Aisle)", subtitle: "33 Cards" },
   { key: "CWM4", title: "CwM 4 · MegaVerse: Frequency Architect", subtitle: "22 Cards" },
 ];
 
-const DECK_CARDS: DeckCard[] = [
+export const DECK_CARDS: DeckCard[] = [
   // ── CwM 1: Come With Me (T 1–10, S 0–9 — 10 of 10 Complete) ──
   { id: "cwm1-00", album: "CWM1", order: 0, displayNum: "00", element: "Aether", arcana: "0 · The Fool", song: "Beautiful", subtitle: "Santa Monica", src: "/deck/cwm1-00-fool.webp" },
   { id: "cwm1-01", album: "CWM1", order: 1, displayNum: "01", element: "Aether", arcana: "VI · The Lovers", song: "One Afternoon", subtitle: "Las Vegas", src: "/deck/cwm1-01-lovers.webp" },

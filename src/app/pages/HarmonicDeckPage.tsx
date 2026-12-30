@@ -1,0 +1,334 @@
+import { useState, useEffect, useCallback } from "react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { SiteHeader } from "../components/SiteHeader";
+import { Footer } from "../components/Footer";
+import logoImg from "../../assets/omegabone-logo-trimmed.png";
+import {
+  ALBUMS,
+  DECK_CARDS,
+  FRAME_BY_ELEMENT,
+  type AlbumKey,
+} from "./DeckPage";
+
+type AlbumFilter = "all" | AlbumKey;
+
+// Public 1-card-per-song selection (41 songs across CwM 1–4)
+const PUBLIC_CARD_IDS = new Set<string>([
+  // CwM 1 (10 songs)
+  "cwm1-00",
+  "cwm1-01",
+  "cwm1-02",
+  "cwm1-03",
+  "cwm1-04",
+  "cwm1-05",
+  "cwm1-06",
+  "cwm1-07",
+  "cwm1-08",
+  "cwm1-09",
+
+  // CwM 2 (13 songs)
+  "cwm2-01",
+  "cwm2-02",
+  "cwm2-03",
+  "cwm2-04",
+  "cwm2-05",
+  "cwm2-06",
+  "cwm2-07",
+  "cwm2-08",
+  "cwm2-09",
+  "cwm2-10",
+  "cwm2-11",
+  "cwm2-12",
+  "cwm2-13",
+
+  // CwM 3 (11 songs — 1 card per song)
+  "cwm3-01", // Flight to Malaysia
+  "cwm3-02", // 13th Floor
+  "cwm3-03", // Breakfast Table (Three of Cups)
+  "cwm3-09", // L2S February Concert (The World)
+  "cwm3-13", // Valentine's Concert (The Magician)
+  "cwm3-17", // Being Neurospicy
+  "cwm3-18", // Shifting Timelines with Lightning (Eight of Wands)
+  "cwm3-23", // Immigration to Lombok (Eight of Swords)
+  "cwm3-27", // Kris & Sonia's Wedding
+  "cwm3-28", // Finishing This Project (Six of Wands)
+  "cwm3-33", // Balaji and Technomancy
+
+  // CwM 4 (7 songs — 1 card per song)
+  "cwm4-01", // Frequency (The Hermit)
+  "cwm4-02", // Sanctuary (Three of Swords)
+  "cwm4-07", // Resonance (Ten of Wands)
+  "cwm4-11", // Attunement (Four of Swords)
+  "cwm4-12", // Architects (Three of Pentacles)
+  "cwm4-16", // Harmonics (Six of Pentacles)
+  "cwm4-21", // Horizon (Three of Wands)
+]);
+
+const PUBLIC_CARDS = DECK_CARDS.filter((c) => PUBLIC_CARD_IDS.has(c.id));
+
+const ALBUM_PILL_LABEL: Record<AlbumKey, string> = {
+  CWM1: "CwM 1",
+  CWM2: "CwM 2",
+  CWM3: "CwM 3",
+  CWM4: "CwM 4",
+};
+
+export function HarmonicDeckPage() {
+  const [albumFilter, setAlbumFilter] = useState<AlbumFilter>("all");
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.title = "Come With Me · Harmonic Deck — Omega Bone";
+  }, []);
+
+  const visibleAlbums = ALBUMS.filter(
+    (a) => albumFilter === "all" || a.key === albumFilter
+  );
+
+  interface LightboxItem {
+    id: string;
+    src: string;
+    title: string;
+  }
+
+  const visibleLightboxItems: LightboxItem[] = (() => {
+    const items: LightboxItem[] = [];
+    for (const albumMeta of visibleAlbums) {
+      if (albumMeta.coverSrc) {
+        items.push({
+          id: `cover-${albumMeta.key}`,
+          src: albumMeta.coverSrc,
+          title: albumMeta.title,
+        });
+      }
+      const albumCards = PUBLIC_CARDS.filter(
+        (c) => c.album === albumMeta.key && Boolean(c.src)
+      ).sort((a, b) => a.order - b.order);
+      for (const c of albumCards) {
+        items.push({
+          id: c.id,
+          src: c.src!,
+          title: c.song,
+        });
+      }
+    }
+    return items;
+  })();
+
+  const activeIndex = activeCardId
+    ? visibleLightboxItems.findIndex((c) => c.id === activeCardId)
+    : -1;
+  const activeItem = activeIndex >= 0 ? visibleLightboxItems[activeIndex] : null;
+
+  const handlePrev = useCallback(() => {
+    if (visibleLightboxItems.length === 0 || activeIndex < 0) return;
+    const nextIdx =
+      (activeIndex - 1 + visibleLightboxItems.length) %
+      visibleLightboxItems.length;
+    setActiveCardId(visibleLightboxItems[nextIdx].id);
+  }, [activeIndex, visibleLightboxItems]);
+
+  const handleNext = useCallback(() => {
+    if (visibleLightboxItems.length === 0 || activeIndex < 0) return;
+    const nextIdx = (activeIndex + 1) % visibleLightboxItems.length;
+    setActiveCardId(visibleLightboxItems[nextIdx].id);
+  }, [activeIndex, visibleLightboxItems]);
+
+  useEffect(() => {
+    if (!activeItem) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveCardId(null);
+      if (e.key === "ArrowLeft") handlePrev();
+      if (e.key === "ArrowRight") handleNext();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeItem, handlePrev, handleNext]);
+
+  const pillClass = (selected: boolean) =>
+    `px-4 py-1.5 rounded-full text-xs tracking-[0.14em] uppercase transition-all cursor-pointer border ${
+      selected
+        ? "bg-[#f0ead8] text-[#0c0c0c] border-[#f0ead8] font-semibold"
+        : "bg-transparent text-[#f0ead8]/75 border-[#f0ead8]/20 hover:border-[#f0ead8]/60 hover:text-[#f0ead8]"
+    }`;
+
+  return (
+    <div className="min-h-screen bg-[#0c0c0c] text-[#f0ead8] flex flex-col">
+      <SiteHeader />
+
+      <main className="flex-1 pt-28 pb-20 px-4 sm:px-8 max-w-7xl mx-auto w-full">
+        {/* Header */}
+        <header className="text-center mb-12">
+          <img
+            src={logoImg}
+            alt="Omega Bone"
+            className="mx-auto mb-5 h-auto"
+            style={{ width: "min(240px, 65vw)", filter: "invert(1)" }}
+          />
+          <h1
+            className="text-3xl sm:text-5xl md:text-6xl font-normal tracking-[0.08em] text-white mb-3"
+            style={{ fontFamily: "'Cinzel Decorative', serif" }}
+          >
+            Come With Me
+          </h1>
+          <p className="text-sm sm:text-base tracking-[0.28em] uppercase text-[#ef4444] font-medium">
+            Harmonic Deck
+          </p>
+        </header>
+
+        {/* Album Filter Bar (no totals, no elemental filters) */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-14">
+          <button
+            className={pillClass(albumFilter === "all")}
+            onClick={() => setAlbumFilter("all")}
+          >
+            All Albums
+          </button>
+          {ALBUMS.map((a) => (
+            <button
+              key={a.key}
+              className={pillClass(albumFilter === a.key)}
+              onClick={() => setAlbumFilter(a.key)}
+            >
+              {ALBUM_PILL_LABEL[a.key]}
+            </button>
+          ))}
+        </div>
+
+        {/* Album Sections (1 card per song, empty frames stay empty, song title only below) */}
+        <div className="space-y-16">
+          {visibleAlbums.map((albumMeta) => {
+            const albumCards = PUBLIC_CARDS.filter(
+              (c) => c.album === albumMeta.key
+            ).sort((a, b) => a.order - b.order);
+
+            if (albumCards.length === 0) return null;
+
+            return (
+              <section key={albumMeta.key}>
+                <div className="pb-4 mb-8 border-b border-[#f0ead8]/15">
+                  <h2 className="text-xl sm:text-2xl font-light tracking-[0.12em] uppercase text-[#f0ead8]">
+                    {albumMeta.title}
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 sm:gap-10">
+                  {albumMeta.coverSrc && (
+                    <div
+                      key={`cover-${albumMeta.key}`}
+                      onClick={() => setActiveCardId(`cover-${albumMeta.key}`)}
+                      className="group flex flex-col items-center cursor-pointer"
+                    >
+                      <div className="relative w-full aspect-square flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03]">
+                        <img
+                          src={albumMeta.coverSrc}
+                          alt={albumMeta.title}
+                          loading="lazy"
+                          className="w-full h-full object-contain rounded-sm border border-[#f0ead8]/15 drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)]"
+                        />
+                      </div>
+                      <p className="mt-3 text-center text-sm text-[#f0ead8] font-medium">
+                        {albumMeta.title}
+                      </p>
+                    </div>
+                  )}
+
+                  {albumCards.map((card) => {
+                    const isLocked = Boolean(card.src);
+                    const imgSrc = card.src || FRAME_BY_ELEMENT[card.element];
+
+                    return (
+                      <div
+                        key={card.id}
+                        onClick={
+                          isLocked ? () => setActiveCardId(card.id) : undefined
+                        }
+                        className={`group flex flex-col items-center ${
+                          isLocked ? "cursor-pointer" : "cursor-default"
+                        }`}
+                      >
+                        <div
+                          className={`relative w-full aspect-square flex items-center justify-center transition-transform duration-300 ${
+                            isLocked ? "group-hover:scale-[1.03]" : ""
+                          }`}
+                        >
+                          <img
+                            src={imgSrc}
+                            alt={card.song}
+                            loading="lazy"
+                            className="w-full h-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)]"
+                          />
+                        </div>
+
+                        <p className="mt-3 text-center text-sm text-[#f0ead8] font-medium">
+                          {card.song}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </main>
+
+      {/* Lightbox (completed cards & album covers) */}
+      {activeItem && (
+        <div
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setActiveCardId(null)}
+        >
+          <button
+            aria-label="Close"
+            onClick={() => setActiveCardId(null)}
+            className="absolute top-5 right-5 p-2 rounded-full text-[#f0ead8]/80 hover:text-[#f0ead8] hover:bg-white/10 transition cursor-pointer"
+          >
+            <X className="w-6 h-6" />
+          </button>
+
+          {visibleLightboxItems.length > 1 && (
+            <>
+              <button
+                aria-label="Previous"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handlePrev();
+                }}
+                className="absolute left-3 sm:left-6 p-3 rounded-full text-[#f0ead8]/80 hover:text-[#f0ead8] hover:bg-white/10 transition cursor-pointer"
+              >
+                <ChevronLeft className="w-7 h-7" />
+              </button>
+              <button
+                aria-label="Next"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleNext();
+                }}
+                className="absolute right-3 sm:right-6 p-3 rounded-full text-[#f0ead8]/80 hover:text-[#f0ead8] hover:bg-white/10 transition cursor-pointer"
+              >
+                <ChevronRight className="w-7 h-7" />
+              </button>
+            </>
+          )}
+
+          <div
+            className="max-w-2xl w-full flex flex-col items-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={activeItem.src}
+              alt={activeItem.title}
+              className="max-h-[78vh] w-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
+            />
+            <p className="mt-4 text-center text-lg text-[#f0ead8] font-medium">
+              {activeItem.title}
+            </p>
+          </div>
+        </div>
+      )}
+
+      <Footer />
+    </div>
+  );
+}
