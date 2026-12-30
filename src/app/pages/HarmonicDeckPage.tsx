@@ -76,6 +76,7 @@ const ALBUM_PILL_LABEL: Record<AlbumKey, string> = {
 export function HarmonicDeckPage() {
   const [albumFilter, setAlbumFilter] = useState<AlbumFilter>("all");
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
+  const [zoomed, setZoomed] = useState(false);
 
   useEffect(() => {
     document.title = "Come With Me · Harmonic Deck — Omega Bone";
@@ -133,6 +134,10 @@ export function HarmonicDeckPage() {
     const nextIdx = (activeIndex + 1) % visibleLightboxItems.length;
     setActiveCardId(visibleLightboxItems[nextIdx].id);
   }, [activeIndex, visibleLightboxItems]);
+
+  useEffect(() => {
+    setZoomed(false);
+  }, [activeCardId]);
 
   useEffect(() => {
     if (!activeItem) return;
@@ -212,7 +217,7 @@ export function HarmonicDeckPage() {
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 sm:gap-10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
                   {albumMeta.coverSrc && (
                     <div
                       key={`cover-${albumMeta.key}`}
@@ -313,16 +318,29 @@ export function HarmonicDeckPage() {
           )}
 
           <div
-            className="max-w-2xl w-full flex flex-col items-center"
+            className={`flex flex-col items-center ${
+              zoomed
+                ? "max-w-[96vw] max-h-[92vh] overflow-auto p-2"
+                : "max-w-[92vw] w-full"
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
             <img
               src={activeItem.src}
               alt={activeItem.title}
-              className="max-h-[78vh] w-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
+              onClick={() => setZoomed((z) => !z)}
+              title={zoomed ? "Click to fit screen" : "Click to zoom in"}
+              className={
+                zoomed
+                  ? "w-[min(1400px,180vw)] max-w-none h-auto object-contain cursor-zoom-out drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
+                  : "max-h-[86vh] max-w-[90vw] w-auto h-auto object-contain cursor-zoom-in drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
+              }
             />
-            <p className="mt-4 text-center text-lg text-[#f0ead8] font-medium">
+            <p className="mt-3 text-center text-base sm:text-lg text-[#f0ead8] font-medium">
               {activeItem.title}
+            </p>
+            <p className="mt-1 text-center text-[11px] tracking-[0.18em] uppercase text-[#f0ead8]/45">
+              {zoomed ? "Click image to fit screen" : "Click image to zoom in"}
             </p>
           </div>
         </div>
