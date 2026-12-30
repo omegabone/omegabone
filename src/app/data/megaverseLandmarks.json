@@ -356,8 +356,8 @@
       "building": "Transportation Hub",
       "description": "Harlem Renaissance poet connecting dreams, journeys, and communities across horizons.",
       "locationHint": "Bottom-right waterfall terminal & pier",
-      "href": null,
-      "linkLabel": null,
+      "href": "/harmonicdeck",
+      "linkLabel": "Explore the Harmonic Deck",
       "points": [
         [612, 422],
         [646, 403],
