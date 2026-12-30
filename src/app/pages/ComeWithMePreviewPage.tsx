@@ -216,24 +216,20 @@ export function ComeWithMePreviewPage() {
         />
 
         <div style={{ position: "relative", zIndex: 10, maxWidth: "880px", margin: "0 auto" }}>
-          <h1
-            className="whitespace-nowrap"
-            style={{
-              ...cinzelDec,
-              fontSize: "clamp(2.1rem, 7.5vw, 5.8rem)",
-              fontWeight: 700,
-              color: "#f0ead8",
-              lineHeight: 1.05,
-              marginBottom: "0.75rem",
-              textShadow: "0 0 60px rgba(239,68,68,0.4)",
-            }}
-          >
-            Come With Me
+          <h1 className="mb-3 flex justify-center">
+            <span className="sr-only">Come With Me</span>
+            <img
+              src="/deck/cwm-title-cream-glow.png"
+              alt="Come With Me"
+              className="h-auto"
+              style={{ width: "min(680px, 90vw)" }}
+            />
           </h1>
 
           <p
             style={{
               ...cinzel,
+              fontWeight: 700,
               color: "#ef4444",
               fontSize: "clamp(0.9rem, 2.2vw, 1.25rem)",
               letterSpacing: "0.28em",
