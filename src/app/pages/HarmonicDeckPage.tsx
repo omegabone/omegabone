@@ -179,7 +179,10 @@ export function HarmonicDeckPage() {
               style={{ width: "min(560px, 88vw)" }}
             />
           </h1>
-          <p className="text-sm sm:text-base tracking-[0.28em] uppercase text-[#ef4444] font-medium">
+          <p
+            className="text-sm sm:text-base tracking-[0.28em] uppercase text-[#ef4444]"
+            style={{ fontFamily: "'Cinzel', serif", fontWeight: 700 }}
+          >
             Harmonic Deck
           </p>
         </header>
@@ -215,8 +218,18 @@ export function HarmonicDeckPage() {
             return (
               <section key={albumMeta.key}>
                 <div className="pb-4 mb-8 border-b border-[#f0ead8]/15">
-                  <h2 className="text-xl sm:text-2xl font-light tracking-[0.12em] uppercase text-[#f0ead8]">
-                    {albumMeta.title}
+                  <h2 className="text-xl sm:text-2xl tracking-[0.08em] text-[#f0ead8]">
+                    <span style={{ fontFamily: "'Cinzel Decorative', serif", fontWeight: 400 }}>
+                      Come With Me
+                    </span>
+                    {albumMeta.title.length > 12 && (
+                      <span
+                        className="ml-2"
+                        style={{ fontFamily: "'Cinzel', serif", fontWeight: 700 }}
+                      >
+                        {albumMeta.title.slice(13)}
+                      </span>
+                    )}
                   </h2>
                 </div>
 

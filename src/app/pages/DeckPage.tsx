@@ -37,10 +37,10 @@ interface AlbumMeta {
 }
 
 export const ALBUMS: AlbumMeta[] = [
-  { key: "CWM1", title: "Come With Me", subtitle: "10 Cards", coverSrc: "/deck/cwm1-album-cover.webp?v=20261230" },
-  { key: "CWM2", title: "Come With Me II: Fairytales", subtitle: "13 Cards", coverSrc: "/deck/cwm2-album-cover.webp?v=20261230" },
-  { key: "CWM3", title: "Come With Me III: The Network (XAisle)", subtitle: "33 Cards", coverSrc: "/deck/cwm3-album-cover.webp?v=20261230" },
-  { key: "CWM4", title: "Come With Me IV: MegaVerse 2030", subtitle: "22 Cards", coverSrc: "/deck/cwm4-album-cover.webp?v=20261230" },
+  { key: "CWM1", title: "Come With Me", subtitle: "10 Cards", coverSrc: "/deck/cwm1-album-cover.webp?v=20261230b" },
+  { key: "CWM2", title: "Come With Me II: Fairytales", subtitle: "13 Cards", coverSrc: "/deck/cwm2-album-cover.webp?v=20261230b" },
+  { key: "CWM3", title: "Come With Me III: The Network (XAisle)", subtitle: "33 Cards", coverSrc: "/deck/cwm3-album-cover.webp?v=20261230b" },
+  { key: "CWM4", title: "Come With Me IV: MegaVerse 2030", subtitle: "22 Cards", coverSrc: "/deck/cwm4-album-cover.webp?v=20261230b" },
 ];
 
 export const DECK_CARDS: DeckCard[] = [
@@ -366,8 +366,18 @@ export function DeckPage() {
             return (
               <section key={albumMeta.key}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 mb-8 border-b border-[#f0ead8]/15">
-                  <h2 className="text-xl sm:text-2xl font-light tracking-[0.12em] uppercase text-[#f0ead8]">
-                    {albumMeta.title}
+                  <h2 className="text-xl sm:text-2xl tracking-[0.08em] text-[#f0ead8]">
+                    <span style={{ fontFamily: "'Cinzel Decorative', serif", fontWeight: 400 }}>
+                      Come With Me
+                    </span>
+                    {albumMeta.title.length > 12 && (
+                      <span
+                        className="ml-2"
+                        style={{ fontFamily: "'Cinzel', serif", fontWeight: 700 }}
+                      >
+                        {albumMeta.title.slice(13)}
+                      </span>
+                    )}
                   </h2>
                   <p className="text-xs tracking-[0.2em] uppercase text-[#f0ead8]/55">
                     {lockedCount} / {albumCards.length} Complete
