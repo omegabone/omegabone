@@ -238,7 +238,7 @@ export function DeckPage() {
 
   return (
     <div className="min-h-screen bg-[#0c0c0c] text-[#f0ead8] flex flex-col">
-      <SiteHeader />
+      <SiteHeader theme="cwm" />
 
       <main className="flex-1 pt-28 pb-20 px-4 sm:px-8 max-w-7xl mx-auto w-full">
         {/* Header */}
