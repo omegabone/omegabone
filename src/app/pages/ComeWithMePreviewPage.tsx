@@ -514,7 +514,7 @@ export function ComeWithMePreviewPage() {
             CONCEIVED ACROSS THREE CONTINENTS
           </h2>
           <img
-            src="/cwm-preview/cwm-world-map.png"
+            src="/cwm-preview/cwm-world-map.png?v=20261230"
             alt="Conceived across three continents map"
             className="w-full h-auto rounded shadow-2xl mx-auto mb-8"
             style={{ border: "1px solid rgba(239,68,68,0.22)" }}
