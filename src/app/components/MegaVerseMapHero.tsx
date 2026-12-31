@@ -35,7 +35,7 @@ interface LandmarkFile {
   landmarks: Landmark[];
 }
 
-const STORAGE_KEY = "omegabone_megaverse_landmarks_v4";
+const STORAGE_KEY = "omegabone_megaverse_landmarks_v5";
 const STATIC_HTML_PATHS = new Set(["/birdsong", "/BirdSong", "/cwm", "/the-frequency-score.html"]);
 
 function isExternalHref(href: string): boolean {
