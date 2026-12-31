@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
+  { label: "The MegaVerse",          href: "/" },
   { label: "About",                  href: "/about" },
   { label: "Professional Experience", href: "/Professional_Experience" },
   { label: "Vocal Mastery for Entrepreneurs", href: "/Vocal_Mastery" },
