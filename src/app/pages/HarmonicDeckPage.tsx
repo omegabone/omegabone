@@ -65,7 +65,17 @@ const PUBLIC_CARD_IDS = new Set<string>([
 ]);
 
 const PUBLIC_SONG_OVERRIDES: Record<string, string> = {
+  "cwm2-01": "Glass Palace",
+  "cwm2-02": "Kingdom of Fallen Angels",
+  "cwm2-03": "Fairy",
+  "cwm3-01": "Malaysia",
+  "cwm3-09": "Learn 2 Sing",
+  "cwm3-13": "Valentine's",
   "cwm3-17": "NeuroSpicy",
+  "cwm3-18": "Shifting Timelines",
+  "cwm3-23": "Immigration",
+  "cwm3-27": "Wedding",
+  "cwm3-28": "Being",
   "cwm3-33": "Technomancy",
 };
 
