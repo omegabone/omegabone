@@ -37,7 +37,7 @@ interface AlbumMeta {
 }
 
 export const ALBUMS: AlbumMeta[] = [
-  { key: "CWM1", title: "Come With Me", subtitle: "10 Cards", coverSrc: "/deck/cwm1-album-cover.webp?v=20261230b" },
+  { key: "CWM1", title: "Come With Me", subtitle: "10 Cards", coverSrc: "/deck/cwm1-album-cover.webp?v=20261230c" },
   { key: "CWM2", title: "Come With Me II: Fairytales", subtitle: "13 Cards", coverSrc: "/deck/cwm2-album-cover.webp?v=20261230b" },
   { key: "CWM3", title: "Come With Me III: The Network (XAisle)", subtitle: "33 Cards", coverSrc: "/deck/cwm3-album-cover.webp?v=20261230b" },
   { key: "CWM4", title: "Come With Me IV: MegaVerse 2030", subtitle: "22 Cards", coverSrc: "/deck/cwm4-album-cover.webp?v=20261230b" },

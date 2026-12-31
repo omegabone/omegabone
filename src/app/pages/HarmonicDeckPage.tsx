@@ -100,6 +100,8 @@ export function HarmonicDeckPage() {
     id: string;
     src: string;
     title: string;
+    city?: string;
+    inverted?: boolean;
   }
 
   const visibleLightboxItems: LightboxItem[] = (() => {
@@ -120,6 +122,8 @@ export function HarmonicDeckPage() {
           id: c.id,
           src: c.src!,
           title: c.song,
+          city: c.album === "CWM1" ? c.subtitle : undefined,
+          inverted: c.id === "cwm1-01",
         });
       }
     }
@@ -267,6 +271,8 @@ export function HarmonicDeckPage() {
                   {albumCards.map((card) => {
                     const isLocked = Boolean(card.src);
                     const imgSrc = card.src || FRAME_BY_ELEMENT[card.element];
+                    const isInverted = card.id === "cwm1-01";
+                    const showCity = card.album === "CWM1" && Boolean(card.subtitle);
 
                     return (
                       <div
@@ -287,13 +293,22 @@ export function HarmonicDeckPage() {
                             src={imgSrc}
                             alt={card.song}
                             loading="lazy"
-                            className="w-full h-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)]"
+                            className={`w-full h-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)] ${
+                              isInverted ? "rotate-180" : ""
+                            }`}
                           />
                         </div>
 
-                        <p className="mt-3 text-center text-sm text-[#f0ead8] font-medium">
-                          {card.song}
-                        </p>
+                        <div className="mt-3 text-center">
+                          <p className="text-sm text-[#f0ead8] font-medium">
+                            {card.song}
+                          </p>
+                          {showCity && (
+                            <p className="text-xs text-[#f0ead8]/55 mt-0.5">
+                              {card.subtitle}
+                            </p>
+                          )}
+                        </div>
                       </div>
                     );
                   })}
@@ -356,14 +371,15 @@ export function HarmonicDeckPage() {
               alt={activeItem.title}
               onClick={() => setZoomed((z) => !z)}
               title={zoomed ? "Click to fit screen" : "Click to zoom in"}
-              className={
+              className={`${
                 zoomed
                   ? "w-[950px] max-w-none h-auto object-contain cursor-zoom-out drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
                   : "w-[min(950px,90vw)] max-h-[88vh] h-auto object-contain cursor-zoom-in drop-shadow-[0_20px_50px_rgba(0,0,0,0.95)]"
-              }
+              } ${activeItem.inverted ? "rotate-180" : ""}`}
             />
             <p className="mt-3 text-center text-base sm:text-lg text-[#f0ead8] font-medium">
               {activeItem.title}
+              {activeItem.city ? ` · ${activeItem.city}` : ""}
             </p>
             <p className="mt-1 text-center text-[11px] tracking-[0.18em] uppercase text-[#f0ead8]/45">
               {zoomed ? "Click image to fit screen" : "Click image to zoom in"}
