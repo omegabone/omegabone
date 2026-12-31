@@ -32,6 +32,11 @@
       "source": "/files",
       "destination": "https://claude.ai/code/artifact/9e26c22b-0d4d-41d8-a66a-d0d7fc60811e",
       "permanent": false
+    },
+    {
+      "source": "/the-frequency-score.html",
+      "destination": "/frequency_score.html",
+      "permanent": true
     }
   ],
   "rewrites": [

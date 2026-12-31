@@ -531,7 +531,7 @@ export function FrequencyPage() {
             </div>
           </div>
           <div className="centered" style={{ marginTop: 44 }}>
-            <a className="btn-primary" href="/the-frequency-score.html">Close the gap</a>
+            <a className="btn-primary" href="/frequency_score.html">Close the gap</a>
           </div>
         </div>
       </section>

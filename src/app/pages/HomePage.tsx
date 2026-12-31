@@ -548,7 +548,7 @@ export function HomePage() {
               </a>
 
               <a
-                href="/the-frequency-score.html"
+                href="/frequency_score.html"
                 className="w-full sm:w-auto border border-[#D4AF37]/50 hover:border-[#F5D56E] text-[#F6E7B8] font-semibold text-base px-8 py-4 rounded-xl hover:bg-[#D4AF37]/10 transition-all text-center"
               >
                 Take the Frequency Score Assessment

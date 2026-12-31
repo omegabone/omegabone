@@ -47,7 +47,7 @@ export function Footer({
       { label: "Singer's Handbook", href: "/Vocal_Mastery#resources" },
       ...(includeBandcampAndScore
         ? [
-            { label: "The Frequency Score", href: "/the-frequency-score.html", staticFile: true },
+            { label: "The Frequency Score", href: "/frequency_score.html", staticFile: true },
             { label: "Bandcamp", href: "https://omegabone.bandcamp.com/subscribe", external: true },
           ]
         : []),
