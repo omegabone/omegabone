@@ -64,7 +64,17 @@ const PUBLIC_CARD_IDS = new Set<string>([
   "cwm4-21", // Horizon (Three of Wands)
 ]);
 
-const PUBLIC_CARDS = DECK_CARDS.filter((c) => PUBLIC_CARD_IDS.has(c.id));
+const PUBLIC_SONG_OVERRIDES: Record<string, string> = {
+  "cwm3-17": "NeuroSpicy",
+  "cwm3-33": "Technomancy",
+};
+
+const PUBLIC_CARDS = DECK_CARDS.filter((c) => PUBLIC_CARD_IDS.has(c.id)).map(
+  (c) =>
+    PUBLIC_SONG_OVERRIDES[c.id]
+      ? { ...c, song: PUBLIC_SONG_OVERRIDES[c.id] }
+      : c
+);
 
 const ALBUM_PILL_LABEL: Record<AlbumKey, string> = {
   CWM1: "Come With Me",
