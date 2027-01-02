@@ -275,7 +275,7 @@ export function ComeWithMePreviewPage() {
                 boxShadow: "0 0 30px rgba(239,68,68,0.35)",
               }}
             >
-              Buy Album on Bandcamp <ExternalLink size={15} />
+              Buy the Come With Me release <ExternalLink size={15} />
             </a>
 
             <Link

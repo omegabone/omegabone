@@ -48,7 +48,7 @@ export function Footer({
       ...(includeBandcampAndScore
         ? [
             { label: "The Frequency Score", href: "/frequency_score.html", staticFile: true },
-            { label: "Bandcamp", href: "https://omegabone.bandcamp.com/subscribe", external: true },
+            { label: "Come With Me release", href: "https://omegabone.bandcamp.com/subscribe", external: true },
           ]
         : []),
     ],
@@ -70,7 +70,7 @@ export function Footer({
     { icon: <TikTokIcon size={20} />, label: "TikTok", href: "https://www.tiktok.com/@vocal.mastery?_r=1&_t=ZT-995ELhBOoMY" },
     { icon: <Youtube size={20} />, label: "YouTube", href: "https://www.youtube.com/omegabone" },
     ...(includeBandcampAndScore
-      ? [{ icon: <BandcampIcon size={20} />, label: "Bandcamp", href: "https://omegabone.bandcamp.com" }]
+      ? [{ icon: <BandcampIcon size={20} />, label: "Come With Me release", href: "https://omegabone.bandcamp.com" }]
       : []),
     { icon: <Facebook size={20} />, label: "Facebook", href: "https://www.facebook.com/groups/266096668213824/about" },
     { icon: <Linkedin size={20} />, label: "LinkedIn", href: "https://www.linkedin.com/in/omegabone/" },

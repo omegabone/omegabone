@@ -518,7 +518,7 @@ export function HomePage() {
                 className="inline-flex items-center justify-center font-bold text-base px-8 py-4 rounded-xl transition-all hover:brightness-110"
                 style={goldButtonStyle}
               >
-                Join the 4-Year Patron Circle on Bandcamp &rarr;
+                Join the 4-Year Patron Circle · Come With Me release &rarr;
               </a>
             </div>
           </div>
