@@ -33,25 +33,25 @@ const heroImage = "https://images.unsplash.com/photo-1765278249103-3ae1cce4eb9f?
 
 function L2SHero() {
   return (
-    <section className="relative min-h-screen bg-white pt-24 overflow-hidden">
+    <section className="relative bg-white pt-16 pb-12 lg:py-20 overflow-hidden">
       <div className="absolute top-0 right-0 w-1/2 h-full bg-[#f0fdf4] hidden lg:block" style={{ clipPath: "polygon(15% 0, 100% 0, 100% 100%, 0% 100%)" }} />
       <div className="absolute top-20 right-10 w-72 h-72 rounded-full bg-[#166534]/5 blur-3xl" />
       <div className="absolute bottom-20 left-10 w-56 h-56 rounded-full bg-[#166534]/8 blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-12 min-h-[calc(100vh-5rem)] py-16">
+        <div className="flex flex-col lg:flex-row items-center gap-10 py-6 lg:py-8">
           {/* Left */}
           <div className="flex-1 max-w-xl">
-            <div className="inline-flex items-center gap-2 bg-[#dcfce7] text-[#166534] px-4 py-2 rounded-full text-sm mb-6" style={{ fontWeight: 600 }}>
+            <div className="inline-flex items-center gap-2 bg-[#dcfce7] text-[#166534] px-4 py-2 rounded-full text-sm mb-5" style={{ fontWeight: 600 }}>
               <span className="w-2 h-2 rounded-full bg-[#166534] animate-pulse" />
               For Entrepreneurs, Coaches &amp; Content Creators
             </div>
 
-            <h1 className="text-black mb-6" style={{ fontSize: "clamp(2.4rem, 5vw, 3.8rem)", fontWeight: 800, lineHeight: 1.15, letterSpacing: "-0.03em" }}>You have a <span style={{ color: "#166534" }}>voice</span> worth hearing and a <span style={{ color: "#166534" }}>vision</span> worth sharing.</h1>
+            <h1 className="text-black mb-5" style={{ fontSize: "clamp(2.4rem, 5vw, 3.6rem)", fontWeight: 800, lineHeight: 1.12, letterSpacing: "-0.03em" }}>You have a <span style={{ color: "#166534" }}>voice</span> worth hearing and a <span style={{ color: "#166534" }}>vision</span> worth sharing.</h1>
 
-            <p className="text-gray-600 mb-8 text-lg" style={{ lineHeight: 1.7 }}>The only thing missing is the presence to make others feel it. Omega closes that gap in 90 days.</p>
+            <p className="text-gray-600 mb-7 text-lg" style={{ lineHeight: 1.7 }}>The only thing missing is the presence to make others feel it. Omega closes that gap in 90 days.</p>
 
-            <div className="flex flex-col sm:flex-row gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <a
                 href="https://calendar.app.google/Y83p7Rf5idJkdzKc6"
                 target="_blank"
@@ -62,10 +62,6 @@ function L2SHero() {
                 Book a Free 30-Min. Vocal Analysis
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </a>
-              <button className="flex items-center justify-center gap-3 text-black hover:text-[#166534] transition-colors group">
-                
-                
-              </button>
             </div>
 
             <div className="flex items-center gap-6 pt-6 border-t border-gray-100">
@@ -170,9 +166,9 @@ function L2SAbout() {
   ];
 
   return (
-    <section id="about" className="py-24 bg-white">
+    <section id="about" className="py-14 lg:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
           <div className="hidden lg:flex flex-1 relative">
             <div className="relative max-w-md mx-auto">
               <div className="rounded-3xl overflow-hidden shadow-2xl">
@@ -231,7 +227,7 @@ const l2sPrograms = [
     tag: "Start Here",
     tagColor: "bg-[#dcfce7] text-[#166534]",
     title: "The 30-Day Founder Voice Intensive",
-    subtitle: "30-Day Programme · 6 Private Sessions",
+    subtitle: "30-Day Program · 6 Private Sessions",
     highlight: false,
     description:
       "Song is the fastest way to unlock the voice you already have. In 30 days, you learn to breathe into your words, land your pauses, and carry real conviction in your tone. One coached song. One transformed voice. Skills that travel straight into your next pitch, podcast, or presentation.",
@@ -250,10 +246,10 @@ const l2sPrograms = [
     tag: "Most Requested",
     tagColor: "bg-[#dcfce7] text-[#166534]",
     title: "The 90-Day Keynote Authority Blueprint",
-    subtitle: "90-Day Programme · 60 Sessions + Live Performance",
+    subtitle: "90-Day Program · 60 Sessions + Live Performance",
     highlight: true,
     description:
-      "Most communication training tells you what to say. This programme changes how your voice carries it. Over 90 days, song is your training ground. By the end, you perform live in front of a real audience and walk away with vocal authority that no workshop, course, or keynote training can replicate.",
+      "Most communication training tells you what to say. This program changes how your voice carries it. Over 90 days, song is your training ground. By the end, you perform live in front of a real audience and walk away with vocal authority that no workshop, course, or keynote training can replicate.",
     features: [
       "2.5 hrs per week (30 min daily), flexible depending on your schedule",
       "Detailed instruction practice guide after each session",
@@ -348,15 +344,15 @@ function L2SProgramCard({ program }: { program: typeof l2sPrograms[0] }) {
 
 function L2SPrograms() {
   return (
-    <section id="programs" className="py-24 bg-[#f0fdf4]">
+    <section id="programs" className="py-14 lg:py-16 bg-[#f0fdf4]">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center gap-2 bg-[#dcfce7] text-[#166534] text-xs px-4 py-2 rounded-full mb-5" style={{ fontWeight: 700, letterSpacing: "0.06em" }}>
-            <Sparkles size={13} /> LEARN 2 SING · COMMUNICATION PROGRAMMES
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 bg-[#dcfce7] text-[#166534] text-xs px-4 py-2 rounded-full mb-4" style={{ fontWeight: 700, letterSpacing: "0.06em" }}>
+            <Sparkles size={13} /> VOCAL MASTERY FOR ENTREPRENEURS · COMMUNICATION PROGRAMS
           </div>
           <h2
-            className="text-black mb-5"
+            className="text-black mb-4"
             style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.03em" }}
           >
             Same message. Trained voice.
@@ -364,20 +360,15 @@ function L2SPrograms() {
             <span className="text-[#166534]">Completely different result.</span>
           </h2>
           <p className="text-gray-600 text-lg max-w-xl mx-auto" style={{ lineHeight: 1.7 }}>
-            Every programme below is designed for one outcome: a voice that commands attention, builds trust, and makes your message impossible to ignore. Choose the level that fits where you are today.
+            Every program below is designed for one outcome: a voice that commands attention, builds trust, and makes your message impossible to ignore. Choose the level that fits where you are today.
           </p>
         </div>
 
         {/* Program Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           {l2sPrograms.map((program, i) => (
             <L2SProgramCard key={i} program={program} />
           ))}
-        </div>
-
-        {/* Downsell: Group Workshop */}
-        <div className="bg-white rounded-3xl border border-[#bbf7d0] shadow-sm overflow-hidden">
-          
         </div>
       </div>
     </section>
@@ -389,9 +380,9 @@ function L2SVideoSection() {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <section className="py-24 bg-white overflow-hidden">
+    <section className="py-14 lg:py-16 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
           <div className="flex-1 max-w-lg">
             <p className="text-[#166534] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
               The Results Speak
@@ -402,7 +393,7 @@ function L2SVideoSection() {
             >Entrepreneurs who train their voice don't just speak better, they lead rooms</h2>
             <p className="text-gray-600 mb-8" style={{ lineHeight: 1.8 }}>Watch coaches, creators, and founders go from hesitant speakers to voices that command instant attention. The moment a client says "you sound completely different", that's exactly what Omega trains you for. It happens faster than you think.</p>
 
-            <div className="grid grid-cols-2 gap-5 mb-10">
+            <div className="grid grid-cols-2 gap-5">
               {[
                 { number: "21 days", desc: "Average time to notice a measurable shift in vocal confidence and presence" },
                 { number: "94%", desc: "Report their audiences, clients, or teams respond more positively after training" },
@@ -415,40 +406,41 @@ function L2SVideoSection() {
                 </div>
               ))}
             </div>
-
-            
           </div>
 
-          <div className="flex-1 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl cursor-pointer group" onClick={() => setPlaying(true)}>
-              <img
-                src={videoThumbImg}
-                alt="Student performing on stage"
-                className="w-full h-[420px] object-cover transition-transform group-hover:scale-105 duration-700"
-              />
-              {!playing && (
+          <div className="flex-[1.35] w-full relative">
+            <div
+              className="relative rounded-3xl overflow-hidden shadow-2xl bg-black aspect-video lg:aspect-auto lg:h-[460px] cursor-pointer group"
+              onClick={() => !playing && setPlaying(true)}
+            >
+              {!playing ? (
                 <>
-                  <div className="absolute inset-0 bg-black/40" />
+                  <img
+                    src={videoThumbImg}
+                    alt="Student performing on stage"
+                    className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-700"
+                  />
+                  <div className="absolute inset-0 bg-black/35" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
                       <Play size={28} fill="#166534" className="text-[#166534] ml-1" />
                     </div>
                   </div>
-                  <div className="absolute bottom-6 left-6 right-6">
-                    <p className="text-white text-sm" style={{ fontWeight: 600 }}>🎙️ "I finally learned how to express myself. People actually feel what I'm saying now."</p>
+                  <div className="absolute bottom-5 left-6 right-6">
+                    <p className="text-white text-sm" style={{ fontWeight: 600 }}>
+                      🎙️ &ldquo;I finally learned how to express myself. People actually feel what I&apos;m saying now.&rdquo;
+                    </p>
                   </div>
                 </>
-              )}
-              {playing && (
-                <div className="absolute inset-0 bg-black flex items-center justify-center">
-                  <iframe
-                    className="w-full h-full"
-                    src="https://www.youtube.com/embed/cgKQi6yW5w4?autoplay=1&start=1402"
-                    title="Student transformation"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
+              ) : (
+                <iframe
+                  className="w-full h-full border-0"
+                  src="https://www.youtube.com/embed/cgKQi6yW5w4?autoplay=1&start=1402&rel=0"
+                  title="Student transformation"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
               )}
             </div>
             <div className="absolute -bottom-8 -left-8 w-40 h-40 bg-[#dcfce7] rounded-3xl -z-10" />
@@ -494,7 +486,7 @@ const testimonials = [
     name: "Kenji Mori",
     role: "Leadership Coach & Corporate Trainer",
     avatar: "https://images.unsplash.com/photo-1701463387028-3947648f1337?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhc2lhbiUyMG1hbGUlMjBidXNpbmVzcyUyMGNvYWNoJTIwcHJvZmVzc2lvbmFsJTIwcG9ydHJhaXR8ZW58MXx8fHwxNzcyNDc5ODkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-    text: "My clients lead teams of 50 to 500 people. I teach communication for a living. And yet, after my first session with Omega, I realised I had been communicating at maybe 60% of my potential: tight jaw, shallow breath, no real command in my tone.\n\nThe singing exercises felt strange at first for a leadership trainer. But within a month I noticed my clients leaning forward in their chairs. My voice had weight behind it. One CEO told me: 'When you speak, people listen differently.' That's the transformation Omega delivers.",
+    text: "My clients lead teams of 50 to 500 people. I teach communication for a living. And yet, after my first session with Omega, I realized I had been communicating at maybe 60% of my potential: tight jaw, shallow breath, no real command in my tone.\n\nThe singing exercises felt strange at first for a leadership trainer. But within a month I noticed my clients leaning forward in their chairs. My voice had weight behind it. One CEO told me: 'When you speak, people listen differently.' That's the transformation Omega delivers.",
     stars: 5,
   },
 ];
@@ -506,9 +498,9 @@ function L2STestimonials() {
   const t = testimonials[current];
 
   return (
-    <section id="testimonials" className="py-24 bg-[#f0fdf4]">
+    <section id="testimonials" className="py-14 lg:py-16 bg-[#f0fdf4]">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <p className="text-[#166534] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
             Student Stories
           </p>
@@ -623,9 +615,9 @@ function L2SFreeResources() {
     <>
       <ResourceDownloadModal resource={activeResource} onClose={closePopup} />
 
-    <section id="resources" className="py-24 bg-white">
+    <section id="resources" className="py-14 lg:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
           <div className="flex-1">
             <p className="text-[#166534] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
               Free Resources
@@ -708,9 +700,9 @@ function L2SBlogSection() {
   const { posts: livePosts, isLoading } = useBlogspotFeed("https://learn2communicatewithsong.blogspot.com");
   const posts = isLoading ? [] : livePosts.slice(0, 3);
   return (
-    <section id="blog" className="py-24 bg-[#f0fdf4]">
+    <section id="blog" className="py-14 lg:py-16 bg-[#f0fdf4]">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-[#166534] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>The Blog</p>
             <h2 className="text-black" style={{ fontSize: "clamp(2rem, 4vw, 2.4rem)", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.02em" }}>
@@ -781,7 +773,7 @@ function L2SCTASection() {
   };
 
   return (
-    <section id="get-started" className="py-24 bg-[#166534] relative overflow-hidden">
+    <section id="get-started" className="py-16 bg-[#166534] relative overflow-hidden">
       <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-white/5 -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-white/5 translate-x-1/2 translate-y-1/2" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-5">

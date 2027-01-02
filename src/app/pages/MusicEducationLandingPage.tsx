@@ -173,9 +173,9 @@ export function MusicEducationLandingPage() {
 
   const credentials = [
     "B.S. Music Education, North Carolina A&T State University",
-    "California Clear Multiple Subject Teaching Credential, valid through 2030",
+    "California Single Subject Teaching Credential (Music & English Language, #240100605, valid through January 2030)",
     "Orff-Schulwerk Level I Certification",
-    "German, Professional Working Proficiency",
+    "German Language Certificate B1, Professional Working Proficiency",
   ];
 
   return (

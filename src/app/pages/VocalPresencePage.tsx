@@ -38,25 +38,25 @@ const heroImage = "https://images.unsplash.com/photo-1765278249103-3ae1cce4eb9f?
 
 function VPHero() {
   return (
-    <section className="relative min-h-screen bg-white pt-24 overflow-hidden">
+    <section className="relative bg-white pt-16 pb-12 lg:py-20 overflow-hidden">
       <div className="absolute top-0 right-0 w-1/2 h-full bg-[#f5f0ff] hidden lg:block" style={{ clipPath: "polygon(15% 0, 100% 0, 100% 100%, 0% 100%)" }} />
       <div className="absolute top-20 right-10 w-72 h-72 rounded-full bg-[#554274]/5 blur-3xl" />
       <div className="absolute bottom-20 left-10 w-56 h-56 rounded-full bg-[#554274]/8 blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-12 min-h-[calc(100vh-5rem)] py-16">
+        <div className="flex flex-col lg:flex-row items-center gap-10 py-6 lg:py-8">
           {/* Left */}
           <div className="flex-1 max-w-xl">
-            <div className="inline-flex items-center gap-2 bg-[#ede8f5] text-[#554274] px-4 py-2 rounded-full text-sm mb-6" style={{ fontWeight: 600 }}>
+            <div className="inline-flex items-center gap-2 bg-[#ede8f5] text-[#554274] px-4 py-2 rounded-full text-sm mb-5" style={{ fontWeight: 600 }}>
               <span className="w-2 h-2 rounded-full bg-[#554274] animate-pulse" />
               For your inner child who always knew they could sing
             </div>
 
-            <h1 className="text-black mb-6" style={{ fontSize: "clamp(2rem, 5vw, 3.8rem)", fontWeight: 800, lineHeight: 1.15, letterSpacing: "-0.03em" }}>You have a powerful voice. You felt it as a child. This is the moment you <span style={{ color: "#554274" }}>finally</span> start <span style={{ color: "#554274" }}>singing</span>.</h1>
+            <h1 className="text-black mb-5" style={{ fontSize: "clamp(2rem, 5vw, 3.6rem)", fontWeight: 800, lineHeight: 1.12, letterSpacing: "-0.03em" }}>You have a powerful voice. You felt it as a child. This is the moment you <span style={{ color: "#554274" }}>finally</span> start <span style={{ color: "#554274" }}>singing</span>.</h1>
 
-            <p className="text-gray-600 mb-8 text-lg" style={{ lineHeight: 1.7 }}>This is not a coincidence. You were drawn here for a reason. Omega works with people exactly like you, ready to finally use the voice they have carried their whole life.</p>
+            <p className="text-gray-600 mb-7 text-lg" style={{ lineHeight: 1.7 }}>This is not a coincidence. You were drawn here for a reason. Omega works with people exactly like you, ready to finally use the voice they have carried their whole life.</p>
 
-            <div className="flex flex-col sm:flex-row gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <a
                 href="https://calendar.app.google/Y83p7Rf5idJkdzKc6"
                 target="_blank"
@@ -67,10 +67,6 @@ function VPHero() {
                 Book a Free 30-Min. Roadmap Session
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </a>
-              <button className="flex items-center justify-center gap-3 text-black hover:text-[#554274] transition-colors group">
-                
-                
-              </button>
             </div>
 
             <div className="flex items-center gap-6 pt-6 border-t border-gray-100">
@@ -175,9 +171,9 @@ function VPAbout() {
   ];
 
   return (
-    <section id="about" className="py-24 bg-white">
+    <section id="about" className="py-14 lg:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
           <div className="hidden lg:flex flex-1 relative">
             <div className="relative max-w-md mx-auto">
               <div className="rounded-3xl overflow-hidden shadow-2xl">
@@ -207,7 +203,7 @@ function VPAbout() {
               style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.02em" }}
             >You didn't miss your window.</h2>
 
-            <p className="text-gray-600 mb-5" style={{ lineHeight: 1.8 }}>Most people who come to Omega weren't trained vocalist. They were people who grew up singing softly in empty rooms. Who got emotional at concerts for reasons they couldn't explain. Who carried a quiet belief, for years, that their voice was meant to do something but never had a single person show them how.</p>
+            <p className="text-gray-600 mb-5" style={{ lineHeight: 1.8 }}>Most people who come to Omega weren't trained vocalists. They were people who grew up singing softly in empty rooms. Who got emotional at concerts for reasons they couldn't explain. Who carried a quiet belief, for years, that their voice was meant to do something but never had a single person show them how.</p>
             <p className="text-gray-600 mb-5" style={{ lineHeight: 1.8 }}>Omega's method doesn't start with scales. It starts with you; your specific voice, your specific blocks, the exact place where you stopped trusting yourself. From there, she builds something that isn't just about singing: it's about learning to take up space with your voice in every situation that matters.</p>
             <p className="text-gray-600 mb-8" style={{ lineHeight: 1.8 }}>In 90 days, most students don't just find a singing voice. They find a confidence that travels. Into daily conversations. Into presentations. Into sales calls and every room where they used to go quiet.</p>
 
@@ -236,7 +232,7 @@ const vpPrograms = [
     tag: "Start Here",
     tagColor: "bg-[#ede8f5] text-[#554274]",
     title: "Sing Your First Full Song in 30 Days, Even If You've Never Had a Lesson",
-    subtitle: "30-Day Programme",
+    subtitle: "30-Day Program",
     highlight: false,
     description:
       "You have been humming in the car for years. This is the month you stop hiding. 1.5 hours of private coaching every week, one song that means something to you, and the foundation to keep growing long after the 30 days are done.",
@@ -256,7 +252,7 @@ const vpPrograms = [
     tag: "Most Requested",
     tagColor: "bg-black text-white",
     title: "From First Note to Real Concert in 90 Days, Guaranteed",
-    subtitle: "90-Day Programme · 24 Private Sessions",
+    subtitle: "90-Day Program · 24 Private Sessions",
     highlight: true,
     description:
       "Most people go their entire lives never hearing their own voice fill a room. You won't be one of them. Twenty-four sessions, six songs coached to performance level, and a real concert. Your night, your terms, your audience.",
@@ -283,10 +279,10 @@ const vpPrograms = [
     tag: "Maximum Results",
     tagColor: "bg-[#ede8f5] text-[#554274]",
     title: "From Blank Page to Professional Album in 14 Weeks, Done With You",
-    subtitle: "3.5-Month Programme · Write, Perform & Record",
+    subtitle: "3.5-Month Program · Write, Perform & Record",
     highlight: false,
     description:
-      "You don't just have a voice. You have a story. This is the programme that turns one into the other, from your first note to a complete, professionally produced original album in under four months.",
+      "You don't just have a voice. You have a story. This is the program that turns one into the other, from your first note to a complete, professionally produced original album in under four months.",
     features: [
       "The Complete Song System foundation (weeks 1 to 2)",
       "6 private songwriting sessions: Omega helps you find the song inside the story",
@@ -424,33 +420,29 @@ function VPProgramCard({ program }: { program: typeof vpPrograms[0] }) {
 
 function VPPrograms() {
   return (
-    <section id="programs" className="py-24 bg-[#f8f5fc]">
+    <section id="programs" className="py-14 lg:py-16 bg-[#f8f5fc]">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center gap-2 bg-[#ede8f5] text-[#554274] text-xs px-4 py-2 rounded-full mb-5" style={{ fontWeight: 700, letterSpacing: "0.06em" }}>
-            <Sparkles size={13} /> VOCAL PRESENCE · SINGING PROGRAMMES
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 bg-[#ede8f5] text-[#554274] text-xs px-4 py-2 rounded-full mb-4" style={{ fontWeight: 700, letterSpacing: "0.06em" }}>
+            <Sparkles size={13} /> LEARN 2 SING · SINGING PROGRAMS
           </div>
           <h2
-            className="text-black mb-5"
+            className="text-black mb-4"
             style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.03em" }}
           >
-            Choose the programme
+            Choose the program
             <br />
             <span className="text-[#554274]">that fits where you are right now.</span>
           </h2>
-          
         </div>
 
         {/* Program Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-start">
           {vpPrograms.map((program, i) => (
             <VPProgramCard key={i} program={program} />
           ))}
         </div>
-
-        {/* Downsell - Group Workshop */}
-        
       </div>
     </section>
   );
@@ -461,9 +453,9 @@ function VPVideoSection() {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <section className="py-24 bg-white overflow-hidden">
+    <section className="py-14 lg:py-16 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
           <div className="flex-1 max-w-lg">
             <p className="text-[#554274] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
               The Results Speak
@@ -476,7 +468,7 @@ function VPVideoSection() {
             </h2>
             <p className="text-gray-600 mb-8" style={{ lineHeight: 1.8 }}>Watch students go from "I could never do this" to performing with full presence and genuine ease. The moment everything clicks is different for every person, but it always comes. And when it does, it does not stay in the music. It moves into every other part of how they show up in the world.</p>
 
-            <div className="grid grid-cols-2 gap-5 mb-10">
+            <div className="grid grid-cols-2 gap-5">
               {[
                 { number: "21 days", desc: "Average time before students say 'I sound completely different'" },
                 { number: "94%", desc: "Report a confidence that moves beyond singing into daily communication and relationships" },
@@ -489,40 +481,41 @@ function VPVideoSection() {
                 </div>
               ))}
             </div>
-
-            
           </div>
 
-          <div className="flex-1 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl cursor-pointer group" onClick={() => setPlaying(true)}>
-              <img
-                src={videoThumbImg}
-                alt="Student performing on stage"
-                className="w-full h-[420px] object-cover transition-transform group-hover:scale-105 duration-700"
-              />
-              {!playing && (
+          <div className="flex-[1.35] w-full relative">
+            <div
+              className="relative rounded-3xl overflow-hidden shadow-2xl bg-black aspect-video lg:aspect-auto lg:h-[460px] cursor-pointer group"
+              onClick={() => !playing && setPlaying(true)}
+            >
+              {!playing ? (
                 <>
-                  <div className="absolute inset-0 bg-black/40" />
+                  <img
+                    src={videoThumbImg}
+                    alt="Student performing on stage"
+                    className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-700"
+                  />
+                  <div className="absolute inset-0 bg-black/35" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
                       <Play size={28} fill="#554274" className="text-[#554274] ml-1" />
                     </div>
                   </div>
-                  <div className="absolute bottom-6 left-6 right-6">
-                    <p className="text-white text-sm" style={{ fontWeight: 600 }}>🎤 "I stopped apologising for my voice. In lessons. And in life."</p>
+                  <div className="absolute bottom-5 left-6 right-6">
+                    <p className="text-white text-sm" style={{ fontWeight: 600 }}>
+                      🎤 &ldquo;I stopped apologizing for my voice. In lessons. And in life.&rdquo;
+                    </p>
                   </div>
                 </>
-              )}
-              {playing && (
-                <div className="absolute inset-0 bg-black flex items-center justify-center">
-                  <iframe
-                    className="w-full h-full"
-                    src="https://www.youtube.com/embed/cgKQi6yW5w4?autoplay=1&start=1402"
-                    title="Student transformation"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
+              ) : (
+                <iframe
+                  className="w-full h-full border-0"
+                  src="https://www.youtube.com/embed/cgKQi6yW5w4?autoplay=1&start=1402&rel=0"
+                  title="Student transformation"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
               )}
             </div>
             <div className="absolute -bottom-8 -left-8 w-40 h-40 bg-[#ede8f5] rounded-3xl -z-10" />
@@ -561,9 +554,9 @@ function VPFreeResources() {
     <>
       <ResourceDownloadModal resource={activeResource} onClose={() => setActiveResource(null)} />
 
-    <section id="resources" className="py-24 bg-white">
+    <section id="resources" className="py-14 lg:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
           <div className="flex-1">
             <p className="text-[#554274] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
               Free Resources
@@ -642,9 +635,9 @@ function VPBlogSection() {
   const { posts: blogspotPosts, isLoading } = useBlogspot();
   const posts = blogspotPosts.slice(0, 3);
   return (
-    <section id="blog" className="py-24 bg-[#f8f5fc]">
+    <section id="blog" className="py-14 lg:py-16 bg-[#f8f5fc]">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-[#554274] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>The Blog</p>
             <h2 className="text-black" style={{ fontSize: "clamp(2rem, 4vw, 2.4rem)", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.02em" }}>
@@ -711,7 +704,7 @@ function VPCTASection() {
   };
 
   return (
-    <section id="get-started" className="py-24 bg-[#554274] relative overflow-hidden">
+    <section id="get-started" className="py-16 bg-[#554274] relative overflow-hidden">
       <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-white/5 -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-white/5 translate-x-1/2 translate-y-1/2" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-5">
@@ -766,7 +759,7 @@ export function VocalPresencePage() {
       <LogoCarousel />
       <VPPrograms />
       <VPVideoSection />
-      <Testimonials />
+      <Testimonials accent="purple" />
       <VPFreeResources />
       <VPBlogSection />
       <VPCTASection />

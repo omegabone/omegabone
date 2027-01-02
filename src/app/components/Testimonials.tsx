@@ -43,8 +43,17 @@ const testimonials = [
   },
 ];
 
-export function Testimonials() {
+export function Testimonials({ accent = "blue" }: { accent?: "blue" | "purple" } = {}) {
   const [current, setCurrent] = useState(0);
+  const isPurple = accent === "purple";
+  const sectionBg = isPurple ? "bg-[#f8f5fc]" : "bg-[#f4f7fc]";
+  const textAccent = isPurple ? "text-[#554274]" : "text-[#1e3a8a]";
+  const softBg = isPurple ? "bg-[#ede8f5]" : "bg-[#e8eefc]";
+  const softQuote = isPurple ? "text-[#ede8f5]" : "text-[#e8eefc]";
+  const borderAccent = isPurple ? "border-[#554274]/20" : "border-[#1e3a8a]/20";
+  const solidBg = isPurple ? "bg-[#554274]" : "bg-[#1e3a8a]";
+  const hoverSolidBg = isPurple ? "hover:bg-[#432f5c]" : "hover:bg-[#172e6e]";
+  const hoverOutline = isPurple ? "hover:border-[#554274] hover:text-[#554274]" : "hover:border-[#1e3a8a] hover:text-[#1e3a8a]";
 
   const prev = () => setCurrent((c) => (c === 0 ? testimonials.length - 1 : c - 1));
   const next = () => setCurrent((c) => (c === testimonials.length - 1 ? 0 : c + 1));
@@ -52,11 +61,11 @@ export function Testimonials() {
   const t = testimonials[current];
 
   return (
-    <section id="testimonials" className="py-12 sm:py-14 bg-[#f4f7fc]">
+    <section id="testimonials" className={`py-12 sm:py-14 ${sectionBg}`}>
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-[#1e3a8a] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
+          <p className={`${textAccent} text-sm mb-3 uppercase tracking-widest`} style={{ fontWeight: 700 }}>
             Student Stories
           </p>
           <h2
@@ -71,7 +80,7 @@ export function Testimonials() {
         <div className="max-w-4xl mx-auto">
           <div className="bg-white rounded-3xl shadow-xl p-6 sm:p-10 md:p-14 relative overflow-hidden border border-gray-100">
             {/* Quote mark */}
-            <Quote size={48} className="text-[#e8eefc] absolute top-6 right-6 sm:top-8 sm:right-10" strokeWidth={1} />
+            <Quote size={48} className={`${softQuote} absolute top-6 right-6 sm:top-8 sm:right-10`} strokeWidth={1} />
 
             {/* Stars */}
             <div className="flex gap-1 mb-6">
@@ -98,10 +107,10 @@ export function Testimonials() {
             {/* Author */}
             <div className="flex items-center gap-4">
               {t.avatar ? (
-                <img src={t.avatar} alt={t.name} className="w-14 h-14 rounded-full object-cover border-2 border-[#1e3a8a]/20" loading="lazy" />
+                <img src={t.avatar} alt={t.name} className={`w-14 h-14 rounded-full object-cover border-2 ${borderAccent}`} loading="lazy" />
               ) : (
-                <div className="w-14 h-14 rounded-full bg-[#e8eefc] border-2 border-[#1e3a8a]/20 flex items-center justify-center shrink-0">
-                  <span className="text-[#1e3a8a] text-lg" style={{ fontWeight: 700 }}>VP</span>
+                <div className={`w-14 h-14 rounded-full ${softBg} border-2 ${borderAccent} flex items-center justify-center shrink-0`}>
+                  <span className={`${textAccent} text-lg`} style={{ fontWeight: 700 }}>VP</span>
                 </div>
               )}
               <div>
@@ -119,7 +128,7 @@ export function Testimonials() {
                   key={i}
                   onClick={() => setCurrent(i)}
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    i === current ? "bg-[#1e3a8a] w-8" : "bg-gray-200 w-2 hover:bg-gray-400"
+                    i === current ? `${solidBg} w-8` : "bg-gray-200 w-2 hover:bg-gray-400"
                   }`}
                 />
               ))}
@@ -127,13 +136,13 @@ export function Testimonials() {
             <div className="flex gap-3">
               <button
                 onClick={prev}
-                className="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center hover:border-[#1e3a8a] hover:text-[#1e3a8a] transition-colors"
+                className={`w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center ${hoverOutline} transition-colors`}
               >
                 <ChevronLeft size={20} />
               </button>
               <button
                 onClick={next}
-                className="w-12 h-12 rounded-full bg-[#1e3a8a] text-white flex items-center justify-center hover:bg-[#172e6e] transition-colors"
+                className={`w-12 h-12 rounded-full ${solidBg} text-white flex items-center justify-center ${hoverSolidBg} transition-colors`}
               >
                 <ChevronRight size={20} />
               </button>

@@ -47,36 +47,39 @@ export function VideoSection() {
           </div>
 
           {/* Video */}
-          <div className="flex-1 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl cursor-pointer group" onClick={() => setPlaying(true)}>
-              <ImageWithFallback
-                src={studentPhoto}
-                alt="Student performance"
-                className="w-full h-[420px] object-cover transition-transform group-hover:scale-105 duration-700"
-              />
-              {!playing && (
+          <div className="flex-[1.35] w-full relative">
+            <div
+              className="relative rounded-3xl overflow-hidden shadow-2xl bg-black aspect-video lg:aspect-auto lg:h-[460px] cursor-pointer group"
+              onClick={() => !playing && setPlaying(true)}
+            >
+              {!playing ? (
                 <>
-                  <div className="absolute inset-0 bg-black/40" />
+                  <ImageWithFallback
+                    src={studentPhoto}
+                    alt="Student performance"
+                    className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-700"
+                  />
+                  <div className="absolute inset-0 bg-black/35" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
                       <Play size={28} fill="#1e3a8a" className="text-[#1e3a8a] ml-1" />
                     </div>
                   </div>
-                  <div className="absolute bottom-6 left-6 right-6">
-                    <p className="text-white text-sm" style={{ fontWeight: 600 }}>🎬 Watch Leyna, Jeong Ha and Yuuki record their first music video cover, recorded by Ayan</p>
+                  <div className="absolute bottom-5 left-6 right-6">
+                    <p className="text-white text-sm" style={{ fontWeight: 600 }}>
+                      🎬 Watch Leyna, Jeong Ha and Yuuki record their first music video cover, recorded by Ayan
+                    </p>
                   </div>
                 </>
-              )}
-              {playing && (
-                <div className="absolute inset-0 bg-black flex items-center justify-center">
-                  <iframe
-                    className="w-full h-full bg-[#fffefe00]"
-                    src="https://www.youtube.com/embed/_K_4PeLnCMU?autoplay=1"
-                    title="Student transformation video"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
+              ) : (
+                <iframe
+                  className="w-full h-full border-0"
+                  src="https://www.youtube.com/embed/_K_4PeLnCMU?autoplay=1&rel=0"
+                  title="Student transformation video"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
               )}
             </div>
 
