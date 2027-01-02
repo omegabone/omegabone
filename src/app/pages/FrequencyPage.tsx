@@ -906,7 +906,7 @@ export function FrequencyPage() {
           <div className="fork-video">
             {status === "success" ? (
               <p className="subline" style={{ color: "var(--freq-gold)" }}>
-                Check your inbox — the lesson is on its way.
+                Check your inbox. The lesson is on its way.
               </p>
             ) : (
               <form
@@ -937,7 +937,7 @@ export function FrequencyPage() {
                 </button>
                 {status === "error" && (
                   <p className="subline" style={{ width: "100%", color: "var(--freq-gold)", fontSize: 14 }}>
-                    Something went wrong — try again in a moment.
+                    Something went wrong. Try again in a moment.
                   </p>
                 )}
               </form>
@@ -971,6 +971,19 @@ export function FrequencyPage() {
         <a className="btn-primary" href="https://calendar.app.google/Y83p7Rf5idJkdzKc6" target="_blank" rel="noopener noreferrer">Book Your Frequency Call</a>
       </div>
     </div>
+    <p
+      style={{
+        background: "#140406",
+        color: "rgba(244, 239, 230, 0.55)",
+        textAlign: "center",
+        fontSize: 12,
+        padding: "20px 16px",
+        borderTop: "1px solid rgba(244, 239, 230, 0.1)",
+        margin: 0,
+      }}
+    >
+      © QB1 Edutainment 2027
+    </p>
     <Footer />
     </>
   );

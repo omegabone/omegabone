@@ -381,7 +381,7 @@ export function ComeWithMePreviewPage() {
                       >
                         <img
                           src={track.cardSrc}
-                          alt={`${track.title} — ${track.arcana}`}
+                          alt={`${track.title} · ${track.arcana}`}
                           loading="lazy"
                           className="w-full h-auto object-contain select-none"
                           style={{ maxHeight: "290px" }}
@@ -740,6 +740,9 @@ export function ComeWithMePreviewPage() {
         </div>
       )}
 
+      <p className="bg-[#080707] text-[#a89f8d]/60 text-center text-xs py-5 border-t border-white/10">
+        © QB1 Edutainment 2027
+      </p>
       <Footer />
     </div>
   );

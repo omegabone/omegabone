@@ -99,7 +99,7 @@ export function HarmonicDeckPage() {
   const [zoomed, setZoomed] = useState(false);
 
   useEffect(() => {
-    document.title = "Come With Me · Harmonic Deck — Omega Bone";
+    document.title = "Come With Me · Harmonic Deck | Omega Bone";
   }, []);
 
   const visibleAlbums = ALBUMS.filter(
@@ -398,6 +398,9 @@ export function HarmonicDeckPage() {
         </div>
       )}
 
+      <p className="bg-[#0c0a0a] text-[#f0ead8]/45 text-center text-xs py-5 border-t border-white/10">
+        © QB1 Edutainment 2027
+      </p>
       <Footer />
     </div>
   );

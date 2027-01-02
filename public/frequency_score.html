@@ -15,7 +15,7 @@
      System: obsidian ground, ruby accent, gold + bronze metallics,
      Cinzel (titles, small caps, UI) / EB Garamond (headlines,
      sublines italic, body).
-     Deliberate single-world design — CwM does not switch to light
+     Deliberate single-world design · CwM does not switch to light
      mode, so colors are painted explicitly rather than theme-swapped.
      ============================================================ */
 
@@ -256,7 +256,7 @@
     padding-top:32px;
     display:flex;
     flex-direction:column;
-    justify-content:space-between;
+    justify-content:center;
     align-items:center;
     gap:16px;
   }
@@ -619,7 +619,7 @@
         <h1 class="title">THE FREQUENCY SCORE</h1>
       </div>
 
-      <p class="intro-sub">There is a gap between what lives inside you and what the room actually receives when you open your mouth. This isn't a talent problem. It's a frequency problem &mdash; interference between who you are and how you sound &mdash; and it can be measured, and cleared.</p>
+      <p class="intro-sub">There is a gap between what lives inside you and what the room actually receives when you open your mouth. This isn't a talent problem. It's a frequency problem, interference between who you are and how you sound, and it can be measured, and cleared.</p>
 
       <p class="subline intro-quote">Your voice is not the thing you use to be heard. It is the thing you are.</p>
 
@@ -634,7 +634,7 @@
         </div>
         <div class="feature">
           <b>Your Next Room</b>
-          <span>A specific invitation &mdash; the book, the course, or the room built for where you stand.</span>
+          <span>A specific invitation, the book, the course, or the room built for where you stand.</span>
         </div>
       </div>
 
@@ -757,6 +757,7 @@
 </div>
 </main>
 
+<p style="text-align:center;font-size:12px;color:rgba(240,234,216,0.55);padding:20px 16px;border-top:1px solid rgba(240,234,216,0.1);margin:0">© QB1 Edutainment 2027</p>
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div class="site-footer-grid">
@@ -830,7 +831,6 @@
     </div>
 
     <div class="site-footer-bottom">
-      <p class="site-footer-copy">&copy; 2026 Omega Bone Vocal Coaching. All rights reserved.</p>
       <p class="site-footer-disc">Results may vary. Testimonials are real student experiences and not a guarantee of specific results.</p>
     </div>
   </div>
@@ -862,7 +862,7 @@
   "use strict";
 
   // ---------------------------------------------------------------
-  // CONFIG — swap these once real purchase / booking links are live.
+  // CONFIG · swap these once real purchase / booking links are live.
   // Every CTA currently routes through a pre-filled email to Omega,
   // so the tool is fully functional today with zero backend, and
   // every link below is a single place to drop in a real URL later.
@@ -873,9 +873,9 @@
     // (they only render via PayPal's JS SDK), so this sends people to the
     // live "Buy" buttons on the Frequency page instead of straight to PayPal.
     bookUrl: "/frequency#books",
-    // The Frequency Series (5-video self-paced course) — PayPal Payment Link.
+    // The Frequency Series (5-video self-paced course) · PayPal Payment Link.
     courseUrl: "https://www.paypal.com/ncp/payment/WB7JGER2N3BTU",
-    // Book Your Frequency Call — used for every "ready to talk" / "invest" result.
+    // Book Your Frequency Call · used for every "ready to talk" / "invest" result.
     bookingUrl: "https://calendar.app.google/Y83p7Rf5idJkdzKc6"
   };
 
@@ -884,20 +884,20 @@
     entrepreneur: { title:"Vocal Mastery for Entrepreneurs (the book)", price:"$50" }
   };
 
-  // The 5-video course. NOT free — $500.
+  // The 5-video course. NOT free · $500.
   var COURSE = { title:"The Frequency Series", price:"$500" };
 
   var PILLAR_META = {
-    instrument: { name:"The Instrument", sub:"Warmup — Body & Breath",
-      edge:"Your body hasn't fully learned it's safe to take up space yet. Posture and breath are the foundation of the whole method — build these first and everything above them gets easier." },
+    instrument: { name:"The Instrument", sub:"Warmup · Body & Breath",
+      edge:"Your body hasn't fully learned it's safe to take up space yet. Posture and breath are the foundation of the whole method · build these first and everything above them gets easier." },
     signal:     { name:"The Signal", sub:"The Speaking Voice",
-      edge:"Your real frequency is still being edited on the way out — shaped by what you think a room wants instead of what's actually true. The work is coming home to your own sound, not someone else's." },
+      edge:"Your real frequency is still being edited on the way out · shaped by what you think a room wants instead of what's actually true. The work is coming home to your own sound, not someone else's." },
     clarity:    { name:"The Clarity", sub:"Diction & Transmission",
-      edge:"What you feel and what the room receives aren't fully matching yet. Diction is the bridge between emotional truth and transmission — right now, some of it is getting lost in transit." },
+      edge:"What you feel and what the room receives aren't fully matching yet. Diction is the bridge between emotional truth and transmission · right now, some of it is getting lost in transit." },
     state:      { name:"The State", sub:"Emotional Delivery",
       edge:"You're likely walking into high-stakes rooms without a deliberate practice for the state you need to be in. Fear is showing up as an obstacle instead of the gateway it actually is." },
     presence:   { name:"The Presence", sub:"The Stage",
-      edge:"Your body may be transmitting something different than your words. Presence isn't decoration — it's the frame the room reads before you say a single word." }
+      edge:"Your body may be transmitting something different than your words. Presence isn't decoration · it's the frame the room reads before you say a single word." }
   };
 
   var PILLAR_ORDER = ["instrument","signal","clarity","state","presence"];
@@ -921,7 +921,7 @@
   }
 
   // ---------------------------------------------------------------
-  // QUESTIONS — 2 segmenting, 15 scored (5 pillars × 3), 1 readiness
+  // QUESTIONS · 2 segmenting, 15 scored (5 pillars × 3), 1 readiness
   //
   // Answer order is deliberately mixed on every scored question: the
   // 4-point answer never sits in the same slot twice in a row, so the
@@ -948,18 +948,18 @@
 
     { id:"i1", type:"score", pillar:"instrument", prompt:"Before something that matters, what do you actually do with your body?", options:[
       { label:"I take a few quick breaths and tell myself to calm down.", value:2 },
-      { label:"I physically reset — posture, breath, the whole instrument — every time.", value:4 },
+      { label:"I physically reset · posture, breath, the whole instrument · every time.", value:4 },
       { label:"Nothing. I just show up and hope for the best.", value:1 },
       { label:"I run my talking points in my head, but not my body.", value:3 }
     ]},
     { id:"i2", type:"score", pillar:"instrument", prompt:"Mid-sentence, in a moment that matters, what does your breath usually do?", options:[
-      { label:"It's inconsistent — full some days, shallow on others.", value:3 },
+      { label:"It's inconsistent · full some days, shallow on others.", value:3 },
       { label:"Runs out before the thought is finished. My voice trails off.", value:1 },
       { label:"I hold it without realizing, then gasp for the next line.", value:2 },
       { label:"Stays steady and full, all the way to the end of the phrase.", value:4 }
     ]},
     { id:"i3", type:"score", pillar:"instrument", prompt:"How would you describe your posture in a room that matters?", options:[
-      { label:"I plant myself — feet, spine, shoulders — before I say a word.", value:4 },
+      { label:"I plant myself · feet, spine, shoulders · before I say a word.", value:4 },
       { label:"I shrink. I take up less space without meaning to.", value:1 },
       { label:"I'm aware of it and correct when I remember.", value:3 },
       { label:"I try to stand tall, but it feels forced.", value:2 }
@@ -975,7 +975,7 @@
       { label:"I catch myself doing it and course-correct mid-conversation.", value:2 },
       { label:"Never. I sound like me. Fully. In every room.", value:4 },
       { label:"Often. My real voice feels unsafe to use.", value:1 },
-      { label:"Rarely — mostly I sound like me, with a “work mode.”", value:3 }
+      { label:"Rarely · mostly I sound like me, with a “work mode.”", value:3 }
     ]},
     { id:"s3", type:"score", pillar:"signal", prompt:"How do your important conversations or performances usually end?", options:[
       { label:"With a close that makes the room respond, every time.", value:4 },
@@ -984,7 +984,7 @@
       { label:"I wrap up quickly, relieved it's finished.", value:2 }
     ]},
 
-    { id:"c1", type:"score", pillar:"clarity", prompt:"You feel something powerful right before you speak — an idea, an emotion, a truth. What happens on the way out?", options:[
+    { id:"c1", type:"score", pillar:"clarity", prompt:"You feel something powerful right before you speak · an idea, an emotion, a truth. What happens on the way out?", options:[
       { label:"Some comes through, but it's muddled.", value:2 },
       { label:"It gets lost. People don't feel what I felt.", value:1 },
       { label:"Most of it lands. Occasionally something's unclear.", value:3 },
@@ -996,7 +996,7 @@
       { label:"Honestly, probably not very well.", value:1 },
       { label:"Mostly clear. A word or two might blur.", value:3 }
     ]},
-    { id:"c3", type:"score", pillar:"clarity", prompt:"How often do you actually record yourself speaking or performing — and listen back?", options:[
+    { id:"c3", type:"score", pillar:"clarity", prompt:"How often do you actually record yourself speaking or performing · and listen back?", options:[
       { label:"Once or twice. I cringed and stopped.", value:2 },
       { label:"Occasionally, when preparing for something big.", value:3 },
       { label:"Regularly. It's part of how I sharpen my delivery.", value:4 },
@@ -1023,7 +1023,7 @@
     ]},
 
     { id:"p1", type:"score", pillar:"presence", prompt:"When you enter a room, a stage, or a call that matters, what does your body say before you speak?", options:[
-      { label:"Nerves — even when I try to hide them.", value:2 },
+      { label:"Nerves · even when I try to hide them.", value:2 },
       { label:"“Please don't look at me yet.”", value:1 },
       { label:"Ownership. I've already set the frame before I speak.", value:4 },
       { label:"Competence, mostly.", value:3 }
@@ -1050,16 +1050,16 @@
 
   var BANDS = [
     { min:0, max:39, key:"blocked", label:"Signal Blocked",
-      narrative:"There's real interference right now between who you are and what the room receives. That isn't a talent problem — it's a frequency problem, and every person who has walked through the Vocal Mastery method started exactly here: carrying a voice with more inside it than was coming out.",
+      narrative:"There's real interference right now between who you are and what the room receives. That isn't a talent problem · it's a frequency problem, and every person who has walked through the Vocal Mastery method started exactly here: carrying a voice with more inside it than was coming out.",
       quote:"The wound became the wings." },
     { min:40, max:64, key:"emerging", label:"Emerging Frequency",
-      narrative:"Your signal is breaking through — inconsistently. Some rooms you already own; in others, the interference creeps back in, usually right when the stakes get highest. You already know what clarity feels like. The work now is making it automatic.",
+      narrative:"Your signal is breaking through · inconsistently. Some rooms you already own; in others, the interference creeps back in, usually right when the stakes get highest. You already know what clarity feels like. The work now is making it automatic.",
       quote:"Your voice is not the thing you use to be heard. It is the thing you are." },
     { min:65, max:84, key:"clear", label:"Clear Channel",
-      narrative:"Most of the time, your real frequency reaches the room. What's left isn't a beginner's problem — it's refinement. The gap between good and undeniable is usually the last stretch, and that's exactly where focused, personal work makes the difference.",
+      narrative:"Most of the time, your real frequency reaches the room. What's left isn't a beginner's problem · it's refinement. The gap between good and undeniable is usually the last stretch, and that's exactly where focused, personal work makes the difference.",
       quote:"Shadow work is not the obstacle to your highest self. It is the gateway." },
     { min:85, max:100, key:"full", label:"Full Transmission",
-      narrative:"This is a rare place to score from. Your instrument, your signal, your state, and your presence are largely already working together. What you're looking for now isn't instruction — it's a mirror, and a room built for the top of your range.",
+      narrative:"This is a rare place to score from. Your instrument, your signal, your state, and your presence are largely already working together. What you're looking for now isn't instruction · it's a mirror, and a room built for the top of your range.",
       quote:"You are not the shadow of anyone's electricity. You are the electricity itself." }
   ];
 
@@ -1103,7 +1103,7 @@
     if(q.type === "score"){
       var meta = PILLAR_META[q.pillar];
       var pIdx = PILLAR_ORDER.indexOf(q.pillar) + 1;
-      qPillarEl.textContent = "Pillar " + pIdx + " of 5 — " + meta.name;
+      qPillarEl.textContent = "Pillar " + pIdx + " of 5 · " + meta.name;
       progressPillarLabel.textContent = meta.sub;
     } else {
       qPillarEl.textContent = q.tag || "";
@@ -1290,7 +1290,7 @@
     document.getElementById("result-quote").textContent = band.quote;
 
     // -----------------------------------------------------------
-    // PRIMARY NEXT STEP — driven by readiness first, band second.
+    // PRIMARY NEXT STEP · driven by readiness first, band second.
     // Ladder: book ($50) -> Frequency Series ($500) -> Live Room ->
     // Inner Circle -> Frequency Tower. Nobody hits a dead end:
     // everyone also sees the lighter-entry rungs below the primary CTA.
@@ -1300,51 +1300,51 @@
     var subject, body, label, copy, ctaHref = null;
 
     var breakdown = "Frequency Score: " + scores.overallPct + "/100 (" + band.label + ")\n" +
-      "Room named: " + (roomAnswer ? ROOM_LABELS[roomAnswer] : "—") + "\n" +
-      "Singing level: " + (levelAnswer ? LEVEL_LABELS[levelAnswer] : "—") + "\n" +
-      "Readiness: " + (readiness || "—") + "\n\n" +
+      "Room named: " + (roomAnswer ? ROOM_LABELS[roomAnswer] : "-") + "\n" +
+      "Singing level: " + (levelAnswer ? LEVEL_LABELS[levelAnswer] : "-") + "\n" +
+      "Readiness: " + (readiness || "-") + "\n\n" +
       "Pillar breakdown:\n" +
       PILLAR_ORDER.map(function(p){ return "- " + PILLAR_META[p].name + ": " + scores.pillarPct[p] + "%"; }).join("\n") +
       "\n\nGrowth edge: " + edgeMeta.name;
 
     function withBody(intro){
-      return "Hi Omega,\n\n" + intro + "\n\nName: " + state.firstName + "\nEmail: " + state.email + "\n\n" + breakdown + "\n\n— Sent from The Frequency Score";
+      return "Hi Omega,\n\n" + intro + "\n\nName: " + state.firstName + "\nEmail: " + state.email + "\n\n" + breakdown + "\n\nSent from The Frequency Score";
     }
 
     if(readiness === "explore"){
-      label = "Start With " + book.title + " — " + book.price;
+      label = "Start With " + book.title + " · " + book.price;
       copy = "You can start right now. " + book.title + " (" + book.price + ") puts the method in your hands today, and " + COURSE.title + " (" + COURSE.price + ") is the full five-pillar course, every exercise, taught on camera.";
-      subject = "I want " + book.title + " (" + book.price + ") — Score " + scores.overallPct;
+      subject = "I want " + book.title + " (" + book.price + ") · Score " + scores.overallPct;
       body = withBody("I just took the Frequency Score assessment and I'd like to start with " + book.title + " (" + book.price + ").");
       ctaHref = CONFIG.bookUrl || null;
     } else if(readiness === "ready"){
       if(band.key === "full"){
-        label = "Book Your Frequency Call — the Tower";
-        copy = "You said you're ready, and you scored like it. This isn't a lesson you need — it's the Frequency Tower, the room built for the top of your range. Book a call and let's talk.";
-        subject = "Frequency Tower — ready to talk — Score " + scores.overallPct;
+        label = "Book Your Frequency Call · the Tower";
+        copy = "You said you're ready, and you scored like it. This isn't a lesson you need · it's the Frequency Tower, the room built for the top of your range. Book a call and let's talk.";
+        subject = "Frequency Tower · ready to talk · Score " + scores.overallPct;
         body = withBody("I just took the Frequency Score assessment and I'm ready to talk about the Frequency Tower.");
       } else if(band.key === "clear"){
-        label = "Book Your Frequency Call — Inner Circle";
-        copy = "You said you're ready, and your score backs it up. What's left is refinement, done one-on-one — that's the Inner Circle. Book a call and let's talk.";
-        subject = "Inner Circle — ready to talk — Score " + scores.overallPct;
+        label = "Book Your Frequency Call · Inner Circle";
+        copy = "You said you're ready, and your score backs it up. What's left is refinement, done one-on-one · that's the Inner Circle. Book a call and let's talk.";
+        subject = "Inner Circle · ready to talk · Score " + scores.overallPct;
         body = withBody("I just took the Frequency Score assessment and I'm ready to talk about the Inner Circle.");
       } else {
-        label = "Book Your Frequency Call — Live Room";
-        copy = "You said you're ready. At this score, the fastest real progress happens in community, with live coaching — that's the Live Room. Book a call and let's talk.";
-        subject = "Live Room — ready to talk — Score " + scores.overallPct;
+        label = "Book Your Frequency Call · Live Room";
+        copy = "You said you're ready. At this score, the fastest real progress happens in community, with live coaching · that's the Live Room. Book a call and let's talk.";
+        subject = "Live Room · ready to talk · Score " + scores.overallPct;
         body = withBody("I just took the Frequency Score assessment and I'm ready to talk about the Live Room.");
       }
       ctaHref = CONFIG.bookingUrl || null;
     } else { // invest
       if(band.key === "clear" || band.key === "full"){
-        label = "Book Your Frequency Call — Inner Circle";
-        copy = "This matters to you, and your score shows you're close. The highest-leverage move from here is personal, one-on-one work — the Inner Circle. Book a call to talk it through.";
-        subject = "Inner Circle — tell me more — Score " + scores.overallPct;
+        label = "Book Your Frequency Call · Inner Circle";
+        copy = "This matters to you, and your score shows you're close. The highest-leverage move from here is personal, one-on-one work · the Inner Circle. Book a call to talk it through.";
+        subject = "Inner Circle · tell me more · Score " + scores.overallPct;
         body = withBody("I just took the Frequency Score assessment and I'd like to know more about the Inner Circle.");
       } else {
-        label = "Book Your Frequency Call — Live Room";
+        label = "Book Your Frequency Call · Live Room";
         copy = "This matters to you. The Live Room is where the foundation gets built in community, with real coaching and real accountability. Book a call to talk it through.";
-        subject = "Live Room — tell me more — Score " + scores.overallPct;
+        subject = "Live Room · tell me more · Score " + scores.overallPct;
         body = withBody("I just took the Frequency Score assessment and I'd like to know more about the Live Room.");
       }
       ctaHref = CONFIG.bookingUrl || null;
@@ -1362,16 +1362,16 @@
     }
 
     // -----------------------------------------------------------
-    // ALTERNATE, LIGHTER-ENTRY PATHS — always shown, so a "not yet"
+    // ALTERNATE, LIGHTER-ENTRY PATHS · always shown, so a "not yet"
     // to the primary CTA still has somewhere real to go.
     // -----------------------------------------------------------
     var altEl = document.getElementById("alt-links");
     altEl.innerHTML = "";
     var alts = [
-      { label:book.title + " — " + book.price, href:CONFIG.bookUrl,
+      { label:book.title + " · " + book.price, href:CONFIG.bookUrl,
         subject:"I want " + book.title + " (" + book.price + ")",
         intro:"I just took the Frequency Score assessment. I'd like to get " + book.title + " (" + book.price + ")." },
-      { label:COURSE.title + " — " + COURSE.price, href:CONFIG.courseUrl,
+      { label:COURSE.title + " · " + COURSE.price, href:CONFIG.courseUrl,
         subject:"I want " + COURSE.title + " (" + COURSE.price + ")",
         intro:"I just took the Frequency Score assessment. I'd like to enrol in " + COURSE.title + " (" + COURSE.price + ")." }
     ];
@@ -1383,7 +1383,7 @@
         link.target = "_blank";
         link.rel = "noopener";
       } else {
-        link.href = mailtoHref(a.subject + " — Score " + scores.overallPct, withBody(a.intro));
+        link.href = mailtoHref(a.subject + " · Score " + scores.overallPct, withBody(a.intro));
       }
       altEl.appendChild(link);
     });
