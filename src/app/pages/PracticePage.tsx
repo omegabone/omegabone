@@ -15,6 +15,7 @@ import { useStreak } from "../hooks/useStreak";
 import logoImg from "../../assets/omegabone-logo-trimmed.png";
 import { ExerciseNotation } from "../components/ExerciseNotation";
 import { SiteHeader } from "../components/SiteHeader";
+import { Footer } from "../components/Footer";
 
 declare const __BUILD_DATE__: string;
 
@@ -345,7 +346,7 @@ function PracticePortal({ colors }: { colors: PracticePalette }) {
               </span>
               {!practicedToday && (
                 <span style={{ fontFamily: colors.font ?? systemFont.fontFamily, color: colors.whiteDim, fontSize: "0.8rem" }}>
-                  — practice today to keep it
+                  · practice today to keep it
                 </span>
               )}
             </div>
@@ -704,7 +705,7 @@ function PracticePortal({ colors }: { colors: PracticePalette }) {
               {howToPractice}
             </p>
             <p style={{ fontFamily: colors.font ?? systemFont.fontFamily, color: colors.accent, fontSize: "0.7rem", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 700, marginBottom: "0.75rem" }}>
-              The Buzz — First Pass of Every Exercise
+              The Buzz: First Pass of Every Exercise
             </p>
             <p style={{ fontFamily: colors.font ?? systemFont.fontFamily, color: colors.whiteDim, fontSize: "0.95rem", lineHeight: 1.7 }}>
               {buzzNote}
@@ -716,7 +717,7 @@ function PracticePortal({ colors }: { colors: PracticePalette }) {
         <div style={{ background: colors.panel, border: `1px solid ${colors.border}`, borderRadius: "20px", padding: "1.75rem 1.5rem" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
             <p style={{ fontFamily: colors.font ?? systemFont.fontFamily, color: colors.whiteFaint, fontSize: "0.65rem", letterSpacing: "0.25em", textTransform: "uppercase" }}>
-              Key &amp; Tempo — Applies To The Whole Routine
+              Key &amp; Tempo · Applies To The Whole Routine
             </p>
           </div>
 
@@ -825,32 +826,40 @@ function PracticePortal({ colors }: { colors: PracticePalette }) {
         </div>
 
         <p style={{ fontFamily: colors.font ?? systemFont.fontFamily, color: colors.whiteFaint, textAlign: "center", fontStyle: "italic", fontSize: "0.85rem", marginTop: "2.5rem" }}>
-          Pitch-shifted with tempo preserved — practice at your own key and speed.
+          Pitch-shifted with tempo preserved. Practice at your own key and speed.
         </p>
         <p style={{ fontFamily: colors.font ?? systemFont.fontFamily, color: colors.whiteFaint, textAlign: "center", fontSize: "0.65rem", marginTop: "0.75rem", opacity: 0.7 }}>
           v{__BUILD_DATE__}
         </p>
       </div>
+      {!colors.embed && (
+        <>
+          <p style={{ color: colors.whiteFaint, textAlign: "center", fontSize: "0.75rem", padding: "1.25rem 1rem", borderTop: `1px solid ${colors.border}`, marginTop: "2rem" }}>
+            © QB1 Edutainment 2027
+          </p>
+          <Footer />
+        </>
+      )}
     </div>
   );
 }
 
-/** Vocal Mastery practice portal — omegabone.com/Vocal_Mastery/practice */
+/** Vocal Mastery for Entrepreneurs practice portal */
 export function PracticePage() {
   return <PracticePortal colors={FOREST_GREEN} />;
 }
 
-/** Learn-2-Sing practice portal — omegabone.com/Learn_2_Sing/practice */
+/** Learn 2 Sing practice portal */
 export function Learn2SingPracticePage() {
   return <PracticePortal colors={LAVENDER} />;
 }
 
-/** Frequency Series practice portal — omegabone.com/frequencyseries/practice */
+/** Frequency Series practice portal */
 export function FrequencyPracticePage() {
   return <PracticePortal colors={FREQUENCY_RED} />;
 }
 
-/** Ornithology app, Calibrate tab — omegabone.com/ornithology/warmup */
+/** Ornithology app, Calibrate tab */
 export function OrnithologyPracticePage() {
   return <PracticePortal colors={ORNITHOLOGY} />;
 }

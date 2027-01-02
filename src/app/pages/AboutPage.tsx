@@ -21,11 +21,11 @@ const careerHighlights = [
   {
     icon: <Globe size={20} />,
     title: "Rolling in the Deep",
-    description: "Accoustic cover of her favorite Adele's song.",  },
+    description: "Acoustic cover of her favorite Adele song.",  },
   {
     icon: <Mic2 size={20} />,
     title: "DARIUSBURST Chronicle Saviours",
-    description: "Lead vocalist and lyrics writter for one of Japan's most famous games.",
+    description: "Lead vocalist and lyricist for one of Japan's most famous games.",
   },
 ];
 
@@ -33,7 +33,7 @@ const teachingRoles = [
   {
     location: "Los Angeles, USA",
     role: "Music Education Specialist",
-    org: "Hillcrest Drive Elementary Music Magnet — LAUSD",
+    org: "Hillcrest Drive Elementary Music Magnet · LAUSD",
     detail: "The only elementary music magnet program in all of the Los Angeles Unified School District.",
   },
   {
@@ -93,7 +93,7 @@ export function AboutPage() {
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#1a56db] text-white px-8 py-4 rounded-full hover:bg-[#1544b5] transition-all hover:shadow-lg hover:shadow-[#1a56db]/30 group self-center sm:self-start"
+              className="inline-flex items-center gap-2 bg-[#1e3a8a] text-white px-8 py-4 rounded-full hover:bg-[#172e6e] transition-all hover:shadow-lg hover:shadow-[#1e3a8a]/30 group self-center sm:self-start"
               style={{ fontWeight: 700 }}
             >
               Get in touch <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -102,18 +102,18 @@ export function AboutPage() {
         </div>
         {/* Full-width divider */}
         <div className="w-full mt-0">
-          <div className="h-px bg-gradient-to-r from-transparent via-[#1a56db]/30 to-transparent" />
-          <div className="h-px mt-[2px] bg-gradient-to-r from-transparent via-[#1a56db]/10 to-transparent" />
+          <div className="h-px bg-gradient-to-r from-transparent via-[#1e3a8a]/30 to-transparent" />
+          <div className="h-px mt-[2px] bg-gradient-to-r from-transparent via-[#1e3a8a]/10 to-transparent" />
         </div>
       </section>
 
       <LogoCarousel />
 
       {/* ── PROGRAMS CTA ── */}
-      <section id="programs" className="py-12 sm:py-16 lg:py-20 bg-[#f0f5ff]">
+      <section id="programs" className="py-12 sm:py-16 bg-[#f4f7fc]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8 sm:mb-12">
-            <p className="text-[#1a56db] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
+          <div className="text-center mb-8 sm:mb-10">
+            <p className="text-[#1e3a8a] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
               Work With Omega
             </p>
             <h2
@@ -126,17 +126,17 @@ export function AboutPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
             {/* Card 1 */}
-            <div className="bg-white rounded-3xl p-7 sm:p-10 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow flex flex-col">
-              <div className="w-14 h-14 rounded-2xl bg-[#e8f0fe] text-[#1a56db] flex items-center justify-center mb-6">
+            <div className="bg-white rounded-3xl p-7 sm:p-9 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow flex flex-col">
+              <div className="w-14 h-14 rounded-2xl bg-[#e8eefc] text-[#1e3a8a] flex items-center justify-center mb-6">
                 <Music size={26} />
               </div>
-              <p className="text-[#1a56db] text-xs uppercase tracking-widest mb-2" style={{ fontWeight: 700 }}>For ambitious Families & Children</p>
+              <p className="text-[#1e3a8a] text-xs uppercase tracking-widest mb-2" style={{ fontWeight: 700 }}>For Ambitious Families &amp; Children</p>
               <h3 className="text-black mb-4" style={{ fontSize: "1.5rem", fontWeight: 800, lineHeight: 1.2 }}>Music Room 33</h3>
               <p className="text-gray-600 mb-4 flex-1" style={{ lineHeight: 1.8 }}>The most important stage a child will ever stand on is inside their own home. Music Room 33 helps parents and children unlock their musical potential together, building confidence, connection, and creativity in the everyday moments that matter most.</p>
               <p className="text-gray-500 text-sm italic mb-8" style={{ lineHeight: 1.6 }}>A child who grows up singing grows up knowing they have something to say.</p>
               <Link
                 to="/Music_Room_33"
-                className="inline-flex items-center justify-center gap-2 bg-[#1a56db] text-white px-8 py-4 rounded-full hover:bg-[#1649c0] transition-all hover:shadow-lg group mt-auto text-[14px]"
+                className="inline-flex items-center justify-center gap-2 bg-[#1e3a8a] text-white px-8 py-4 rounded-full hover:bg-[#172e6e] transition-all hover:shadow-lg group mt-auto text-[14px]"
                 style={{ fontWeight: 700 }}
                 onClick={() => window.scrollTo(0, 0)}
               >
@@ -146,14 +146,14 @@ export function AboutPage() {
             </div>
 
             {/* Card 2 */}
-            <div className="bg-white rounded-3xl p-7 sm:p-10 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow flex flex-col">
+            <div className="bg-white rounded-3xl p-7 sm:p-9 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow flex flex-col">
               <div className="w-14 h-14 rounded-2xl bg-[#ede9f6] text-[#554274] flex items-center justify-center mb-6">
                 <Mic2 size={26} />
               </div>
-              <p className="text-[#554274] text-xs uppercase tracking-widest mb-2" style={{ fontWeight: 700 }}>For entrepreneurs, coaches & creators</p>
+              <p className="text-[#554274] text-xs uppercase tracking-widest mb-2" style={{ fontWeight: 700 }}>For Adult Beginners &amp; Dreamers</p>
               <h3 className="text-black mb-4" style={{ fontSize: "1.5rem", fontWeight: 800, lineHeight: 1.2 }}>Learn 2 Sing</h3>
-              <p className="text-gray-600 mb-4 flex-1" style={{ lineHeight: 1.8 }}>You already have the message. What's missing is a voice that makes people stop, lean in, and feel it. Learn 2 Sing is for entrepreneurs, coaches, and creators who know their ideas are worth hearing and are done letting a flat, forgettable delivery get in the way.</p>
-              <p className="text-gray-500 text-sm italic mb-8" style={{ lineHeight: 1.6 }}>When your voice carries authority, your words carry weight.</p>
+              <p className="text-gray-600 mb-4 flex-1" style={{ lineHeight: 1.8 }}>Singing is a mechanical skill that can be developed at any age. Learn 2 Sing breaks vocal technique into clear, repeatable steps so you can sing with ease, range, and confidence.</p>
+              <p className="text-gray-500 text-sm italic mb-8" style={{ lineHeight: 1.6 }}>You didn't miss your window. Your voice is ready when you are.</p>
               <a
                 href="/Learn_2_Sing#top"
                 className="inline-flex items-center justify-center gap-2 bg-[#554274] text-white px-8 py-4 rounded-full hover:bg-[#443360] transition-all hover:shadow-lg group mt-auto text-[14px]"
@@ -165,13 +165,13 @@ export function AboutPage() {
             </div>
 
             {/* Card 3 */}
-            <div className="bg-white rounded-3xl p-7 sm:p-10 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow flex flex-col">
+            <div className="bg-white rounded-3xl p-7 sm:p-9 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow flex flex-col">
               <div className="w-14 h-14 rounded-2xl bg-[#dcfce7] text-[#166534] flex items-center justify-center mb-6">
                 <MessageSquare size={26} />
               </div>
-              <p className="text-[#166534] text-xs uppercase tracking-widest mb-2" style={{ fontWeight: 700 }}>For professionals & public speakers</p>
-              <h3 className="text-black mb-4" style={{ fontSize: "1.5rem", fontWeight: 800, lineHeight: 1.2 }}>Vocal Mastery</h3>
-              <p className="text-gray-600 mb-4 flex-1" style={{ lineHeight: 1.8 }}>Communication is not just what you say, it is how your voice makes people feel. Vocal Mastery trains you to speak with clarity, resonance, and conviction, so every room you walk into already knows you mean it.</p>
+              <p className="text-[#166534] text-xs uppercase tracking-widest mb-2" style={{ fontWeight: 700 }}>For Entrepreneurs, Coaches &amp; Creators</p>
+              <h3 className="text-black mb-4" style={{ fontSize: "1.5rem", fontWeight: 800, lineHeight: 1.2 }}>Vocal Mastery for Entrepreneurs</h3>
+              <p className="text-gray-600 mb-4 flex-1" style={{ lineHeight: 1.8 }}>Communication is not just what you say, it is how your voice makes people feel. Vocal Mastery for Entrepreneurs trains you to speak with clarity, resonance, and conviction, so every room you walk into already knows you mean it.</p>
               <p className="text-gray-500 text-sm italic mb-8" style={{ lineHeight: 1.6 }}>The voice is the instrument. The message is the music.</p>
               <Link
                 to="/Vocal_Mastery"
@@ -179,7 +179,7 @@ export function AboutPage() {
                 style={{ fontWeight: 700 }}
                 onClick={() => window.scrollTo(0, 0)}
               >
-                Explore Vocal Mastery
+                Explore Vocal Mastery for Entrepreneurs
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -188,9 +188,9 @@ export function AboutPage() {
       </section>
 
       {/* ── ORIGIN STORY ── */}
-      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
             {/* Image */}
             <div className="flex-1 relative w-full">
               <div className="relative max-w-md mx-auto">
@@ -202,21 +202,21 @@ export function AboutPage() {
                     loading="lazy"
                   />
                 </div>
-                {/* Pull quote overlay — bottom left */}
+                {/* Pull quote overlay */}
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-4 sm:px-6 sm:py-5 shadow-lg">
                   <p className="text-black italic text-xs sm:text-sm" style={{ lineHeight: 1.7 }}>
                     "With every trip, I learned: I am okay. And I want every single one of my students to learn the same thing."
                   </p>
-                  <p className="text-[#1a56db] text-xs mt-2 sm:mt-3" style={{ fontWeight: 700 }}>— Omega Bone</p>
+                  <p className="text-[#1e3a8a] text-xs mt-2 sm:mt-3" style={{ fontWeight: 700 }}>Omega Bone</p>
                 </div>
-                <div className="hidden sm:block absolute -bottom-6 -right-6 w-48 h-48 bg-[#e8f0fe] rounded-3xl -z-10" />
-                <div className="hidden sm:block absolute -top-6 -left-6 w-32 h-32 bg-[#1a56db]/10 rounded-3xl -z-10" />
+                <div className="hidden sm:block absolute -bottom-6 -right-6 w-48 h-48 bg-[#e8eefc] rounded-3xl -z-10" />
+                <div className="hidden sm:block absolute -top-6 -left-6 w-32 h-32 bg-[#1e3a8a]/10 rounded-3xl -z-10" />
               </div>
             </div>
 
             {/* Text */}
             <div className="flex-1 max-w-xl w-full">
-              <p className="text-[#1a56db] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
+              <p className="text-[#1e3a8a] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
                 The Start of a Bigger Story.
               </p>
               <h2
@@ -234,19 +234,19 @@ export function AboutPage() {
       </section>
 
       {/* ── CAREER / THE VOICE ── */}
-      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
             {/* Text */}
             <div className="flex-1 max-w-xl order-2 lg:order-1 w-full">
-              <p className="text-[#1a56db] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>A RAPID START IN THE EARLY BEGINNINGS</p>
+              <p className="text-[#1e3a8a] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>A RAPID START IN THE EARLY BEGINNINGS</p>
               <h2
                 className="text-black mb-6"
                 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.02em" }}
               >The stages before the classrooms.</h2>
-              <p className="text-gray-600 mb-5" style={{ lineHeight: 1.85 }}>Early on, she performed alongside her idols, sharing the stage with Michael Jackson at Super Bowl XXVII. She performed alongside Prince. She toured Brazil with the Albert McNeil Jubilee Singers and co-writing and performing in South African stage productions.</p>
+              <p className="text-gray-600 mb-5" style={{ lineHeight: 1.85 }}>Early on, she performed alongside her idols, sharing the stage with Michael Jackson at Super Bowl XXVII. She performed alongside Prince. She toured Brazil with the Albert McNeil Jubilee Singers and co-wrote and performed in South African stage productions.</p>
               <p className="text-gray-600 mb-5" style={{ lineHeight: 1.85 }}>She then moved to Germany to start a family and kept working. She became a certified International Baccalaureate (IB) Music Specialist, first in Frankfurt, then in Kyoto, Japan, where she taught English-language music to Japanese students in a bilingual school.</p>
-              <p className="text-gray-600 mb-5" style={{ lineHeight: 1.85 }}>From Japan she built a parallel career as a commercial session singer in Tokyo, recording and composing video game theme songs for popular franchises like Final Fantasy and large multinal brands.</p>
+              <p className="text-gray-600 mb-5" style={{ lineHeight: 1.85 }}>From Japan she built a parallel career as a commercial session singer in Tokyo, recording and composing video game theme songs for popular franchises like Final Fantasy and major multinational brands.</p>
               <p className="text-gray-600" style={{ lineHeight: 1.85 }}>
                 Throughout it all she directed full musicals, choreographed concerts, and taught Jazz, Musical Theatre, Gospel, Soul, and Classical music to students from preschool through professional level.
               </p>
@@ -258,12 +258,12 @@ export function AboutPage() {
                 <div className="rounded-3xl overflow-hidden shadow-2xl">
                   <ImageWithFallback
                     src={image_922e7979a32204c6013dd16962845b795b055d34}
-                    alt="Omega Bone — Recording Studio"
+                    alt="Omega Bone in the recording studio"
                     className="w-full h-48 sm:h-[300px] lg:h-[400px] object-cover"
                     loading="lazy"
                   />
                 </div>
-                <div className="hidden sm:block absolute -top-6 -right-6 w-48 h-48 bg-[#e8f0fe] rounded-3xl -z-10" />
+                <div className="hidden sm:block absolute -top-6 -right-6 w-48 h-48 bg-[#e8eefc] rounded-3xl -z-10" />
               </div>
             </div>
           </div>
@@ -299,18 +299,18 @@ export function AboutPage() {
       </section>
 
       {/* ── CAREER HIGHLIGHTS GRID ── */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[#f8faff]">
+      <section className="py-12 sm:py-16 bg-[#f4f7fc]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10 sm:mb-14">
-            <p className="text-[#1a56db] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
-              Covers & Work Performed
+          <div className="text-center mb-10">
+            <p className="text-[#1e3a8a] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
+              Covers &amp; Work Performed
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {careerHighlights.map((item, i) => (
               <div key={i} className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                <div className="w-11 h-11 rounded-xl bg-[#e8f0fe] text-[#1a56db] flex items-center justify-center mb-5">
+                <div className="w-11 h-11 rounded-xl bg-[#e8eefc] text-[#1e3a8a] flex items-center justify-center mb-5">
                   {item.icon}
                 </div>
                 <h3 className="text-black mb-2" style={{ fontWeight: 700, fontSize: "1rem" }}>
@@ -366,9 +366,9 @@ export function AboutPage() {
       </section>
 
       {/* ── TEACHING / MISSION ── */}
-      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
             {/* Image */}
             <div className="flex-1 relative w-full">
               <div className="relative max-w-md mx-auto">
@@ -380,13 +380,13 @@ export function AboutPage() {
                     loading="lazy"
                   />
                 </div>
-                <div className="hidden sm:block absolute -bottom-6 -left-6 w-48 h-48 bg-[#e8f0fe] rounded-3xl -z-10" />
+                <div className="hidden sm:block absolute -bottom-6 -left-6 w-48 h-48 bg-[#e8eefc] rounded-3xl -z-10" />
               </div>
             </div>
 
             {/* Text */}
             <div className="flex-1 max-w-xl w-full">
-              <p className="text-[#1a56db] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
+              <p className="text-[#1e3a8a] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
                 A Life Dedicated to a Greater Purpose.
               </p>
               <h2
@@ -397,30 +397,30 @@ export function AboutPage() {
               </h2>
               <p className="text-gray-600 mb-5" style={{ lineHeight: 1.85 }}>She knows what it costs a child to grow up believing their voice doesn't count. And she has spent her career making sure as few people as possible carry that cost into adulthood.</p>
               <p className="text-gray-600 mb-5" style={{ lineHeight: 1.85 }}>When COVID shut the world down, she didn’t. While others paused, she opened her doors wider by running free music lessons for children in communities that needed it most. In a time of isolation, she gave them connection. In a season of uncertainty, she gave them expression.</p>
-              <p className="text-gray-600 mb-8" style={{ lineHeight: 1.85 }}>Omega has taught over 7,400+ students across 25+ years. And she's not done yet.</p>
+              <p className="text-gray-600 mb-6" style={{ lineHeight: 1.85 }}>Omega has taught over 7,400+ students across 25+ years. And she's not done yet.</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── FINAL CLOSING ── */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-[#1a56db] relative overflow-hidden">
+      <section className="py-14 sm:py-16 bg-[#1e3a8a] relative overflow-hidden">
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 30% 70%, #ffffff 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center relative z-10">
           <h2
-            className="text-white mb-6 sm:mb-8"
+            className="text-white mb-5 sm:mb-6"
             style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", fontWeight: 800, lineHeight: 1.3, letterSpacing: "-0.02em" }}
           >
             Every great song starts with someone who decided they were worth hearing.
           </h2>
-          <p className="text-blue-100 mb-8 sm:mb-10" style={{ lineHeight: 1.8, fontSize: "1.1rem" }}>
+          <p className="text-blue-100 mb-8" style={{ lineHeight: 1.8, fontSize: "1.1rem" }}>
             Omega Bone is that reminder.
           </p>
           <a
             href="https://calendar.app.google/Y83p7Rf5idJkdzKc6"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-white text-[#1a56db] px-10 py-4 rounded-full hover:bg-blue-50 transition-all hover:shadow-xl group"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-white text-[#1e3a8a] px-10 py-4 rounded-full hover:bg-blue-50 transition-all hover:shadow-xl group"
             style={{ fontWeight: 700, fontSize: "1rem" }}
           >
             Book a free consultation
@@ -429,6 +429,9 @@ export function AboutPage() {
         </div>
       </section>
 
+      <p className="bg-white text-gray-500 text-center text-xs py-5 border-t border-gray-100">
+        © QB1 Edutainment 2027
+      </p>
       <Footer />
     </div>
   );
