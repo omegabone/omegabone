@@ -136,7 +136,7 @@ function InlineUnlock({ onUnlock }: { onUnlock: () => void }) {
       </button>
       {error && (
         <div style={{ width: "100%", color: "#ef4444", fontSize: "0.85rem", ...garamond }}>
-          That password isn't right — try again.
+          That password isn't right. Try again.
         </div>
       )}
     </form>
@@ -194,7 +194,7 @@ function VideoCard({ n, title, youtubeId, locked }: { n: number; title: string; 
         ) : youtubeId ? (
           <iframe
             src={`https://www.youtube.com/embed/${youtubeId}`}
-            title={`Video ${n} — ${title}`}
+            title={`Video ${n} · ${title}`}
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
@@ -220,7 +220,7 @@ function VideoCard({ n, title, youtubeId, locked }: { n: number; title: string; 
       </div>
       <div style={{ padding: "1.25rem 1.5rem" }}>
         <div style={{ ...cinzel, fontSize: "0.68rem", letterSpacing: "0.14em", color: GOLD_DIM, marginBottom: "0.35rem" }}>
-          VIDEO {n}{locked ? " — LOCKED" : n === 1 ? " — FREE LESSON" : ""}
+          VIDEO {n}{locked ? " · LOCKED" : n === 1 ? " · FREE LESSON" : ""}
         </div>
         <div style={{ ...garamond, fontSize: "1.25rem", color: locked ? "#5a5a5a" : CREAM }}>{title}</div>
       </div>
@@ -254,7 +254,7 @@ function BookCard({
       }}
     >
       <div style={{ ...cinzel, fontSize: "0.68rem", letterSpacing: "0.14em", color: GOLD_DIM }}>
-        BOOK{locked ? " — LOCKED" : ""}
+        BOOK{locked ? " · LOCKED" : ""}
       </div>
       <div style={{ ...garamond, fontSize: "1.4rem", color: locked ? "#5a5a5a" : CREAM }}>{title}</div>
       <div style={{ ...garamond, fontSize: "0.95rem", color: "#a89f8f", flex: 1 }}>{subtitle}</div>
@@ -431,7 +431,7 @@ export function CourseVaultPage() {
         </div>
         {tier === "books" && (
           <p style={{ ...garamond, fontSize: "0.95rem", color: "#a89f8f", textAlign: "center", maxWidth: 480, margin: "0 auto 2rem" }}>
-            Both, as a gift from Omega — buying either book unlocks both.
+            Both, as a gift from Omega. Buying either book unlocks both.
           </p>
         )}
         <div
@@ -502,11 +502,14 @@ export function CourseVaultPage() {
         </div>
       </section>
 
-      <footer style={{ padding: "2rem 1.5rem 4rem", textAlign: "center" }}>
+      <footer style={{ padding: "2rem 1.5rem 2.5rem", textAlign: "center" }}>
         <a href="/" style={{ ...garamond, color: "#6a6a6a", fontSize: "0.9rem", textDecoration: "none" }}>
           ← Back to omegabone.com
         </a>
       </footer>
+      <p style={{ textAlign: "center", fontSize: 12, color: "rgba(244,239,230,0.45)", padding: "20px 16px", borderTop: "1px solid rgba(255,255,255,0.08)", margin: 0 }}>
+        © QB1 Edutainment 2027
+      </p>
       <Footer />
     </div>
   );
