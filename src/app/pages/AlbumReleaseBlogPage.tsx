@@ -297,6 +297,9 @@ export function AlbumReleaseBlogPage() {
           </div>
         </main>
       </div>
+      <p className="bg-[#0a0808] text-neutral-500 text-center text-xs py-5 border-t border-white/10">
+        © QB1 Edutainment 2027
+      </p>
       <Footer />
     </div>
   );

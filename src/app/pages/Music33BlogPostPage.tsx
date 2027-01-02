@@ -6,7 +6,7 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { useBlogspotFeed } from "../hooks/useBlogspotFeed";
 import omegaPhoto from "figma:asset/a5c44fa231ece841b7c75f3487148d5d4d53f216.png";
 
-const accent = "#1a56db";
+const accent = "#1e3a8a";
 const accentLight = "#eff6ff";
 const accentMid = "#dbeafe";
 const accentText = "#1e40af";
@@ -178,6 +178,9 @@ export function Music33BlogPostPage() {
         </div>
       </section>
 
+      <p className="bg-white text-gray-500 text-center text-xs py-5 border-t border-gray-100">
+        © QB1 Edutainment 2027
+      </p>
       <Footer />
     </div>
   );

@@ -176,6 +176,9 @@ export function L2SBlogPostPage() {
         </div>
       </section>
 
+      <p className="bg-white text-gray-500 text-center text-xs py-5 border-t border-gray-100">
+        © QB1 Edutainment 2027
+      </p>
       <Footer />
     </div>
   );

@@ -5,7 +5,7 @@ import { Footer } from "../components/Footer";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { useBlogspotFeed } from "../hooks/useBlogspotFeed";
 
-const accent = "#1a56db";
+const accent = "#1e3a8a";
 const accentLight = "#eff6ff";
 const accentMid = "#dbeafe";
 const accentText = "#1e40af";
@@ -41,7 +41,7 @@ export function Music33BlogPage() {
                 <span style={{ color: accent }}>is waiting to shine.</span>
               </h1>
               <p className="text-gray-600 mb-8" style={{ lineHeight: 1.75, maxWidth: "480px" }}>
-                Guides, techniques, and stories for parents who believe in structured excellence — because every exceptional child deserves an exceptional foundation.
+                Guides, techniques, and stories for parents who believe in structured excellence, because every exceptional child deserves an exceptional foundation.
               </p>
               <div className="relative max-w-md">
                 <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -117,7 +117,7 @@ export function Music33BlogPage() {
                         <span className="mx-1">·</span>
                         <Calendar size={12} /> {post!.date}
                       </div>
-                      <h2 className="text-black mb-3 group-hover:text-[#1a56db] transition-colors" style={{ fontSize: "1.25rem", fontWeight: 800, lineHeight: 1.3, letterSpacing: "-0.02em" }}>
+                      <h2 className="text-black mb-3 group-hover:text-[#1e3a8a] transition-colors" style={{ fontSize: "1.25rem", fontWeight: 800, lineHeight: 1.3, letterSpacing: "-0.02em" }}>
                         {post!.title}
                       </h2>
                       <p className="text-gray-500 mb-4 text-sm" style={{ lineHeight: 1.65 }}>{post!.excerpt}</p>
@@ -156,7 +156,7 @@ export function Music33BlogPage() {
                           <Clock size={12} /> {post.readTime}
                         </span>
                       </div>
-                      <h3 className="text-black mb-3 flex-1 group-hover:text-[#1a56db] transition-colors" style={{ fontSize: "1.05rem", fontWeight: 700, lineHeight: 1.4 }}>
+                      <h3 className="text-black mb-3 flex-1 group-hover:text-[#1e3a8a] transition-colors" style={{ fontSize: "1.05rem", fontWeight: 700, lineHeight: 1.4 }}>
                         {post.title}
                       </h3>
                       <p className="text-gray-500 text-sm mb-5" style={{ lineHeight: 1.6 }}>{post.excerpt}</p>
@@ -210,6 +210,9 @@ export function Music33BlogPage() {
         </div>
       </section>
 
+      <p className="bg-white text-gray-500 text-center text-xs py-5 border-t border-gray-100">
+        © QB1 Edutainment 2027
+      </p>
       <Footer />
     </div>
   );

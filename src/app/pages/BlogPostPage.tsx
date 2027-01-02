@@ -66,7 +66,7 @@ function ContentRenderer({ block, accent }: { block: ContentBlock; accent: strin
 export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const post = blogPosts.find((p) => p.slug === slug);
-  const accent = "#1a56db";
+  const accent = "#554274";
 
   if (!post) {
     return (
@@ -74,7 +74,7 @@ export function BlogPostPage() {
         <SiteHeader theme="light" />
         <div className="flex flex-col items-center justify-center min-h-[60vh] gap-6">
           <h1 className="text-black" style={{ fontSize: "2rem", fontWeight: 800 }}>Article not found</h1>
-          <a href="/Learn_2_Sing/blog" className="text-[#1a56db] flex items-center gap-2" style={{ fontWeight: 700 }}>
+          <a href="/Learn_2_Sing/blog" className="text-[#554274] flex items-center gap-2" style={{ fontWeight: 700 }}>
             <ArrowLeft size={18} /> Back to Blog
           </a>
         </div>
@@ -189,10 +189,10 @@ export function BlogPostPage() {
                     >
                       {rp.category}
                     </span>
-                    <h3 className="text-black group-hover:text-[#1a56db] transition-colors mb-2" style={{ fontWeight: 700, lineHeight: 1.4, fontSize: "0.95rem" }}>
+                    <h3 className="text-black group-hover:text-[#554274] transition-colors mb-2" style={{ fontWeight: 700, lineHeight: 1.4, fontSize: "0.95rem" }}>
                       {rp.title}
                     </h3>
-                    <span className="text-[#1a56db] text-sm flex items-center gap-1 group-hover:gap-2 transition-all" style={{ fontWeight: 600 }}>
+                    <span className="text-[#554274] text-sm flex items-center gap-1 group-hover:gap-2 transition-all" style={{ fontWeight: 600 }}>
                       Read <ArrowRight size={13} />
                     </span>
                   </div>
@@ -204,7 +204,7 @@ export function BlogPostPage() {
       )}
 
       {/* ── CTA ── */}
-      <section className="py-16 bg-[#1a56db]">
+      <section className="py-16 bg-[#554274]">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <h2 className="text-white mb-4" style={{ fontSize: "clamp(1.6rem, 3vw, 2rem)", fontWeight: 800 }}>
             Put this into practice with Omega.
@@ -214,7 +214,7 @@ export function BlogPostPage() {
           </p>
           <a
             href="/#get-started"
-            className="inline-flex items-center gap-2 bg-white text-[#1a56db] px-8 py-4 rounded-full hover:bg-blue-50 transition-all hover:shadow-xl group"
+            className="inline-flex items-center gap-2 bg-white text-[#554274] px-8 py-4 rounded-full hover:bg-purple-50 transition-all hover:shadow-xl group"
             style={{ fontWeight: 700 }}
           >
             Work With Omega <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -222,6 +222,9 @@ export function BlogPostPage() {
         </div>
       </section>
 
+      <p className="bg-white text-gray-500 text-center text-xs py-5 border-t border-gray-100">
+        © QB1 Edutainment 2027
+      </p>
       <Footer />
     </div>
   );

@@ -30,7 +30,7 @@ export function BlogspotPostPage() {
         <SiteHeader theme="light" />
         <div className="flex flex-col items-center justify-center min-h-[60vh] gap-6">
           <h1 className="text-black" style={{ fontSize: "2rem", fontWeight: 800 }}>Article not found</h1>
-          <a href="/Learn_2_Sing/blog" className="text-[#1a56db] flex items-center gap-2" style={{ fontWeight: 700 }}>
+          <a href="/Learn_2_Sing/blog" className="text-[#554274] flex items-center gap-2" style={{ fontWeight: 700 }}>
             <ArrowLeft size={18} /> Back to Blog
           </a>
         </div>
@@ -96,7 +96,7 @@ export function BlogspotPostPage() {
           <img
             src={omegaPhoto}
             alt="Omega Bone"
-            className="w-12 h-12 rounded-full object-cover shrink-0 ring-2 ring-[#1a56db] ring-offset-2"
+            className="w-12 h-12 rounded-full object-cover shrink-0 ring-2 ring-[#554274] ring-offset-2"
           />
           <div>
             <p className="text-black" style={{ fontWeight: 700 }}>Omega Bone</p>
@@ -167,6 +167,9 @@ export function BlogspotPostPage() {
         </div>
       </section>
 
+      <p className="bg-white text-gray-500 text-center text-xs py-5 border-t border-gray-100">
+        © QB1 Edutainment 2027
+      </p>
       <Footer />
     </div>
   );
