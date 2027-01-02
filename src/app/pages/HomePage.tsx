@@ -100,71 +100,68 @@ export function HomePage() {
 
         {/* Section 1: From Interference to Signal */}
         <section id="interference-to-signal" className="py-14 sm:py-24 bg-[#0D0D0D] border-b border-white/10">
-          <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-              {/* Left Column: Narrative */}
-              <div className="lg:col-span-6 space-y-6">
-                <h2
-                  className="text-3xl sm:text-4xl font-bold text-white leading-tight"
-                  style={cinzelStyle}
-                >
-                  From Interference to Signal
-                </h2>
-                <p className="text-neutral-300 text-base sm:text-lg leading-relaxed">
-                  Too many people are conditioned to hold back. Children are trained to obey and blend in rather than imagine. Adults are told singing is a rare genetic gift they either have or lack. Founders are coached to flatten their voices until they sound like everyone else in the room. Artists are taught to wait for a label or an institution to validate their work before they treat it as real.
-                </p>
-                <p className="text-white font-semibold text-lg">
-                  We clear the interference first so your real voice can lead:
-                </p>
-              </div>
+          <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mx-auto text-center space-y-6">
+              <h2
+                className="text-3xl sm:text-4xl font-bold text-white leading-tight"
+                style={cinzelStyle}
+              >
+                From Interference to Signal
+              </h2>
+              <p className="text-neutral-300 text-base sm:text-lg leading-relaxed">
+                Too many people are conditioned to hold back. Children are trained to obey and blend in rather than imagine. Adults are told singing is a rare genetic gift they either have or lack. Founders are coached to flatten their voices until they sound like everyone else in the room. Artists are taught to wait for a label or an institution to validate their work before they treat it as real.
+              </p>
+              <p className="text-white font-semibold text-lg">
+                We clear the interference first so your real voice can lead:
+              </p>
+            </div>
 
-              {/* Right Column: 5 Signal Outcomes (Gold badges) */}
-              <div className="lg:col-span-6">
-                <div className="bg-[#121212] border border-[#D4AF37]/25 rounded-2xl p-6 sm:p-8 space-y-5 shadow-2xl">
-                  <div className="flex items-start gap-4">
-                    <span className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#F5D56E] flex items-center justify-center text-xs font-bold">
-                      1
-                    </span>
-                    <p className="text-neutral-100 text-base sm:text-lg leading-snug">
-                      <strong className="text-white">The idea lands the first time</strong>, at the exact weight you feel it.
-                    </p>
-                  </div>
+            {/* 5 Signal Outcomes (Centered Gold Badges Card) */}
+            <div className="mt-10 max-w-2xl mx-auto">
+              <div className="bg-[#121212] border border-[#D4AF37]/25 rounded-2xl p-6 sm:p-8 space-y-5 shadow-2xl text-left">
+                <div className="flex items-start gap-4">
+                  <span className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#F5D56E] flex items-center justify-center text-xs font-bold">
+                    1
+                  </span>
+                  <p className="text-neutral-100 text-base sm:text-lg leading-snug">
+                    <strong className="text-white">The idea lands the first time</strong>, at the exact weight you feel it.
+                  </p>
+                </div>
 
-                  <div className="flex items-start gap-4">
-                    <span className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#F5D56E] flex items-center justify-center text-xs font-bold">
-                      2
-                    </span>
-                    <p className="text-neutral-100 text-base sm:text-lg leading-snug">
-                      <strong className="text-white">You say less, and the room leans in.</strong>
-                    </p>
-                  </div>
+                <div className="flex items-start gap-4">
+                  <span className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#F5D56E] flex items-center justify-center text-xs font-bold">
+                    2
+                  </span>
+                  <p className="text-neutral-100 text-base sm:text-lg leading-snug">
+                    <strong className="text-white">You say less, and the room leans in.</strong>
+                  </p>
+                </div>
 
-                  <div className="flex items-start gap-4">
-                    <span className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#F5D56E] flex items-center justify-center text-xs font-bold">
-                      3
-                    </span>
-                    <p className="text-neutral-100 text-base sm:text-lg leading-snug">
-                      <strong className="text-white">Your voice steadies</strong> precisely when the stakes rise.
-                    </p>
-                  </div>
+                <div className="flex items-start gap-4">
+                  <span className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#F5D56E] flex items-center justify-center text-xs font-bold">
+                    3
+                  </span>
+                  <p className="text-neutral-100 text-base sm:text-lg leading-snug">
+                    <strong className="text-white">Your voice steadies</strong> precisely when the stakes rise.
+                  </p>
+                </div>
 
-                  <div className="flex items-start gap-4">
-                    <span className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#F5D56E] flex items-center justify-center text-xs font-bold">
-                      4
-                    </span>
-                    <p className="text-neutral-100 text-base sm:text-lg leading-snug">
-                      <strong className="text-white">The instrument is prepared</strong> before you ever walk onto the stage or into the meeting.
-                    </p>
-                  </div>
+                <div className="flex items-start gap-4">
+                  <span className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#F5D56E] flex items-center justify-center text-xs font-bold">
+                    4
+                  </span>
+                  <p className="text-neutral-100 text-base sm:text-lg leading-snug">
+                    <strong className="text-white">The instrument is prepared</strong> before you ever walk onto the stage or into the meeting.
+                  </p>
+                </div>
 
-                  <div className="flex items-start gap-4">
-                    <span className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#F5D56E] flex items-center justify-center text-xs font-bold">
-                      5
-                    </span>
-                    <p className="text-neutral-100 text-base sm:text-lg leading-snug">
-                      <strong className="text-white">The room hears authority</strong>, because that is what you transmit.
-                    </p>
-                  </div>
+                <div className="flex items-start gap-4">
+                  <span className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37] text-[#F5D56E] flex items-center justify-center text-xs font-bold">
+                    5
+                  </span>
+                  <p className="text-neutral-100 text-base sm:text-lg leading-snug">
+                    <strong className="text-white">The room hears authority</strong>, because that is what you transmit.
+                  </p>
                 </div>
               </div>
             </div>
@@ -174,7 +171,7 @@ export function HomePage() {
         {/* Section 2: In Their Own Words */}
         <section id="testimonials" className="py-14 sm:py-24 bg-black border-b border-white/10">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-9 sm:mb-14">
+            <div className="max-w-3xl mx-auto text-center mb-9 sm:mb-14">
               <h2
                 className="text-3xl sm:text-4xl font-bold text-white"
                 style={cinzelStyle}
@@ -324,7 +321,7 @@ export function HomePage() {
         {/* Section 3: Four Paths to Reclaim Your Voice */}
         <section id="four-paths" className="py-14 sm:py-24 bg-[#0D0D0D] border-b border-white/10">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-9 sm:mb-14">
+            <div className="max-w-3xl mx-auto text-center mb-9 sm:mb-14">
               <h2
                 className="text-3xl sm:text-4xl font-bold text-white"
                 style={cinzelStyle}
