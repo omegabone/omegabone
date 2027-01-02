@@ -20,7 +20,7 @@ const pillars = [
   {
     icon: <Award size={22} />,
     title: "Performance-Ready",
-    desc: "Every programme ends with something to show for it — a polished recording, a mini-recital, or a competition-ready performance.",
+    desc: "Every program ends with something to show for it: a polished recording, a mini-recital, or a competition-ready performance.",
   },
   {
     icon: <Users size={22} />,
@@ -31,39 +31,39 @@ const pillars = [
 
 export function WhyMusicRoom33() {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-white">
+    <section className="py-14 lg:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
           <div className="flex-1 w-full">
             <div className="relative max-w-md mx-auto lg:mx-0">
               <div className="rounded-3xl overflow-hidden shadow-2xl">
                 <ImageWithFallback
                   src={image_357f6660ae58b175c8c749a45d9bb882e1fae8e8}
                   alt="Child performing confidently on stage"
-                  className="w-full h-64 sm:h-[420px] object-cover"
+                  className="w-full h-64 sm:h-[400px] object-cover"
                 />
               </div>
-              <div className="hidden sm:block absolute -bottom-6 -right-6 w-48 h-48 bg-[#e8f0fe] rounded-3xl -z-10" />
-              <div className="hidden sm:block absolute -top-6 -left-6 w-32 h-32 bg-[#1a56db]/10 rounded-3xl -z-10" />
+              <div className="hidden sm:block absolute -bottom-6 -right-6 w-48 h-48 bg-[#e8eefc] rounded-3xl -z-10" />
+              <div className="hidden sm:block absolute -top-6 -left-6 w-32 h-32 bg-[#1e3a8a]/10 rounded-3xl -z-10" />
             </div>
           </div>
 
           <div className="flex-1 max-w-xl w-full">
-            <p className="text-[#1a56db] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
+            <p className="text-[#1e3a8a] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
               Why Music Room 33
             </p>
             <h2
-              className="text-black mb-6"
+              className="text-black mb-5"
               style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.02em" }}
             >
               A child who learns to sing learns to lead.
             </h2>
-            <p className="text-gray-600 mb-8" style={{ lineHeight: 1.85 }}>Most children's music lessons focus on notes. Music Room 33 focuses on the child. Omega has spent 25 years watching what happens when a child discovers their voice and the results go far beyond music.</p>
+            <p className="text-gray-600 mb-7" style={{ lineHeight: 1.8 }}>Most children's music lessons focus on notes. Music Room 33 focuses on the child. Omega has spent 25 years watching what happens when a child discovers their voice and the results go far beyond music.</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {pillars.map((p, i) => (
                 <div key={i} className="flex gap-4">
-                  <div className="w-10 h-10 shrink-0 rounded-xl bg-[#e8f0fe] text-[#1a56db] flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 rounded-xl bg-[#e8eefc] text-[#1e3a8a] flex items-center justify-center">
                     {p.icon}
                   </div>
                   <div>

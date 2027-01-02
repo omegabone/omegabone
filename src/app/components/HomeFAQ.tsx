@@ -26,7 +26,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
     <details className="group border-b border-gray-100 last:border-0">
       <summary className="flex items-center justify-between py-5 cursor-pointer list-none gap-4">
         <span className="text-black" style={{ fontWeight: 700, fontSize: "1rem" }}>{q}</span>
-        <span className="w-6 h-6 shrink-0 rounded-full bg-[#e8f0fe] text-[#1a56db] flex items-center justify-center text-sm transition-transform group-open:rotate-45" style={{ fontWeight: 700 }}>+</span>
+        <span className="w-6 h-6 shrink-0 rounded-full bg-[#e8eefc] text-[#1e3a8a] flex items-center justify-center text-sm transition-transform group-open:rotate-45" style={{ fontWeight: 700 }}>+</span>
       </summary>
       <p className="text-gray-600 pb-5 pr-10" style={{ lineHeight: 1.8, fontSize: "0.95rem" }}>{a}</p>
     </details>
@@ -35,10 +35,10 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 
 export function HomeFAQ() {
   return (
-    <section className="py-16 sm:py-20 bg-white">
+    <section className="py-14 bg-white">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10 sm:mb-14">
-          <p className="text-[#1a56db] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>Common Questions</p>
+        <div className="text-center mb-8 sm:mb-10">
+          <p className="text-[#1e3a8a] text-sm mb-2 uppercase tracking-widest" style={{ fontWeight: 700 }}>Common Questions</p>
           <h2 className="text-black" style={{ fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.02em" }}>
             Everything you need to know.
           </h2>

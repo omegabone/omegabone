@@ -101,7 +101,7 @@ export function Footer({
                   aria-label={s.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:bg-[#1a56db] hover:text-white transition-all"
+                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:bg-[#1e3a8a] hover:text-white transition-all"
                 >
                   {s.icon}
                 </a>
@@ -163,7 +163,7 @@ export function Footer({
         {/* Bottom */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-gray-500 text-sm">
-            © 2026 Omega Bone Vocal Coaching. All rights reserved.
+            © 2027 Omega Bone. All rights reserved.
           </p>
           <p className="text-gray-600 text-xs">
             Results may vary. Testimonials are real student experiences and not a guarantee of specific results.

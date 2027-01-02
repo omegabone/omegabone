@@ -7,12 +7,12 @@ export function BlogSection() {
   const posts = isLoading ? [] : livePosts.slice(0, 3);
 
   return (
-    <section id="blog" className="py-24 bg-[#f7f9ff]">
+    <section id="blog" className="py-14 lg:py-16 bg-[#f4f7fc]">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <p className="text-[#1a56db] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
+            <p className="text-[#1e3a8a] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
               The Blog
             </p>
             <h2
@@ -22,7 +22,7 @@ export function BlogSection() {
           </div>
           <a
             href="/Music_Room_33/blog"
-            className="flex items-center gap-2 text-[#1a56db] hover:text-[#1649c0] transition-colors whitespace-nowrap"
+            className="flex items-center gap-2 text-[#1e3a8a] hover:text-[#172e6e] transition-colors whitespace-nowrap"
             style={{ fontWeight: 700 }}
           >
             Read all articles <ArrowRight size={18} />
@@ -73,7 +73,7 @@ export function BlogSection() {
                     </span>
                   </div>
                   <h3
-                    className="text-black mb-3 group-hover:text-[#1a56db] transition-colors flex-1"
+                    className="text-black mb-3 group-hover:text-[#1e3a8a] transition-colors flex-1"
                     style={{ fontSize: "1.05rem", fontWeight: 700, lineHeight: 1.4 }}
                   >
                     {post.title}
@@ -85,7 +85,7 @@ export function BlogSection() {
                     <span className="text-gray-400 text-xs flex items-center gap-1">
                       <Calendar size={12} /> {post.date}
                     </span>
-                    <span className="text-[#1a56db] text-sm flex items-center gap-1 group-hover:gap-2 transition-all" style={{ fontWeight: 600 }}>
+                    <span className="text-[#1e3a8a] text-sm flex items-center gap-1 group-hover:gap-2 transition-all" style={{ fontWeight: 600 }}>
                       Read more <ArrowRight size={14} />
                     </span>
                   </div>

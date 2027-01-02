@@ -13,9 +13,9 @@ export function About() {
   ];
 
   return (
-    <section id="about" className="py-24 bg-white">
+    <section id="about" className="py-14 lg:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
           {/* Image Column */}
           <div className="hidden lg:flex flex-1 relative">
             <div className="relative max-w-md mx-auto">
@@ -28,22 +28,22 @@ export function About() {
               </div>
 
               {/* Accent stripe */}
-              <div className="absolute -bottom-6 -left-6 w-48 h-48 bg-[#e8f0fe] rounded-3xl -z-10" />
-              <div className="absolute -top-6 -right-6 w-36 h-36 bg-[#1a56db]/10 rounded-3xl -z-10" />
+              <div className="absolute -bottom-6 -left-6 w-48 h-48 bg-[#e8eefc] rounded-3xl -z-10" />
+              <div className="absolute -top-6 -right-6 w-36 h-36 bg-[#1e3a8a]/10 rounded-3xl -z-10" />
 
               {/* Quote card */}
               <div className="absolute bottom-8 -right-8 bg-white rounded-2xl shadow-xl p-5 max-w-[200px] border border-gray-100 hidden sm:block">
                 <p className="text-gray-600 text-sm italic" style={{ lineHeight: 1.6 }}>
                   "The secret to singing is the same as the secret to living. You have to believe you are worth hearing."
                 </p>
-                <p className="text-[#1a56db] text-xs mt-2" style={{ fontWeight: 700 }}>Omega Bone</p>
+                <p className="text-[#1e3a8a] text-xs mt-2" style={{ fontWeight: 700 }}>Omega Bone</p>
               </div>
             </div>
           </div>
 
           {/* Content Column */}
           <div className="flex-[2]">
-            <p className="text-[#1a56db] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
+            <p className="text-[#1e3a8a] text-sm mb-3 uppercase tracking-widest" style={{ fontWeight: 700 }}>
               Meet Your Coach
             </p>
             <h2
@@ -58,10 +58,10 @@ export function About() {
               She doesn't just teach singing. She gives your child the voice, the presence, and the courage to be seen and gives you the moment you will replay in your mind for the rest of your life.</p>
 
             {/* Achievements */}
-            <ul className="space-y-3 mb-10">
+            <ul className="space-y-2.5 mb-8">
               {achievements.map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <CheckCircle size={20} className="text-[#1a56db] mt-0.5 shrink-0" />
+                  <CheckCircle size={20} className="text-[#1e3a8a] mt-0.5 shrink-0" />
                   <span className="text-gray-700 text-sm" style={{ lineHeight: 1.6 }}>{item}</span>
                 </li>
               ))}
@@ -69,7 +69,7 @@ export function About() {
 
             <a
               href="#programs"
-              className="inline-flex items-center gap-2 bg-[#1a56db] text-white px-8 py-4 rounded-full hover:bg-[#1649c0] transition-all hover:shadow-lg"
+              className="inline-flex items-center gap-2 bg-[#1e3a8a] text-white px-8 py-4 rounded-full hover:bg-[#172e6e] transition-all hover:shadow-lg"
               style={{ fontWeight: 700 }}
             >
               Explore My Programs

@@ -1,13 +1,13 @@
 import { ArrowRight, Star, Mic, Trophy, Sparkles, Gift, CheckCircle, Users, ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
 
-const bonusColor = "#1a56db";
+const bonusColor = "#1e3a8a";
 
 const programs = [
   {
     icon: <Mic size={28} />,
     tag: "Start Here",
-    tagColor: "bg-[#e8f0fe] text-[#1a56db]",
+    tagColor: "bg-[#e8eefc] text-[#1e3a8a]",
     title: "The 30-Day Voice Foundation",
     subtitle: "30-Day Programme · 6 Private Sessions",
     highlight: false,
@@ -42,7 +42,7 @@ const programs = [
   {
     icon: <Trophy size={28} />,
     tag: "Most Requested",
-    tagColor: "bg-[#e8f0fe] text-[#1a56db]",
+    tagColor: "bg-[#e8eefc] text-[#1e3a8a]",
     title: "The College Audition Stage",
     subtitle: "90-Day College Portfolio Concert Program · 24 Sessions",
     highlight: true,
@@ -131,7 +131,7 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
     <div
       className={`relative rounded-3xl flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${
         program.highlight
-          ? "bg-[#1a56db] text-white shadow-2xl shadow-[#1a56db]/40 scale-[1.03] z-10 mt-8 md:mt-0"
+          ? "bg-[#1e3a8a] text-white shadow-2xl shadow-[#1e3a8a]/40 scale-[1.03] z-10 mt-8 md:mt-0"
           : "bg-white border border-gray-100 shadow-md"
       }`}
     >
@@ -156,7 +156,7 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
         {/* Icon */}
         <div
           className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-5 ${
-            program.highlight ? "bg-white/20 text-white" : "bg-[#e8f0fe] text-[#1a56db]"
+            program.highlight ? "bg-white/20 text-white" : "bg-[#e8eefc] text-[#1e3a8a]"
           }`}
         >
           {program.icon}
@@ -170,7 +170,7 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
           {program.title}
         </h3>
         <p
-          className={`text-sm mb-4 ${program.highlight ? "text-blue-200" : "text-[#1a56db]"}`}
+          className={`text-sm mb-4 ${program.highlight ? "text-blue-200" : "text-[#1e3a8a]"}`}
           style={{ fontWeight: 600 }}
         >
           {program.subtitle}
@@ -190,7 +190,7 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
             <li key={fi} className="flex items-start gap-2.5 text-sm">
               <CheckCircle
                 size={15}
-                className={`shrink-0 mt-0.5 ${program.highlight ? "text-yellow-300" : "text-[#1a56db]"}`}
+                className={`shrink-0 mt-0.5 ${program.highlight ? "text-yellow-300" : "text-[#1e3a8a]"}`}
               />
               <span className={program.highlight ? "text-blue-100" : "text-gray-700"}>{f}</span>
             </li>
@@ -203,7 +203,7 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
           className={`flex items-center justify-between w-full text-sm px-4 py-3 rounded-2xl mb-4 transition-colors ${
             program.highlight
               ? "bg-white/15 text-white hover:bg-white/25"
-              : "bg-[#e8f0fe] text-[#1a56db] hover:bg-[#dae6fd]"
+              : "bg-[#e8eefc] text-[#1e3a8a] hover:bg-[#d8e3fb]"
           }`}
           style={{ fontWeight: 700 }}
         >
@@ -224,11 +224,11 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
                 className={`rounded-2xl p-4 ${
                   isOptional
                     ? "bg-amber-50 border border-amber-200"
-                    : program.highlight ? "bg-white/10" : "bg-[#f7f9ff] border border-[#dae6fd]"
+                    : program.highlight ? "bg-white/10" : "bg-[#f4f7fc] border border-[#d8e3fb]"
                 }`}
               >
                 <p
-                  className={`text-xs mb-0.5 ${isOptional ? "text-amber-600" : program.highlight ? "text-yellow-300" : "text-[#1a56db]"}`}
+                  className={`text-xs mb-0.5 ${isOptional ? "text-amber-600" : program.highlight ? "text-yellow-300" : "text-[#1e3a8a]"}`}
                   style={{ fontWeight: 800, letterSpacing: "0.06em" }}
                 >
                   {b.label}
@@ -268,8 +268,8 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
           rel="noopener noreferrer"
           className={`mt-auto w-full py-3.5 rounded-full text-sm flex items-center justify-center gap-2 group transition-all ${
             program.highlight
-              ? "bg-white text-[#1a56db] hover:bg-yellow-50"
-              : "bg-[#1a56db] text-white hover:bg-[#1649c0]"
+              ? "bg-white text-[#1e3a8a] hover:bg-yellow-50"
+              : "bg-[#1e3a8a] text-white hover:bg-[#172e6e]"
           }`}
           style={{ fontWeight: 700 }}
         >
@@ -283,36 +283,33 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
 
 export function M33Programs() {
   return (
-    <section id="programs" className="py-28 bg-[#f7f9ff]">
+    <section id="programs" className="py-16 bg-[#f4f7fc]">
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center gap-2 bg-[#e8f0fe] text-[#1a56db] text-xs px-4 py-2 rounded-full mb-5" style={{ fontWeight: 700, letterSpacing: "0.06em" }}>
-            <Sparkles size={13} /> MUSIC ROOM 33 · CHILDREN'S VOCAL PROGRAMMES
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 bg-[#e8eefc] text-[#1e3a8a] text-xs px-4 py-2 rounded-full mb-4" style={{ fontWeight: 700, letterSpacing: "0.06em" }}>
+            <Sparkles size={13} /> MUSIC ROOM 33 · CHILDREN'S VOCAL PROGRAMS
           </div>
           <h2
-            className="text-black mb-5"
+            className="text-black mb-4"
             style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.03em" }}
           >
             The children who speak up
             <br />
-            <span className="text-[#1a56db]">get chosen first.</span>
+            <span className="text-[#1e3a8a]">get chosen first.</span>
           </h2>
           <p className="text-gray-600 text-lg max-w-xl mx-auto" style={{ lineHeight: 1.7 }}>
-            Every programme below is designed for one outcome: a child who performs with the kind of confidence most adults spend decades trying to find. Choose the level that fits where your child is today.
+            Every program below is designed for one outcome: a child who performs with the kind of confidence most adults spend decades trying to find. Choose the level that fits where your child is today.
           </p>
         </div>
 
         {/* Program Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-start">
           {programs.map((program, i) => (
             <ProgramCard key={i} program={program} index={i} />
           ))}
         </div>
-
-        {/* Downsell — Group Workshop */}
-        
 
       </div>
     </section>

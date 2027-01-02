@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 
 export function CTASection() {
   return (
-    <section id="get-started" className="py-24 bg-[#1a56db] relative overflow-hidden">
+    <section id="get-started" className="py-16 bg-[#1e3a8a] relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-white/5 -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-white/5 translate-x-1/2 translate-y-1/2" />
@@ -25,7 +25,7 @@ export function CTASection() {
         </h2>
 
         <p
-          className="text-blue-100 mb-10 text-lg max-w-xl mx-auto"
+          className="text-blue-100 mb-8 text-lg max-w-xl mx-auto"
           style={{ lineHeight: 1.7 }}
         >
           Join thousands of parents getting weekly insights on raising confident

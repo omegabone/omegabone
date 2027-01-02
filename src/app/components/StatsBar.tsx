@@ -7,7 +7,7 @@ export function StatsBar() {
   ];
 
   return (
-    <section className="bg-[#1a56db] py-10">
+    <section className="bg-[#1e3a8a] py-8">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
           {stats.map((stat, i) => (

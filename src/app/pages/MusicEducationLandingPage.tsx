@@ -8,7 +8,7 @@ export function MusicEducationLandingPage() {
 
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "Omega Bone — Music Education Specialist";
+    document.title = "Omega Bone | Music Education Specialist";
 
     let metaDesc = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
     const prevDesc = metaDesc?.content ?? "";
@@ -244,9 +244,9 @@ export function MusicEducationLandingPage() {
           position: relative;
           background: var(--royal);
           color: var(--bone);
-          padding: 5.5rem 1.5rem 5rem;
+          padding: 4rem 1.5rem 3.5rem;
           text-align: center;
-          border-radius: 0 0 32px 32px;
+          border-radius: 0 0 28px 28px;
           overflow: hidden;
         }
         .ed-hero::after {
@@ -273,7 +273,7 @@ export function MusicEducationLandingPage() {
           margin: 1.3rem auto 0; max-width: 580px;
           font-size: 1rem; color: rgba(244, 239, 230, 0.9);
         }
-        .ed-hero-ctas { margin-top: 2.2rem; display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
+        .ed-hero-ctas { margin-top: 1.6rem; display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
 
         .ed-btn {
           font-family: 'Poppins', sans-serif;
@@ -290,37 +290,38 @@ export function MusicEducationLandingPage() {
         .ed-btn.royal:hover { background: #27479f; }
 
         /* ---------- Sections ---------- */
-        .ed-section { padding: 4.5rem 1.5rem; }
+        .ed-section { padding: 3.1rem 1.5rem; }
         .ed-section.deep { background: var(--bone-deep); }
         .ed-container { max-width: 1000px; margin: 0 auto; }
         .ed-kicker {
           font-family: 'Poppins', sans-serif;
           font-size: 0.74rem; font-weight: 600; letter-spacing: 0.22em;
-          text-transform: uppercase; color: var(--sky); margin-bottom: 0.5rem;
+          text-transform: uppercase; color: var(--sky); margin-bottom: 0.35rem;
         }
         .ed-section h2 {
-          font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 600;
-          color: var(--royal); margin-bottom: 0.4rem;
+          font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 600;
+          color: var(--royal); margin-bottom: 0.35rem;
         }
         .ed-rule {
-          width: 72px; height: 3px; border: 0; margin: 0 0 1.2rem;
+          width: 72px; height: 3px; border: 0; margin: 0 0 0.9rem;
           background: linear-gradient(90deg, var(--gold), transparent);
         }
         .ed-section .lede {
-          max-width: 660px; font-size: 0.98rem;
+          max-width: 660px; font-size: 0.96rem;
           color: rgba(11, 11, 13, 0.8);
+          margin: 0;
         }
 
         /* ---------- Video grid ---------- */
         .ed-video-grid {
-          display: grid; gap: 1.4rem; margin-top: 2.2rem;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          display: grid; gap: 1.1rem; margin-top: 1.6rem;
+          grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
         }
         .ed-video-card {
           background: var(--bone);
           border: 1px solid var(--line);
-          border-radius: 18px;
-          padding: 1.2rem 1.2rem 1.4rem;
+          border-radius: 16px;
+          padding: 1rem 1rem 1.1rem;
           box-shadow: 0 2px 10px rgba(30, 58, 138, 0.06);
         }
         .ed-section.deep .ed-video-card { background: var(--bone); }
@@ -340,15 +341,15 @@ export function MusicEducationLandingPage() {
 
         /* ---------- Skills ---------- */
         .ed-skill-grid {
-          display: grid; gap: 1.4rem; margin-top: 2.2rem;
+          display: grid; gap: 1.1rem; margin-top: 1.6rem;
           grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         }
         .ed-skill-card {
           background: var(--bone);
           border: 1px solid var(--line);
           border-top: 4px solid var(--royal);
-          border-radius: 18px;
-          padding: 1.5rem 1.5rem 1.6rem;
+          border-radius: 16px;
+          padding: 1.25rem 1.35rem 1.35rem;
         }
         .ed-skill-card .range {
           font-family: 'Poppins', sans-serif;
@@ -370,12 +371,12 @@ export function MusicEducationLandingPage() {
         }
 
         /* ---------- Experience ---------- */
-        .ed-timeline { margin-top: 2.2rem; display: grid; gap: 1rem; }
+        .ed-timeline { margin-top: 1.6rem; display: grid; gap: 0.85rem; }
         .ed-job {
           background: var(--bone);
           border: 1px solid var(--line);
-          border-radius: 18px;
-          padding: 1.3rem 1.5rem;
+          border-radius: 16px;
+          padding: 1.1rem 1.3rem;
           display: grid; gap: 0.15rem;
           border-left: 4px solid var(--royal);
         }
@@ -403,15 +404,15 @@ export function MusicEducationLandingPage() {
 
         /* ---------- References ---------- */
         .ed-quote-grid {
-          display: grid; gap: 1.4rem; margin-top: 2.2rem;
+          display: grid; gap: 1.1rem; margin-top: 1.6rem;
           grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
         }
         .ed-quote {
           background: var(--bone);
           border: 1px solid var(--line);
           border-left: 4px solid var(--amber);
-          border-radius: 18px;
-          padding: 1.5rem 1.6rem;
+          border-radius: 16px;
+          padding: 1.25rem 1.35rem;
           margin: 0;
         }
         .ed-quote p { margin: 0 0 0.9rem; font-size: 0.92rem; }
@@ -424,9 +425,9 @@ export function MusicEducationLandingPage() {
         /* ---------- Contact ---------- */
         .ed-contact {
           background: var(--royal); color: var(--bone);
-          text-align: center; border-radius: 32px;
-          max-width: 1000px; margin: 0 auto 4rem;
-          padding: 4rem 1.5rem;
+          text-align: center; border-radius: 28px;
+          max-width: 1000px; margin: 0 auto 2.5rem;
+          padding: 3rem 1.5rem;
           position: relative; overflow: hidden;
         }
         .ed-contact::before {
@@ -658,7 +659,7 @@ export function MusicEducationLandingPage() {
       </section>
 
       <footer className="ed-footer">
-        © QB1 Edutainment 2026
+        © QB1 Edutainment 2027
       </footer>
       <Footer />
     </div>
