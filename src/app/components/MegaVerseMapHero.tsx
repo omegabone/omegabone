@@ -511,8 +511,8 @@ export function MegaVerseMapHero() {
         </p>
       </div>
 
-      {/* Main 3-Layer Parallax Hermit Theater Stage (1664 x 1800 aspect ratio) */}
-      <div className="relative w-full max-w-[1440px] mx-auto">
+      {/* Main 3-Layer Parallax Hermit Theater Stage (full-bleed edge-to-edge on desktop, unchanged on mobile) */}
+      <div className="relative w-full">
         <div
           className="relative w-full overflow-hidden"
           style={{ aspectRatio: "1664 / 1800" }}
