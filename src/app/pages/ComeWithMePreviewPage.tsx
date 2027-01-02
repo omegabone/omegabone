@@ -554,6 +554,7 @@ export function ComeWithMePreviewPage() {
                   "Private access to the vault",
                 ],
                 cta: "CHOOSE SIGNAL",
+                href: "https://www.paypal.com/ncp/payment/CVQPN7RHR5PF4",
               },
               {
                 tier: "TIER II",
@@ -568,6 +569,7 @@ export function ComeWithMePreviewPage() {
                   "Come With Me 2",
                 ],
                 cta: "CHOOSE RESONANCE",
+                href: "https://www.paypal.com/ncp/payment/9EDMDHLFX5LS6",
               },
               {
                 tier: "TIER III",
@@ -581,6 +583,7 @@ export function ComeWithMePreviewPage() {
                   "3 spots only",
                 ],
                 cta: "CHOOSE TRANSMISSION",
+                href: "https://www.paypal.com/ncp/payment/SP8W8T6HFKZCQ",
               },
               {
                 tier: "TIER IV",
@@ -595,6 +598,7 @@ export function ComeWithMePreviewPage() {
                   "Live concert to launch your record",
                 ],
                 cta: "CHOOSE FREQUENCY",
+                href: "https://www.paypal.com/ncp/payment/4RH7VMNH8EP5G",
               },
             ].map((t) => (
               <div
@@ -643,8 +647,10 @@ export function ComeWithMePreviewPage() {
                     ))}
                   </ul>
                 </div>
-                <Link
-                  to="/frequency"
+                <a
+                  href={t.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   style={{
                     ...cinzel,
                     background: t.accent,
@@ -656,10 +662,11 @@ export function ComeWithMePreviewPage() {
                     borderRadius: "9999px",
                     textAlign: "center",
                     display: "block",
+                    textDecoration: "none",
                   }}
                 >
                   {t.cta}
-                </Link>
+                </a>
               </div>
             ))}
           </div>

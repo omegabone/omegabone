@@ -785,7 +785,10 @@ export function FrequencyPage() {
                 <li>The full house behind you: musicians, engineers, producers</li>
                 <li>Toward a record, a show, a moment that lasts a lifetime</li>
               </ul>
-              <div className="tier-cta"><a className="btn-ghost" href="https://forms.gle/s94aL21E5iStdGoF6" target="_blank" rel="noopener noreferrer">Request an application</a></div>
+              <div className="tier-cta" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                <a className="btn-primary" href="https://calendar.app.google/Y83p7Rf5idJkdzKc6" target="_blank" rel="noopener noreferrer">Book Your Frequency Call</a>
+                <a className="btn-ghost" href="https://www.paypal.com/ncp/payment/CYGMEPHH4WH94" target="_blank" rel="noopener noreferrer">Reserve Your Spot</a>
+              </div>
             </div>
           </div>
         </div>
