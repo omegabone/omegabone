@@ -161,11 +161,8 @@ export function Footer({
         </div>
 
         {/* Bottom */}
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-500 text-sm">
-            © 2027 Omega Bone. All rights reserved.
-          </p>
-          <p className="text-gray-600 text-xs">
+        <div className="border-t border-white/10 pt-8 flex justify-center items-center">
+          <p className="text-gray-600 text-xs text-center">
             Results may vary. Testimonials are real student experiences and not a guarantee of specific results.
           </p>
         </div>

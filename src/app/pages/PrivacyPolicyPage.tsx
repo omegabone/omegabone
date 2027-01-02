@@ -145,6 +145,9 @@ export function PrivacyPolicyPage() {
         </div>
       </main>
 
+      <p className="bg-[#050505] text-neutral-500 text-center text-xs py-5 border-t border-white/10">
+        © QB1 Edutainment 2027
+      </p>
       <Footer includeBandcampAndScore />
     </div>
   );
