@@ -34,7 +34,7 @@ export function Footer({
 
   const links: Record<string, { label: string; href: string; external?: boolean; staticFile?: boolean }[]> = {
     Programs: [
-      { label: "Vocal Mastery", href: "/Vocal_Mastery" },
+      { label: "Vocal Mastery for Entrepreneurs", href: "/Vocal_Mastery" },
       { label: "Learn 2 Sing", href: "/Learn_2_Sing" },
       { label: "Music Room 33", href: "/Music_Room_33" },
       { label: "For Schools", href: "/Professional_Experience" },
