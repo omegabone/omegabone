@@ -54,7 +54,6 @@ export function Footer({
     ],
     Company: [
       { label: "About Omega Bone", href: "/about" },
-      { label: "Album Release", href: "/Come_with_Me" },
       { label: "Contact", href: "/contact" },
     ],
     Legal: [
